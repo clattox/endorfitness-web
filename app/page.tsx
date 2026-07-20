@@ -11,6 +11,9 @@ export default function HomePage() {
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
   const [showForm, setShowForm] = useState(false);
+  const [currentImage, setCurrentImage] = useState(0);
+
+  const heroImages = ['/Images/gym-hero1.jpeg', '/Images/gym-hero2.jpeg', '/Images/gym-hero3.jpeg', '/Images/gym-hero4.jpeg'];
 
   useEffect(() => {
     if (sent) {
@@ -21,6 +24,13 @@ export default function HomePage() {
       return () => clearTimeout(timer);
     }
   }, [sent]);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImage((prev) => (prev + 1) % heroImages.length);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, [heroImages.length]);
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -61,7 +71,7 @@ export default function HomePage() {
       </nav>
 
       {/* --- HERO --- */}
-      <header style={{ minHeight: '100svh', position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundImage: 'url("/Images/gym-local.jpeg")', backgroundSize: 'cover', backgroundPosition: 'center' }}>
+      <header key={currentImage} style={{ minHeight: '100svh', position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundImage: `url("${heroImages[currentImage]}")`, backgroundSize: 'cover', backgroundPosition: 'center', transition: 'opacity 0.8s ease-in-out' }}>
         <div className="hero-overlay" style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 1 }}></div>
         <div style={{ position: 'relative', zIndex: 10, textAlign: 'center', padding: '80px 20px' }} className="animate-fade">
           {!showForm ? (
@@ -90,6 +100,26 @@ export default function HomePage() {
               )}
             </div>
           )}
+        </div>
+        {/* --- DOTS INDICADORES --- */}
+        <div style={{ position: 'absolute', bottom: '40px', left: 0, right: 0, zIndex: 20, display: 'flex', justifyContent: 'center', gap: '12px' }}>
+          {heroImages.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => setCurrentImage(i)}
+              style={{
+                width: '14px',
+                height: '14px',
+                borderRadius: '50%',
+                border: '2px solid white',
+                backgroundColor: i === currentImage ? 'var(--color-brand)' : 'transparent',
+                cursor: 'pointer',
+                padding: 0,
+                transition: 'background-color 0.3s ease',
+              }}
+              aria-label={`Ir a imagen ${i + 1}`}
+            />
+          ))}
         </div>
       </header>
 
@@ -165,9 +195,9 @@ export default function HomePage() {
         </h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '40px' }}>
           {[
-            { img: '/Images/gym-local2.jpeg', title: 'ENTRENAMIENTO GRUPAL', text: 'Entrena con rutinas planificadas mensualmente acompañada de personas con tu misma energía.' },
-            { img: '/Images/gym-local3.jpeg', title: 'ENTRENAMIENTO PERSONALIZADO', text: 'Un plan 100% diseñado para tus metas y tu ritmo, con atención exclusiva de un profesional.' },
-            { img: '/Images/gym-local6.jpeg', title: 'KICKBOXING STUDIO', text: 'Clases y personalizados los martes y jueves a las 18:00. ¡Ven a liberar toda tu energía!' }
+            { img: '/Images/gym-hero2.jpeg', title: 'ENTRENAMIENTO GRUPAL', text: 'Entrena con rutinas planificadas mensualmente acompañada de personas con tu misma energía.' },
+            { img: '/Images/gym-hero4.jpeg', title: 'ENTRENAMIENTO PERSONALIZADO', text: 'Un plan 100% diseñado para tus metas y tu ritmo, con atención exclusiva de un profesional.' },
+            { img: '/Images/gym-hero1.jpeg', title: 'KICKBOXING STUDIO', text: 'Clases y personalizados los martes y jueves a las 18:00. ¡Ven a liberar toda tu energía!' }
           ].map((plan, i) => (
             <div key={i} style={{ textAlign: 'left' }}>
               <img src={plan.img} alt={plan.title} style={{ width: '100%', borderRadius: '30px', height: '400px', objectFit: 'cover', marginBottom: '25px' }} />

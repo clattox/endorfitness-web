@@ -18,9 +18,14 @@ export const metadata: Metadata = {
   title: 'Endorfitness | Entrenamiento Inteligente en Cañete',
   description: 'Studio de entrenamiento funcional, personalizado y kickboxing en Cañete. Potencia tu mente y entrena tu cuerpo con expertos.',
   keywords: ['Gimnasio Cañete', 'Kickboxing Cañete', 'Entrenamiento Funcional', 'Endorfitness'],
-  // Favicon auto-detectado por Next.js desde app/favicon.ico
-  // No se usa metadata.icons explícito para evitar conflicto con la
-  // detección automática de Next.js App Router.
+  icons: {
+    icon: [
+      { url: '/favicon.ico' },
+      { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+    ],
+    apple: '/apple-touch-icon.png',
+  },
   openGraph: {
     title: 'Endorfitness Cañete',
     description: 'Entrenamiento de alto rendimiento y bienestar.',

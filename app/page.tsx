@@ -69,6 +69,7 @@ export default function HomePage() {
         <div className="nav-links">
           <a
             href="#planes"
+            className="nav-link"
             onMouseEnter={() => setHoveredLink('acondicionamiento')}
             onMouseLeave={() => setHoveredLink(null)}
             onTouchStart={() => setHoveredLink(hoveredLink === 'acondicionamiento' ? null : 'acondicionamiento')}
@@ -79,21 +80,23 @@ export default function HomePage() {
           >Acondicionamiento</a>
           <Link
             href="/dojo-ichigeki/karate"
+            className="nav-link"
             onMouseEnter={() => setHoveredLink('karate')}
             onMouseLeave={() => setHoveredLink(null)}
             onTouchStart={() => setHoveredLink(hoveredLink === 'karate' ? null : 'karate')}
             style={{
-              color: hoveredLink === 'karate' ? '#C4122E' : 'var(--text-muted)',
+              color: hoveredLink === 'karate' ? '#C4122E' : '#C4122E',
               transition: 'color 0.2s ease',
             }}
           >Karate</Link>
           <Link
             href="/dojo-ichigeki/kickboxing"
+            className="nav-link"
             onMouseEnter={() => setHoveredLink('kickboxing')}
             onMouseLeave={() => setHoveredLink(null)}
             onTouchStart={() => setHoveredLink(hoveredLink === 'kickboxing' ? null : 'kickboxing')}
             style={{
-              color: hoveredLink === 'kickboxing' ? '#C4122E' : 'var(--text-muted)',
+              color: hoveredLink === 'kickboxing' ? '#C4122E' : '#C4122E',
               transition: 'color 0.2s ease',
             }}
           >Kickboxing</Link>

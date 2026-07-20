@@ -71,26 +71,23 @@ export default function HomePage() {
         <div className="nav-links">
           <a
             href="#planes"
-            className="nav-link"
+            className="nav-link nav-badge-endorfitness"
             onMouseEnter={() => setHoveredLink('acondicionamiento')}
             onMouseLeave={() => setHoveredLink(null)}
             onTouchStart={() => setHoveredLink(hoveredLink === 'acondicionamiento' ? null : 'acondicionamiento')}
-            style={{
-              color: hoveredLink === 'acondicionamiento' ? 'var(--color-brand)' : 'var(--text-secondary)',
-              transition: 'color 0.2s ease',
-            }}
-          >Acondicionamiento</a>
+          >
+            <span className="badge-label">Acondicionamiento</span>
+          </a>
           <Link
             href="/dojo-ichigeki"
-            className="nav-link"
+            className="nav-link nav-badge-dojo"
             onMouseEnter={() => setHoveredLink('dojo')}
             onMouseLeave={() => setHoveredLink(null)}
             onTouchStart={() => setHoveredLink(hoveredLink === 'dojo' ? null : 'dojo')}
-            style={{
-              color: hoveredLink === 'dojo' ? 'var(--color-brand)' : 'var(--text-secondary)',
-              transition: 'color 0.2s ease',
-            }}
-          >Dojo Ichigeki</Link>
+          >
+            <span className="badge-label">Dojo Ichigeki</span>
+            <span className="badge-sublabel">CAÑETE</span>
+          </Link>
         </div>
       </nav>
 
@@ -118,16 +115,56 @@ export default function HomePage() {
         .nav-links {
           display: flex;
           align-items: center;
-          gap: 20px;
+          gap: 12px;
         }
         .nav-links a,
         .nav-links a:any-link {
-          font-size: 13px;
-          font-weight: 700;
-          letter-spacing: 1px;
-          text-transform: uppercase;
           text-decoration: none;
         }
+
+        /* --- Badge base (shared pill shape) --- */
+        .nav-badge-endorfitness,
+        .nav-badge-dojo {
+          display: inline-flex;
+          align-items: center;
+          gap: 4px;
+          padding: 5px 14px;
+          border-radius: 100px;
+          font-size: 11px;
+          font-weight: 800;
+          letter-spacing: 1px;
+          text-transform: uppercase;
+          white-space: nowrap;
+          transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .nav-badge-endorfitness:hover,
+        .nav-badge-dojo:hover {
+          transform: scale(1.04);
+        }
+
+        /* --- Endorfitness badge (coral solid) --- */
+        .nav-badge-endorfitness {
+          background-color: var(--color-brand);
+          color: #FFFFFF;
+        }
+        .nav-badge-endorfitness:hover {
+          background-color: var(--color-brand-dim);
+          box-shadow: 0 4px 12px rgba(216, 90, 48, 0.35);
+        }
+
+        /* --- Dojo Ichigeki badge (dark) --- */
+        .nav-badge-dojo {
+          background-color: #0B0B0C;
+          color: #F4F0E6;
+        }
+        .nav-badge-dojo:hover {
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        }
+        .badge-sublabel {
+          color: #C4122E;
+          font-weight: 800;
+        }
+
         @media (max-width: 640px) {
           .main-nav {
             flex-direction: column;
@@ -138,20 +175,22 @@ export default function HomePage() {
             font-size: 13px;
           }
           .nav-links {
-            gap: 14px;
+            gap: 10px;
           }
-          .nav-links a,
-          .nav-links a:any-link {
-            font-size: 12px;
+          .nav-badge-endorfitness,
+          .nav-badge-dojo {
+            font-size: 10px;
+            padding: 4px 12px;
           }
         }
         @media (max-width: 375px) {
           .nav-links {
-            gap: 10px;
+            gap: 8px;
           }
-          .nav-links a,
-          .nav-links a:any-link {
-            font-size: 11px;
+          .nav-badge-endorfitness,
+          .nav-badge-dojo {
+            font-size: 9px;
+            padding: 3px 10px;
           }
         }
       `}</style>

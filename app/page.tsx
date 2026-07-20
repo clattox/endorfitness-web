@@ -457,6 +457,49 @@ export default function HomePage() {
         <span style={{ fontSize: '15px' }}>¿Cómo puedo ayudarte?</span>
       </a>
 
+      {/* --- FOOTER --- */}
+      <footer
+        style={{
+          backgroundColor: 'var(--bg-secondary)',
+          borderTop: '1px solid var(--border-subtle)',
+          padding: '40px 20px',
+          textAlign: 'center',
+        }}
+      >
+        <div
+          style={{
+            maxWidth: '1200px',
+            margin: '0 auto',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: '16px',
+          }}
+        >
+          <span
+            style={{
+              fontSize: '13px',
+              fontWeight: 700,
+              color: 'var(--text-muted)',
+              letterSpacing: '1px',
+            }}
+          >
+            © {new Date().getFullYear()} Endorfitness Cañete
+          </span>
+          <Link
+            href="/politica-privacidad"
+            style={{
+              fontSize: '12px',
+              color: 'var(--color-brand)',
+              textDecoration: 'underline',
+              fontWeight: 500,
+            }}
+          >
+            Política de Privacidad
+          </Link>
+        </div>
+      </footer>
+
     </div>
   );
 }

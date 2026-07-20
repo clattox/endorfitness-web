@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL('https://endorfitness.cl'),
   title: 'Endorfitness | Entrenamiento Inteligente en Cañete',
-  description: 'Studio de entrenamiento funcional, personalizado y kickboxing en Cañete. Potencia tu mente y entrena tu cuerpo con expertos.',
+  description: 'Estudio de entrenamiento funcional, personalizado y kickboxing en Cañete. Potencia tu mente y entrena tu cuerpo con expertos.',
   keywords: ['Gimnasio Cañete', 'Kickboxing Cañete', 'Entrenamiento Funcional', 'Endorfitness'],
   icons: {
     icon: [

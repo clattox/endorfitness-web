@@ -183,7 +183,7 @@ export default function DojoIchigekiPage() {
                 KARATE <span style={{ color: DOJO.red }}>KYOKUSHIN</span>
               </h3>
               <p style={{ fontSize: '14px', color: DOJO.grey, lineHeight: 1.6 }}>
-                Martes y jueves, 19:30 hrs.
+                Martes 19:00 y jueves 19:30 hrs.
               </p>
             </div>
             <span

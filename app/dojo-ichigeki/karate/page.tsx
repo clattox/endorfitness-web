@@ -55,7 +55,7 @@ export default function KaratePage() {
       </h2>
       <ScheduleBoard
         items={[
-          { day: 'Martes', time: '19:30' },
+          { day: 'Martes', time: '19:00' },
           { day: 'Jueves', time: '19:30' },
         ]}
       />

@@ -14,6 +14,7 @@ export default function HomePage() {
   const [sent, setSent] = useState(false);
   const [showForm, setShowForm] = useState(false);
   const [currentImage, setCurrentImage] = useState(0);
+  const [hoveredLink, setHoveredLink] = useState<string | null>(null);
 
   const heroImages = ['/Images/gym-hero1.jpeg', '/Images/gym-hero2.jpeg', '/Images/gym-hero3.jpeg', '/Images/gym-hero4.jpeg'];
 
@@ -60,15 +61,57 @@ export default function HomePage() {
     <div className="bg-primary" style={{ minHeight: '100vh', fontFamily: 'system-ui, sans-serif', position: 'relative', overflowX: 'hidden' }}>
 
       {/* --- NAVEGACIÓN --- */}
-      <nav style={{ padding: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', maxWidth: '1200px', margin: '0 auto', position: 'relative', zIndex: 20 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+      <nav style={{ padding: 'clamp(12px, 3vw, 20px)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', maxWidth: '1200px', margin: '0 auto', position: 'relative', zIndex: 20 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 'clamp(6px, 1.5vw, 10px)' }}>
           <Image src="/logo-navbar.png" alt="Endorfitness" width={40} height={40} priority />
-          <span style={{ fontWeight: '800' }}>ESTUDIO <span className="text-brand">ENDORFITNESS</span></span>
+          <span style={{ fontWeight: '800', fontSize: 'clamp(11px, 2.5vw, 14px)' }}>ESTUDIO <span className="text-brand">ENDORFITNESS</span></span>
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 'clamp(8px, 2vw, 20px)' }}>
-          <a href="#planes" style={{ fontSize: 'clamp(11px, 2.5vw, 13px)', fontWeight: '700', letterSpacing: '1px', textTransform: 'uppercase', color: 'var(--text-muted)', textDecoration: 'none' }}>Acondicionamiento</a>
-          <Link href="/dojo-ichigeki/karate" style={{ fontSize: 'clamp(11px, 2.5vw, 13px)', fontWeight: '700', letterSpacing: '1px', textTransform: 'uppercase', color: 'var(--text-muted)', textDecoration: 'none' }}>Karate</Link>
-          <Link href="/dojo-ichigeki/kickboxing" style={{ fontSize: 'clamp(11px, 2.5vw, 13px)', fontWeight: '700', letterSpacing: '1px', textTransform: 'uppercase', color: 'var(--text-muted)', textDecoration: 'none' }}>Kickboxing</Link>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 'clamp(4px, 1.5vw, 20px)', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+          <a
+            href="#planes"
+            onMouseEnter={() => setHoveredLink('acondicionamiento')}
+            onMouseLeave={() => setHoveredLink(null)}
+            onTouchStart={() => setHoveredLink(hoveredLink === 'acondicionamiento' ? null : 'acondicionamiento')}
+            style={{
+              fontSize: 'clamp(9px, 2vw, 12px)',
+              fontWeight: '700',
+              letterSpacing: '1px',
+              textTransform: 'uppercase',
+              color: hoveredLink === 'acondicionamiento' ? 'var(--color-brand)' : 'var(--text-muted)',
+              textDecoration: 'none',
+              transition: 'color 0.2s ease',
+            }}
+          >Acondicionamiento</a>
+          <Link
+            href="/dojo-ichigeki/karate"
+            onMouseEnter={() => setHoveredLink('karate')}
+            onMouseLeave={() => setHoveredLink(null)}
+            onTouchStart={() => setHoveredLink(hoveredLink === 'karate' ? null : 'karate')}
+            style={{
+              fontSize: 'clamp(9px, 2vw, 12px)',
+              fontWeight: '700',
+              letterSpacing: '1px',
+              textTransform: 'uppercase',
+              color: hoveredLink === 'karate' ? '#C4122E' : 'var(--text-muted)',
+              textDecoration: 'none',
+              transition: 'color 0.2s ease',
+            }}
+          >Karate</Link>
+          <Link
+            href="/dojo-ichigeki/kickboxing"
+            onMouseEnter={() => setHoveredLink('kickboxing')}
+            onMouseLeave={() => setHoveredLink(null)}
+            onTouchStart={() => setHoveredLink(hoveredLink === 'kickboxing' ? null : 'kickboxing')}
+            style={{
+              fontSize: 'clamp(9px, 2vw, 12px)',
+              fontWeight: '700',
+              letterSpacing: '1px',
+              textTransform: 'uppercase',
+              color: hoveredLink === 'kickboxing' ? '#C4122E' : 'var(--text-muted)',
+              textDecoration: 'none',
+              transition: 'color 0.2s ease',
+            }}
+          >Kickboxing</Link>
         </div>
       </nav>
 

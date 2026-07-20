@@ -56,7 +56,7 @@ export default function KickboxingPage() {
         items={[
           { day: 'Lunes', time: '20:30' },
           { day: 'Miércoles', time: '20:30' },
-          { day: 'Viernes', time: '20:15' },
+          { day: 'Viernes', time: '19:15' },
         ]}
       />
 

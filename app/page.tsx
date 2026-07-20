@@ -60,7 +60,7 @@ export default function HomePage() {
   };
 
   return (
-    <div style={{ minHeight: '100vh', fontFamily: 'system-ui, sans-serif', position: 'relative', overflowX: 'hidden', backgroundColor: '#FFFFFF' }}>
+    <div style={{ minHeight: '100vh', fontFamily: 'system-ui, sans-serif', position: 'relative', overflowX: 'hidden', backgroundColor: 'var(--bg-primary)' }}>
 
       {/* --- NAVEGACIÓN --- */}
       <nav className="main-nav">
@@ -131,7 +131,7 @@ export default function HomePage() {
           margin: 0 auto;
           position: relative;
           z-index: 20;
-          background-color: #FFFFFF;
+          background-color: var(--bg-primary);
         }
         .nav-logo {
           display: flex;
@@ -140,7 +140,7 @@ export default function HomePage() {
           font-weight: 800;
           font-size: 14px;
           white-space: nowrap;
-          color: #111111;
+          color: var(--text-primary);
         }
         .nav-links {
           display: flex;
@@ -200,7 +200,7 @@ export default function HomePage() {
       `}</style>
 
       {/* --- HERO --- */}
-      <header style={{ minHeight: '100svh', position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', backgroundColor: '#FFFFFF' }}>
+      <header style={{ minHeight: '100svh', position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', backgroundColor: 'var(--bg-primary)' }}>
         <div style={{ position: 'relative', zIndex: 10, width: '100%', maxWidth: '1200px', margin: '0 auto', padding: '40px 20px', display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '60px' }}>
           
           {/* Left: Text content */}
@@ -210,7 +210,7 @@ export default function HomePage() {
                 <p style={{ fontSize: '14px', fontWeight: '700', color: 'var(--color-brand)', letterSpacing: '3px', textTransform: 'uppercase', marginBottom: '16px' }}>
                   Entrenamiento Inteligente
                 </p>
-                <h1 style={{ fontSize: 'clamp(36px, 6vw, 64px)', fontWeight: '900', textTransform: 'uppercase', lineHeight: '1', marginBottom: '24px', color: '#111111' }}>
+                <h1 style={{ fontSize: 'clamp(36px, 6vw, 64px)', fontWeight: '900', textTransform: 'uppercase', lineHeight: '1', marginBottom: '24px', color: 'var(--text-primary)' }}>
                   Potencia tu <span className="text-brand">Mente</span><br/>Entrena tu Cuerpo
                 </h1>
                 <p style={{ fontSize: '16px', lineHeight: '1.7', color: 'var(--text-secondary)', marginBottom: '36px', maxWidth: '440px' }}>
@@ -230,16 +230,16 @@ export default function HomePage() {
                 <div className="bg-surface" style={{ width: '100%', maxWidth: '400px', padding: '40px', borderRadius: '30px', border: '1px solid var(--border-subtle)', textAlign: 'left', margin: '0 auto' }}>
                   {!sent ? (
                     <form onSubmit={handleSubmit}>
-                      <h2 style={{ fontSize: '20px', fontWeight: '900', marginBottom: '30px', textTransform: 'uppercase', color: '#111111' }}>Confirmar <span className="text-brand">Ingreso</span></h2>
-                      <input name="nombre" required placeholder="tu nombre" className="bg-input" style={{ width: '100%', border: '1px solid var(--border-input)', padding: '15px', borderRadius: '15px', color: '#111111', marginBottom: '15px', outline: 'none' }} />
-                      <input name="email" type="email" required placeholder="alumno@endorfitness.cl" className="bg-input" style={{ width: '100%', border: '1px solid var(--border-input)', padding: '15px', borderRadius: '15px', color: '#111111', marginBottom: '25px', outline: 'none' }} />
+                      <h2 style={{ fontSize: '20px', fontWeight: '900', marginBottom: '30px', textTransform: 'uppercase', color: 'var(--text-primary)' }}>Confirmar <span className="text-brand">Ingreso</span></h2>
+                      <input name="nombre" required placeholder="tu nombre" className="bg-input" style={{ width: '100%', border: '1px solid var(--border-input)', padding: '15px', borderRadius: '15px', color: 'var(--text-primary)', marginBottom: '15px', outline: 'none' }} />
+                      <input name="email" type="email" required placeholder="alumno@endorfitness.cl" className="bg-input" style={{ width: '100%', border: '1px solid var(--border-input)', padding: '15px', borderRadius: '15px', color: 'var(--text-primary)', marginBottom: '25px', outline: 'none' }} />
                       <button disabled={loading} style={{ width: '100%', backgroundColor: 'var(--color-brand)', color: 'white', padding: '18px', borderRadius: '15px', fontWeight: '800', border: 'none', cursor: 'pointer', minHeight: '54px' }}>
                         {loading ? 'SINCRONIZANDO...' : 'CONFIRMAR INGRESO'}
                       </button>
                       <button onClick={() => setShowForm(false)} style={{ display: 'block', width: '100%', marginTop: '15px', padding: '12px 0', fontSize: '12px', color: 'var(--text-muted)', cursor: 'pointer', background: 'none', border: 'none', minHeight: '44px', textAlign: 'center' }}>VOLVER ATRÁS</button>
                     </form>
                   ) : (
-                    <div style={{ textAlign: 'center' }}><h3 style={{ color: '#111111' }}>¡REGISTRO EXITOSO!</h3><p className="text-brand">Dalo todo en la clase 💪🏻</p></div>
+                    <div style={{ textAlign: 'center' }}><h3 style={{ color: 'var(--text-primary)' }}>¡REGISTRO EXITOSO!</h3><p className="text-brand">Dalo todo en la clase 💪🏻</p></div>
                   )}
                 </div>
               )
@@ -365,10 +365,15 @@ export default function HomePage() {
             { img: '/Images/gym-hero4.jpeg', title: 'ENTRENAMIENTO PERSONALIZADO', text: 'Un plan 100% diseñado para tus metas y tu ritmo, con atención exclusiva de un profesional.' },
             { img: '/Images/gym-hero1.jpeg', title: 'KICKBOXING ESTUDIO', text: 'Clases y personalizados los martes y jueves a las 18:00. ¡Ven a liberar toda tu energía!' }
           ].map((plan, i) => (
-            <div key={i} style={{ textAlign: 'left' }}>
-              <Image src={plan.img} alt={plan.title} width={600} height={400} priority={i === 0} quality={75} style={{ width: '100%', borderRadius: '30px', height: '400px', objectFit: 'cover', marginBottom: '25px' }} sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" />
-              <h3 className="text-brand" style={{ fontSize: '28px', fontWeight: '900', marginBottom: '15px', lineHeight: '1.1' }}>{plan.title}</h3>
-              <p className="text-secondary" style={{ fontSize: '16px', lineHeight: '1.6' }}>{plan.text}</p>
+            <div key={i} className="bg-card" style={{ textAlign: 'left', borderRadius: '30px', border: '1px solid var(--border-subtle)', overflow: 'hidden' }}>
+              <div style={{ position: 'relative' }}>
+                <Image src={plan.img} alt={plan.title} width={600} height={400} priority={i === 0} quality={75} style={{ width: '100%', height: '400px', objectFit: 'cover', display: 'block' }} sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" />
+                <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '40%', background: 'linear-gradient(to top, rgba(0,0,0,0.4) 0%, transparent 100%)' }} />
+              </div>
+              <div style={{ padding: '25px' }}>
+                <h3 className="text-brand" style={{ fontSize: '28px', fontWeight: '900', marginBottom: '15px', lineHeight: '1.1' }}>{plan.title}</h3>
+                <p className="text-secondary" style={{ fontSize: '16px', lineHeight: '1.6' }}>{plan.text}</p>
+              </div>
             </div>
           ))}
         </div>

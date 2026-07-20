@@ -16,6 +16,8 @@ export default function HomePage() {
   const [currentImage, setCurrentImage] = useState(0);
   const [hoveredLink, setHoveredLink] = useState<string | null>(null);
 
+  const ATTENDANCE_SYSTEM_ENABLED = false; // Temporalmente desactivado — cambiar a true para reactivar el registro de asistencia
+
   const heroImages = ['/Images/gym-hero1.jpeg', '/Images/gym-hero2.jpeg', '/Images/gym-hero3.jpeg', '/Images/gym-hero4.jpeg'];
 
   useEffect(() => {
@@ -191,26 +193,30 @@ export default function HomePage() {
               <h1 style={{ fontSize: 'clamp(40px, 8vw, 80px)', fontWeight: '900', textTransform: 'uppercase', lineHeight: '1', marginBottom: '20px' }}>
                 Potencia tu <span className="text-brand">Mente</span><br/>Entrena tu Cuerpo
               </h1>
-              <button onClick={() => setShowForm(true)} style={{ backgroundColor: 'var(--color-brand)', color: 'black', padding: '18px 35px', borderRadius: '40px', fontWeight: '800', border: 'none', cursor: 'pointer' }}>
-                REGISTRAR ASISTENCIA
-              </button>
+              {ATTENDANCE_SYSTEM_ENABLED && (
+                <button onClick={() => setShowForm(true)} style={{ backgroundColor: 'var(--color-brand)', color: 'black', padding: '18px 35px', borderRadius: '40px', fontWeight: '800', border: 'none', cursor: 'pointer' }}>
+                  REGISTRAR ASISTENCIA
+                </button>
+              )}
             </>
           ) : (
-            <div className="bg-surface" style={{ width: '100%', maxWidth: '400px', padding: '40px', borderRadius: '30px', border: '1px solid var(--border-subtle)', textAlign: 'left', margin: '0 auto' }}>
-              {!sent ? (
-                <form onSubmit={handleSubmit}>
-                  <h2 style={{ fontSize: '20px', fontWeight: '900', marginBottom: '30px', textTransform: 'uppercase' }}>Confirmar <span className="text-brand">Ingreso</span></h2>
-                  <input name="nombre" required placeholder="tu nombre" className="bg-input" style={{ width: '100%', border: '1px solid var(--border-input)', padding: '15px', borderRadius: '15px', color: 'white', marginBottom: '15px', outline: 'none' }} />
-                  <input name="email" type="email" required placeholder="alumno@endorfitness.cl" className="bg-input" style={{ width: '100%', border: '1px solid var(--border-input)', padding: '15px', borderRadius: '15px', color: 'white', marginBottom: '25px', outline: 'none' }} />
-                  <button disabled={loading} style={{ width: '100%', backgroundColor: 'var(--color-brand)', color: 'black', padding: '18px', borderRadius: '15px', fontWeight: '800', border: 'none', cursor: 'pointer', minHeight: '54px' }}>
-                    {loading ? 'SINCRONIZANDO...' : 'CONFIRMAR INGRESO'}
-                  </button>
-                  <button onClick={() => setShowForm(false)} style={{ display: 'block', width: '100%', marginTop: '15px', padding: '12px 0', fontSize: '12px', color: 'var(--text-muted)', cursor: 'pointer', background: 'none', border: 'none', minHeight: '44px', textAlign: 'center' }}>VOLVER ATRÁS</button>
-                </form>
-              ) : (
-                <div style={{ textAlign: 'center' }}><h3>¡REGISTRO EXITOSO!</h3><p className="text-brand">Dalo todo en la clase 💪🏻</p></div>
-              )}
-            </div>
+            ATTENDANCE_SYSTEM_ENABLED && (
+              <div className="bg-surface" style={{ width: '100%', maxWidth: '400px', padding: '40px', borderRadius: '30px', border: '1px solid var(--border-subtle)', textAlign: 'left', margin: '0 auto' }}>
+                {!sent ? (
+                  <form onSubmit={handleSubmit}>
+                    <h2 style={{ fontSize: '20px', fontWeight: '900', marginBottom: '30px', textTransform: 'uppercase' }}>Confirmar <span className="text-brand">Ingreso</span></h2>
+                    <input name="nombre" required placeholder="tu nombre" className="bg-input" style={{ width: '100%', border: '1px solid var(--border-input)', padding: '15px', borderRadius: '15px', color: 'white', marginBottom: '15px', outline: 'none' }} />
+                    <input name="email" type="email" required placeholder="alumno@endorfitness.cl" className="bg-input" style={{ width: '100%', border: '1px solid var(--border-input)', padding: '15px', borderRadius: '15px', color: 'white', marginBottom: '25px', outline: 'none' }} />
+                    <button disabled={loading} style={{ width: '100%', backgroundColor: 'var(--color-brand)', color: 'black', padding: '18px', borderRadius: '15px', fontWeight: '800', border: 'none', cursor: 'pointer', minHeight: '54px' }}>
+                      {loading ? 'SINCRONIZANDO...' : 'CONFIRMAR INGRESO'}
+                    </button>
+                    <button onClick={() => setShowForm(false)} style={{ display: 'block', width: '100%', marginTop: '15px', padding: '12px 0', fontSize: '12px', color: 'var(--text-muted)', cursor: 'pointer', background: 'none', border: 'none', minHeight: '44px', textAlign: 'center' }}>VOLVER ATRÁS</button>
+                  </form>
+                ) : (
+                  <div style={{ textAlign: 'center' }}><h3>¡REGISTRO EXITOSO!</h3><p className="text-brand">Dalo todo en la clase 💪🏻</p></div>
+                )}
+              </div>
+            )
           )}
         </div>
         {/* --- DOTS INDICADORES --- */}

@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
-import { DOJO } from '../layout';
+import { DOJO } from '../_components/dojo-tokens';
 import { DisciplineSeal } from '../_components/DisciplineSeal';
 import { ScheduleBoard } from '../_components/ScheduleBoard';
+import AchievementsSection from '../_components/AchievementsSection';
+import type { Achievement } from '../_components/AchievementsSection';
 
 export const metadata: Metadata = {
   title: 'Karate Kyokushin | Dojo Ichigeki Cañete',
@@ -9,6 +11,8 @@ export const metadata: Metadata = {
 };
 
 export default function KaratePage() {
+  const achievements: Achievement[] = [];
+
   return (
     <section style={{ maxWidth: '820px', margin: '0 auto', padding: '70px 24px 100px' }}>
       <div style={{ display: 'flex', gap: '30px', alignItems: 'center', flexWrap: 'wrap', marginBottom: '40px' }}>
@@ -73,6 +77,8 @@ export default function KaratePage() {
       <p style={{ fontSize: '15px', lineHeight: 1.7, color: DOJO.paper, marginBottom: 0 }}>
         Senpai Ramón Sanhueza y Senpai Elizabeth Torres.
       </p>
+
+      <AchievementsSection posts={achievements} />
     </section>
   );
 }

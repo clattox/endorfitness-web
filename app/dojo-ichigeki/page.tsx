@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { DOJO } from './layout';
+import { DOJO } from './_components/dojo-tokens';
 import { DisciplineSeal } from './_components/DisciplineSeal';
 
 const VALUES = ['Disciplina', 'Respeto', 'Esfuerzo', 'Unión'];

@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { DOJO } from '../layout';
+import { DOJO } from './dojo-tokens';
 
 // El "sello" es el elemento signature que se repite en las 3 páginas:
 // un anillo doble tipo timbre alrededor del logo real de cada disciplina,

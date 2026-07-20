@@ -1,4 +1,4 @@
-import { DOJO } from '../layout';
+import { DOJO } from './dojo-tokens';
 
 type ScheduleItem = { day: string; time: string };
 

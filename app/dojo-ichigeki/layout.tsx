@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Bebas_Neue } from 'next/font/google';
 import Link from 'next/link';
+import { DOJO } from './_components/dojo-tokens';
 
 // Fuente display condensada — la usamos SOLO para titulares grandes,
 // el cuerpo de texto sigue en system-ui para no pelear con el resto del sitio.
@@ -14,17 +15,6 @@ export const metadata: Metadata = {
   title: 'Dojo Ichigeki Cañete | Endorfitness',
   description:
     'Karate Kyokushin y Kickboxing Ichigeki en Cañete. Entrenamos el cuerpo, fortalecemos el carácter.',
-};
-
-// Paleta propia del dojo — deliberadamente NO reutiliza las variables
-// --color-brand / --bg-primary del sitio principal, para que se note
-// la separación de marca que pidió el cliente.
-export const DOJO = {
-  black: '#0B0B0C',
-  redDark: '#7A0A1D',
-  red: '#C4122E',
-  paper: '#F4F0E6',
-  grey: '#9A9690',
 };
 
 export default function DojoLayout({ children }: { children: React.ReactNode }) {

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { createClient } from '@supabase/supabase-js';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
@@ -61,13 +62,13 @@ export default function HomePage() {
       {/* --- NAVEGACIÓN --- */}
       <nav style={{ padding: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', maxWidth: '1200px', margin: '0 auto', position: 'relative', zIndex: 20 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="var(--color-brand)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M14 3C10 3 7 6 7 10c0 3 2 5 3 6l-1 8h10l-1-8c1-1 3-3 3-6 0-4-3-7-7-7z"/>
-            <path d="M10 14c2 1 4 1 4 1s2 0 4-1"/>
-            <path d="M12 8v3"/>
-            <path d="M16 8v3"/>
-          </svg>
-          <span style={{ fontWeight: '800' }}>STUDIO <span className="text-brand">ENDORFITNESS</span></span>
+          <Image src="/logo-navbar.png" alt="Endorfitness" width={40} height={40} priority />
+          <span style={{ fontWeight: '800' }}>ESTUDIO <span className="text-brand">ENDORFITNESS</span></span>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 'clamp(8px, 2vw, 20px)' }}>
+          <a href="#planes" style={{ fontSize: 'clamp(11px, 2.5vw, 13px)', fontWeight: '700', letterSpacing: '1px', textTransform: 'uppercase', color: 'var(--text-muted)', textDecoration: 'none' }}>Acondicionamiento</a>
+          <Link href="/dojo-ichigeki/karate" style={{ fontSize: 'clamp(11px, 2.5vw, 13px)', fontWeight: '700', letterSpacing: '1px', textTransform: 'uppercase', color: 'var(--text-muted)', textDecoration: 'none' }}>Karate</Link>
+          <Link href="/dojo-ichigeki/kickboxing" style={{ fontSize: 'clamp(11px, 2.5vw, 13px)', fontWeight: '700', letterSpacing: '1px', textTransform: 'uppercase', color: 'var(--text-muted)', textDecoration: 'none' }}>Kickboxing</Link>
         </div>
       </nav>
 
@@ -149,7 +150,7 @@ export default function HomePage() {
           <div style={{ marginBottom: '70px', maxWidth: '600px' }}>
             <span style={{ fontSize: '13px', fontWeight: '700', color: 'var(--color-brand)', letterSpacing: '3px', textTransform: 'uppercase' }}>NUESTRO ENFOQUE</span>
             <h2 style={{ fontSize: 'clamp(28px, 5vw, 48px)', fontWeight: '900', textTransform: 'uppercase', lineHeight: '1', marginTop: '15px' }}>
-              MÁS QUE UN <span className="text-brand">STUDIO</span>
+              MÁS QUE UN <span className="text-brand">ESTUDIO</span>
             </h2>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '30px' }}>
@@ -209,7 +210,7 @@ export default function HomePage() {
       </section>
 
       {/* --- SECCIÓN PLANES --- */}
-      <section style={{ maxWidth: '1200px', margin: '0 auto', padding: '100px 20px' }}>
+      <section id="planes" style={{ maxWidth: '1200px', margin: '0 auto', padding: '100px 20px' }}>
         <h2 className="modern-title">
           PLANES<br/>PRESENCIALES
         </h2>
@@ -217,7 +218,7 @@ export default function HomePage() {
           {[
             { img: '/Images/gym-hero2.jpeg', title: 'ENTRENAMIENTO GRUPAL', text: 'Entrena con rutinas planificadas mensualmente acompañada de personas con tu misma energía.' },
             { img: '/Images/gym-hero4.jpeg', title: 'ENTRENAMIENTO PERSONALIZADO', text: 'Un plan 100% diseñado para tus metas y tu ritmo, con atención exclusiva de un profesional.' },
-            { img: '/Images/gym-hero1.jpeg', title: 'KICKBOXING STUDIO', text: 'Clases y personalizados los martes y jueves a las 18:00. ¡Ven a liberar toda tu energía!' }
+            { img: '/Images/gym-hero1.jpeg', title: 'KICKBOXING ESTUDIO', text: 'Clases y personalizados los martes y jueves a las 18:00. ¡Ven a liberar toda tu energía!' }
           ].map((plan, i) => (
             <div key={i} style={{ textAlign: 'left' }}>
               <Image src={plan.img} alt={plan.title} width={600} height={400} priority={i === 0} quality={75} style={{ width: '100%', borderRadius: '30px', height: '400px', objectFit: 'cover', marginBottom: '25px' }} sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" />

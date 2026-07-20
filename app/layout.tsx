@@ -14,15 +14,24 @@ const geistMono = Geist_Mono({
 
 // METADATOS PERSONALIZADOS PARA SEO
 export const metadata: Metadata = {
+  metadataBase: new URL('https://endorfitness.cl'),
   title: 'Endorfitness | Entrenamiento Inteligente en Cañete',
   description: 'Studio de entrenamiento funcional, personalizado y kickboxing en Cañete. Potencia tu mente y entrena tu cuerpo con expertos.',
   keywords: ['Gimnasio Cañete', 'Kickboxing Cañete', 'Entrenamiento Funcional', 'Endorfitness'],
+  icons: {
+    icon: [
+      { url: '/favicon.ico' },
+      { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+    ],
+    apple: '/apple-touch-icon.png',
+  },
   openGraph: {
     title: 'Endorfitness Cañete',
     description: 'Entrenamiento de alto rendimiento y bienestar.',
     images: [
       {
-        url: '/Images/gym-local.jpeg', // Imagen que aparecerá al compartir el link
+        url: '/Images/gym-hero1.jpeg',
         width: 1200,
         height: 630,
       },

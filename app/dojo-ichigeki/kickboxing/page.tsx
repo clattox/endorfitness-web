@@ -1,0 +1,84 @@
+import type { Metadata } from 'next';
+import { DOJO } from '../layout';
+import { DisciplineSeal } from '../_components/DisciplineSeal';
+import { ScheduleBoard } from '../_components/ScheduleBoard';
+
+export const metadata: Metadata = {
+  title: 'Kickboxing Ichigeki | Dojo Ichigeki Cañete',
+  description: 'Clases de Kickboxing Ichigeki en el Dojo Ichigeki Cañete, lunes, miércoles y viernes.',
+};
+
+export default function KickboxingPage() {
+  return (
+    <section style={{ maxWidth: '820px', margin: '0 auto', padding: '70px 24px 100px' }}>
+      <div style={{ display: 'flex', gap: '30px', alignItems: 'center', flexWrap: 'wrap', marginBottom: '40px' }}>
+        <DisciplineSeal
+          src="/Images/dojo/logo-ichigeki-academy.png"
+          alt="Ichigeki International Academy"
+          size={140}
+          rotate={4}
+        />
+        <div>
+          <span style={{ fontSize: '12px', letterSpacing: '3px', color: DOJO.red, textTransform: 'uppercase' }}>
+            Ichigeki International Academy
+          </span>
+          <h1
+            style={{
+              fontFamily: 'var(--font-display)',
+              fontSize: 'clamp(38px, 7vw, 64px)',
+              letterSpacing: '1px',
+              lineHeight: 1,
+              marginTop: '10px',
+            }}
+          >
+            KICKBOXING <span style={{ color: DOJO.red }}>ICHIGEKI</span>
+          </h1>
+        </div>
+      </div>
+
+      <p style={{ fontSize: '16px', lineHeight: 1.7, color: DOJO.grey, marginBottom: '50px' }}>
+        Kickboxing Ichigeki combina golpes de puño y pierna con un trabajo físico intenso,
+        bajo la metodología de Ichigeki International Academy — &quot;ichigeki&quot;, un solo
+        golpe decisivo.
+      </p>
+
+      <h2
+        style={{
+          fontFamily: 'var(--font-display)',
+          fontSize: '22px',
+          letterSpacing: '1px',
+          marginBottom: '18px',
+        }}
+      >
+        HORARIO
+      </h2>
+      <ScheduleBoard
+        items={[
+          { day: 'Lunes', time: '20:30' },
+          { day: 'Miércoles', time: '20:30' },
+          { day: 'Viernes', time: '20:15' },
+        ]}
+      />
+
+      <p style={{ fontSize: '13px', color: DOJO.grey, marginTop: '16px', lineHeight: 1.6 }}>
+        Nota: el horario de &quot;Kickboxing recreativo&quot; (lunes y miércoles 17:30) es una
+        clase distinta del estudio general, no forma parte de esta disciplina. Avísame si
+        quieres que también la enlacemos desde aquí.
+      </p>
+
+      <h2
+        style={{
+          fontFamily: 'var(--font-display)',
+          fontSize: '22px',
+          letterSpacing: '1px',
+          margin: '40px 0 18px',
+        }}
+      >
+        INSTRUCTORES
+      </h2>
+      <p style={{ fontSize: '15px', lineHeight: 1.7, color: DOJO.paper, marginBottom: 0 }}>
+        Senpai Ramón Sanhueza y Senpai Elizabeth Torres.
+      </p>
+    </section>
+  );
+}

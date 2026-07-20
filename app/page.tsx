@@ -65,7 +65,7 @@ export default function HomePage() {
       {/* --- NAVEGACIÓN --- */}
       <nav className="main-nav">
         <div className="nav-logo">
-          <Image src="/logo-navbar.png" alt="Endorfitness" width={40} height={40} priority />
+          <Image src="/logo-navbar.png" alt="Endorfitness" width={50} height={50} priority />
           <span>ESTUDIO <span className="text-brand">ENDORFITNESS</span></span>
         </div>
         <div className="nav-links">
@@ -138,7 +138,7 @@ export default function HomePage() {
           align-items: center;
           gap: 10px;
           font-weight: 800;
-          font-size: 14px;
+          font-size: 16px;
           white-space: nowrap;
           color: var(--text-primary);
         }
@@ -176,7 +176,7 @@ export default function HomePage() {
             padding: 14px 16px;
           }
           .nav-logo {
-            font-size: 13px;
+            font-size: 15px;
           }
           .nav-links {
             gap: 10px;
@@ -443,7 +443,7 @@ export default function HomePage() {
         target="_blank" 
         className="pill-whatsapp"
         style={{ 
-          position: 'fixed', bottom: '30px', right: '30px', backgroundColor: 'var(--color-whatsapp)', 
+          position: 'fixed', bottom: '30px', right: '30px', backgroundColor: '#23583A', 
           padding: '12px 24px', borderRadius: '50px', display: 'flex', justifyContent: 'center', 
           alignItems: 'center', gap: '12px', textDecoration: 'none', zIndex: 100, 
           boxShadow: '0 10px 20px rgba(0,0,0,0.3)', color: 'white', fontWeight: '700' 

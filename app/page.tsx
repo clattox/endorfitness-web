@@ -1,6 +1,7 @@
  'use client';
 
 import { useState, useEffect } from 'react';
+import Image from 'next/image';
 import { createClient } from '@supabase/supabase-js';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
@@ -71,7 +72,26 @@ export default function HomePage() {
       </nav>
 
       {/* --- HERO --- */}
-      <header key={currentImage} style={{ minHeight: '100svh', position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundImage: `url("${heroImages[currentImage]}")`, backgroundSize: 'cover', backgroundPosition: 'center', transition: 'opacity 0.8s ease-in-out' }}>
+      <header style={{ minHeight: '100svh', position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+        {/* --- BACKGROUND IMAGES CON OPACITY --- */}
+        {heroImages.map((img, i) => (
+          <div
+            key={i}
+            style={{
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              backgroundImage: `url("${img}")`,
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+              opacity: i === currentImage ? 1 : 0,
+              transition: 'opacity 1.2s ease-in-out',
+              zIndex: 0,
+            }}
+          />
+        ))}
         <div className="hero-overlay" style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 1 }}></div>
         <div style={{ position: 'relative', zIndex: 10, textAlign: 'center', padding: '80px 20px' }} className="animate-fade">
           {!showForm ? (
@@ -200,7 +220,7 @@ export default function HomePage() {
             { img: '/Images/gym-hero1.jpeg', title: 'KICKBOXING STUDIO', text: 'Clases y personalizados los martes y jueves a las 18:00. ¡Ven a liberar toda tu energía!' }
           ].map((plan, i) => (
             <div key={i} style={{ textAlign: 'left' }}>
-              <img src={plan.img} alt={plan.title} style={{ width: '100%', borderRadius: '30px', height: '400px', objectFit: 'cover', marginBottom: '25px' }} />
+              <Image src={plan.img} alt={plan.title} width={600} height={400} priority={i === 0} quality={75} style={{ width: '100%', borderRadius: '30px', height: '400px', objectFit: 'cover', marginBottom: '25px' }} sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" />
               <h3 className="text-brand" style={{ fontSize: '28px', fontWeight: '900', marginBottom: '15px', lineHeight: '1.1' }}>{plan.title}</h3>
               <p className="text-secondary" style={{ fontSize: '16px', lineHeight: '1.6' }}>{plan.text}</p>
             </div>

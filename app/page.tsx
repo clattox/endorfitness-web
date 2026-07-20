@@ -497,6 +497,19 @@ export default function HomePage() {
           >
             Política de Privacidad
           </Link>
+          <a
+            href="https://claunet.cl"
+            target="_blank"
+            style={{
+              fontSize: '11px',
+              color: 'var(--text-dim)',
+              textDecoration: 'none',
+              fontWeight: 400,
+              letterSpacing: '0.5px',
+            }}
+          >
+            Desarrollado por ClauNet
+          </a>
         </div>
       </footer>
 

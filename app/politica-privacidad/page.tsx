@@ -66,9 +66,8 @@ export default function PoliticaPrivacidadPage() {
         El responsable del tratamiento de tus datos personales es:
       </p>
       <ul style={{ fontSize: '15px', lineHeight: 1.7, color: '#333333', marginBottom: '30px', paddingLeft: '20px' }}>
-        <li><strong>Endorfitness Cañete</strong> — Estudio de entrenamiento funcional y artes marciales.</li>
-        <li>Contacto: <a href="https://wa.me/56966862346" style={{ color: '#D85A30' }}>WhatsApp +56 9 6686 2346</a></li>
-        <li>Correo electrónico de contacto para temas de privacidad: disponible a través del WhatsApp oficial.</li>
+        <li><strong>Endorfitness Cañete</strong> — Estudio de entrenamiento funcional y artes marciales, representado por <strong>Elizabeth Torres Silva</strong>.</li>
+        <li>Correo electrónico de contacto para temas de privacidad: <a href="mailto:tottyes@gmail.com" style={{ color: '#D85A30' }}>tottyes@gmail.com</a></li>
       </ul>
 
       {/* 2. Datos que recopilamos */}
@@ -174,8 +173,8 @@ export default function PoliticaPrivacidadPage() {
         <li><strong>Portabilidad:</strong> Solicitar la entrega de tus datos en un formato estructurado.</li>
       </ul>
       <p style={{ fontSize: '15px', lineHeight: 1.7, color: '#333333', marginBottom: '30px' }}>
-        Para ejercer cualquiera de estos derechos, contáctanos a través de{' '}
-        <a href="https://wa.me/56966862346" style={{ color: '#D85A30' }}>WhatsApp +56 9 6686 2346</a>.
+        Para ejercer cualquiera de estos derechos, escríbenos a{' '}
+        <a href="mailto:tottyes@gmail.com" style={{ color: '#D85A30' }}>tottyes@gmail.com</a>.
         Responderemos a tu solicitud dentro de los plazos establecidos por la ley.
       </p>
 
@@ -209,8 +208,8 @@ export default function PoliticaPrivacidadPage() {
       <SectionTitle>10. Contacto</SectionTitle>
       <p style={{ fontSize: '15px', lineHeight: 1.7, color: '#333333', marginBottom: '30px' }}>
         Si tienes preguntas sobre esta política de privacidad o sobre el tratamiento de tus
-        datos personales, puedes contactarnos en cualquier momento a través de{' '}
-        <a href="https://wa.me/56966862346" style={{ color: '#D85A30' }}>WhatsApp +56 9 6686 2346</a>.
+        datos personales, puedes contactarnos en cualquier momento a través del correo{' '}
+        <a href="mailto:tottyes@gmail.com" style={{ color: '#D85A30' }}>tottyes@gmail.com</a>.
       </p>
 
       <hr style={{ border: 'none', borderTop: '1px solid #EEEEEE', margin: '40px 0' }} />

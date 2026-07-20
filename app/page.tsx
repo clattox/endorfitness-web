@@ -1,4 +1,4 @@
- 'use client';
+'use client';
 
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
@@ -60,7 +60,7 @@ export default function HomePage() {
   };
 
   return (
-    <div className="bg-primary" style={{ minHeight: '100vh', fontFamily: 'system-ui, sans-serif', position: 'relative', overflowX: 'hidden' }}>
+    <div style={{ minHeight: '100vh', fontFamily: 'system-ui, sans-serif', position: 'relative', overflowX: 'hidden', backgroundColor: '#FFFFFF' }}>
 
       {/* --- NAVEGACIÓN --- */}
       <nav className="main-nav">
@@ -76,32 +76,21 @@ export default function HomePage() {
             onMouseLeave={() => setHoveredLink(null)}
             onTouchStart={() => setHoveredLink(hoveredLink === 'acondicionamiento' ? null : 'acondicionamiento')}
             style={{
-              color: hoveredLink === 'acondicionamiento' ? 'var(--color-brand)' : 'var(--text-muted)',
+              color: hoveredLink === 'acondicionamiento' ? 'var(--color-brand)' : 'var(--text-secondary)',
               transition: 'color 0.2s ease',
             }}
           >Acondicionamiento</a>
           <Link
-            href="/dojo-ichigeki/karate"
+            href="/dojo-ichigeki"
             className="nav-link"
-            onMouseEnter={() => setHoveredLink('karate')}
+            onMouseEnter={() => setHoveredLink('dojo')}
             onMouseLeave={() => setHoveredLink(null)}
-            onTouchStart={() => setHoveredLink(hoveredLink === 'karate' ? null : 'karate')}
+            onTouchStart={() => setHoveredLink(hoveredLink === 'dojo' ? null : 'dojo')}
             style={{
-              color: hoveredLink === 'karate' ? '#C4122E' : '#C4122E',
+              color: hoveredLink === 'dojo' ? 'var(--color-brand)' : 'var(--text-secondary)',
               transition: 'color 0.2s ease',
             }}
-          >Karate</Link>
-          <Link
-            href="/dojo-ichigeki/kickboxing"
-            className="nav-link"
-            onMouseEnter={() => setHoveredLink('kickboxing')}
-            onMouseLeave={() => setHoveredLink(null)}
-            onTouchStart={() => setHoveredLink(hoveredLink === 'kickboxing' ? null : 'kickboxing')}
-            style={{
-              color: hoveredLink === 'kickboxing' ? '#C4122E' : '#C4122E',
-              transition: 'color 0.2s ease',
-            }}
-          >Kickboxing</Link>
+          >Dojo Ichigeki</Link>
         </div>
       </nav>
 
@@ -115,6 +104,7 @@ export default function HomePage() {
           margin: 0 auto;
           position: relative;
           z-index: 20;
+          background-color: #FFFFFF;
         }
         .nav-logo {
           display: flex;
@@ -123,6 +113,7 @@ export default function HomePage() {
           font-weight: 800;
           font-size: 14px;
           white-space: nowrap;
+          color: #111111;
         }
         .nav-links {
           display: flex;
@@ -166,78 +157,92 @@ export default function HomePage() {
       `}</style>
 
       {/* --- HERO --- */}
-      <header style={{ minHeight: '100svh', position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
-        {/* --- BACKGROUND IMAGES CON OPACITY --- */}
-        {heroImages.map((img, i) => (
-          <div
-            key={i}
-            style={{
-              position: 'absolute',
-              top: 0,
-              left: 0,
-              right: 0,
-              bottom: 0,
-              backgroundImage: `url("${img}")`,
-              backgroundSize: 'cover',
-              backgroundPosition: 'center',
-              opacity: i === currentImage ? 1 : 0,
-              transition: 'opacity 1.2s ease-in-out',
-              zIndex: 0,
-            }}
-          />
-        ))}
-        <div className="hero-overlay" style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 1 }}></div>
-        <div style={{ position: 'relative', zIndex: 10, textAlign: 'center', padding: '80px 20px' }} className="animate-fade">
-          {!showForm ? (
-            <>
-              <h1 style={{ fontSize: 'clamp(40px, 8vw, 80px)', fontWeight: '900', textTransform: 'uppercase', lineHeight: '1', marginBottom: '20px' }}>
-                Potencia tu <span className="text-brand">Mente</span><br/>Entrena tu Cuerpo
-              </h1>
-              {ATTENDANCE_SYSTEM_ENABLED && (
-                <button onClick={() => setShowForm(true)} style={{ backgroundColor: 'var(--color-brand)', color: 'black', padding: '18px 35px', borderRadius: '40px', fontWeight: '800', border: 'none', cursor: 'pointer' }}>
-                  REGISTRAR ASISTENCIA
-                </button>
-              )}
-            </>
-          ) : (
-            ATTENDANCE_SYSTEM_ENABLED && (
-              <div className="bg-surface" style={{ width: '100%', maxWidth: '400px', padding: '40px', borderRadius: '30px', border: '1px solid var(--border-subtle)', textAlign: 'left', margin: '0 auto' }}>
-                {!sent ? (
-                  <form onSubmit={handleSubmit}>
-                    <h2 style={{ fontSize: '20px', fontWeight: '900', marginBottom: '30px', textTransform: 'uppercase' }}>Confirmar <span className="text-brand">Ingreso</span></h2>
-                    <input name="nombre" required placeholder="tu nombre" className="bg-input" style={{ width: '100%', border: '1px solid var(--border-input)', padding: '15px', borderRadius: '15px', color: 'white', marginBottom: '15px', outline: 'none' }} />
-                    <input name="email" type="email" required placeholder="alumno@endorfitness.cl" className="bg-input" style={{ width: '100%', border: '1px solid var(--border-input)', padding: '15px', borderRadius: '15px', color: 'white', marginBottom: '25px', outline: 'none' }} />
-                    <button disabled={loading} style={{ width: '100%', backgroundColor: 'var(--color-brand)', color: 'black', padding: '18px', borderRadius: '15px', fontWeight: '800', border: 'none', cursor: 'pointer', minHeight: '54px' }}>
-                      {loading ? 'SINCRONIZANDO...' : 'CONFIRMAR INGRESO'}
-                    </button>
-                    <button onClick={() => setShowForm(false)} style={{ display: 'block', width: '100%', marginTop: '15px', padding: '12px 0', fontSize: '12px', color: 'var(--text-muted)', cursor: 'pointer', background: 'none', border: 'none', minHeight: '44px', textAlign: 'center' }}>VOLVER ATRÁS</button>
-                  </form>
-                ) : (
-                  <div style={{ textAlign: 'center' }}><h3>¡REGISTRO EXITOSO!</h3><p className="text-brand">Dalo todo en la clase 💪🏻</p></div>
-                )}
-              </div>
-            )
-          )}
-        </div>
-        {/* --- DOTS INDICADORES --- */}
-        <div style={{ position: 'absolute', bottom: '40px', left: 0, right: 0, zIndex: 20, display: 'flex', justifyContent: 'center', gap: '12px' }}>
-          {heroImages.map((_, i) => (
-            <button
-              key={i}
-              onClick={() => setCurrentImage(i)}
-              style={{
-                width: '14px',
-                height: '14px',
-                borderRadius: '50%',
-                border: '2px solid white',
-                backgroundColor: i === currentImage ? 'var(--color-brand)' : 'transparent',
-                cursor: 'pointer',
-                padding: 0,
-                transition: 'background-color 0.3s ease',
-              }}
-              aria-label={`Ir a imagen ${i + 1}`}
-            />
-          ))}
+      <header style={{ minHeight: '100svh', position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', backgroundColor: '#FFFFFF' }}>
+        <div style={{ position: 'relative', zIndex: 10, width: '100%', maxWidth: '1200px', margin: '0 auto', padding: '40px 20px', display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '60px' }}>
+          
+          {/* Left: Text content */}
+          <div style={{ flex: '1 1 45%', minWidth: '280px' }} className="animate-fade">
+            {!showForm ? (
+              <>
+                <p style={{ fontSize: '14px', fontWeight: '700', color: 'var(--color-brand)', letterSpacing: '3px', textTransform: 'uppercase', marginBottom: '16px' }}>
+                  Entrenamiento Inteligente
+                </p>
+                <h1 style={{ fontSize: 'clamp(36px, 6vw, 64px)', fontWeight: '900', textTransform: 'uppercase', lineHeight: '1', marginBottom: '24px', color: '#111111' }}>
+                  Potencia tu <span className="text-brand">Mente</span><br/>Entrena tu Cuerpo
+                </h1>
+                <p style={{ fontSize: '16px', lineHeight: '1.7', color: 'var(--text-secondary)', marginBottom: '36px', maxWidth: '440px' }}>
+                  Entrenamiento funcional, personalizado y artes marciales en Cañete. Descubre tu mejor versión.
+                </p>
+                <a
+                  href="#planes"
+                  style={{ display: 'inline-block', backgroundColor: 'var(--color-brand)', color: '#FFFFFF', padding: '16px 36px', borderRadius: '40px', fontWeight: '800', fontSize: '14px', letterSpacing: '1px', textTransform: 'uppercase', textDecoration: 'none', border: 'none', cursor: 'pointer', transition: 'all 0.2s ease' }}
+                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--color-brand-dim)'; e.currentTarget.style.transform = 'scale(1.03)'; }}
+                  onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'var(--color-brand)'; e.currentTarget.style.transform = 'scale(1)'; }}
+                >
+                  Ver Planes
+                </a>
+              </>
+            ) : (
+              ATTENDANCE_SYSTEM_ENABLED && (
+                <div className="bg-surface" style={{ width: '100%', maxWidth: '400px', padding: '40px', borderRadius: '30px', border: '1px solid var(--border-subtle)', textAlign: 'left', margin: '0 auto' }}>
+                  {!sent ? (
+                    <form onSubmit={handleSubmit}>
+                      <h2 style={{ fontSize: '20px', fontWeight: '900', marginBottom: '30px', textTransform: 'uppercase', color: '#111111' }}>Confirmar <span className="text-brand">Ingreso</span></h2>
+                      <input name="nombre" required placeholder="tu nombre" className="bg-input" style={{ width: '100%', border: '1px solid var(--border-input)', padding: '15px', borderRadius: '15px', color: '#111111', marginBottom: '15px', outline: 'none' }} />
+                      <input name="email" type="email" required placeholder="alumno@endorfitness.cl" className="bg-input" style={{ width: '100%', border: '1px solid var(--border-input)', padding: '15px', borderRadius: '15px', color: '#111111', marginBottom: '25px', outline: 'none' }} />
+                      <button disabled={loading} style={{ width: '100%', backgroundColor: 'var(--color-brand)', color: 'white', padding: '18px', borderRadius: '15px', fontWeight: '800', border: 'none', cursor: 'pointer', minHeight: '54px' }}>
+                        {loading ? 'SINCRONIZANDO...' : 'CONFIRMAR INGRESO'}
+                      </button>
+                      <button onClick={() => setShowForm(false)} style={{ display: 'block', width: '100%', marginTop: '15px', padding: '12px 0', fontSize: '12px', color: 'var(--text-muted)', cursor: 'pointer', background: 'none', border: 'none', minHeight: '44px', textAlign: 'center' }}>VOLVER ATRÁS</button>
+                    </form>
+                  ) : (
+                    <div style={{ textAlign: 'center' }}><h3 style={{ color: '#111111' }}>¡REGISTRO EXITOSO!</h3><p className="text-brand">Dalo todo en la clase 💪🏻</p></div>
+                  )}
+                </div>
+              )
+            )}
+          </div>
+
+          {/* Right: Carousel panel */}
+          <div style={{ flex: '1 1 55%', minWidth: '280px', position: 'relative', borderRadius: '24px', overflow: 'hidden', boxShadow: '0 20px 60px rgba(0,0,0,0.12)', aspectRatio: '4/3' }}>
+            {heroImages.map((img, i) => (
+              <div
+                key={i}
+                style={{
+                  position: 'absolute',
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  backgroundImage: `url("${img}")`,
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center',
+                  opacity: i === currentImage ? 1 : 0,
+                  transition: 'opacity 1.2s ease-in-out',
+                }}
+              />
+            ))}
+            {/* Dots inside panel */}
+            <div style={{ position: 'absolute', bottom: '16px', left: 0, right: 0, zIndex: 20, display: 'flex', justifyContent: 'center', gap: '10px' }}>
+              {heroImages.map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => setCurrentImage(i)}
+                  style={{
+                    width: '10px',
+                    height: '10px',
+                    borderRadius: '50%',
+                    border: '2px solid rgba(255,255,255,0.8)',
+                    backgroundColor: i === currentImage ? '#FFFFFF' : 'transparent',
+                    cursor: 'pointer',
+                    padding: 0,
+                    transition: 'background-color 0.3s ease',
+                  }}
+                  aria-label={`Ir a imagen ${i + 1}`}
+                />
+              ))}
+            </div>
+          </div>
         </div>
       </header>
 
@@ -246,7 +251,7 @@ export default function HomePage() {
         <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
           <div style={{ marginBottom: '70px', maxWidth: '600px' }}>
             <span style={{ fontSize: '13px', fontWeight: '700', color: 'var(--color-brand)', letterSpacing: '3px', textTransform: 'uppercase' }}>NUESTRO ENFOQUE</span>
-            <h2 style={{ fontSize: 'clamp(28px, 5vw, 48px)', fontWeight: '900', textTransform: 'uppercase', lineHeight: '1', marginTop: '15px' }}>
+            <h2 style={{ fontSize: 'clamp(28px, 5vw, 48px)', fontWeight: '900', textTransform: 'uppercase', lineHeight: '1', marginTop: '15px', color: 'var(--text-primary)' }}>
               MÁS QUE UN <span className="text-brand">ESTUDIO</span>
             </h2>
           </div>
@@ -298,7 +303,7 @@ export default function HomePage() {
             ].map((box, i) => (
               <div key={i} style={{ textAlign: 'center' }}>
                 <div style={{ marginBottom: '20px', display: 'flex', justifyContent: 'center' }}>{box.icon}</div>
-                <h3 style={{ fontSize: '16px', fontWeight: '900', marginBottom: '15px', color: 'white' }}>{box.title}</h3>
+                <h3 style={{ fontSize: '16px', fontWeight: '900', marginBottom: '15px', color: 'var(--text-primary)' }}>{box.title}</h3>
                 <p className="text-muted" style={{ fontSize: '14px', lineHeight: '1.6' }}>{box.text}</p>
               </div>
             ))}
@@ -330,7 +335,7 @@ export default function HomePage() {
       <section className="bg-tertiary" style={{ padding: '100px 20px', borderTop: '1px solid var(--border-subtle)' }}>
         <div style={{ maxWidth: '900px', margin: '0 auto' }}>
           <div style={{ marginBottom: '60px', textAlign: 'center' }}>
-            <h2 style={{ fontSize: 'clamp(28px, 5vw, 48px)', fontWeight: '900', textTransform: 'uppercase', lineHeight: '1' }}>
+            <h2 style={{ fontSize: 'clamp(28px, 5vw, 48px)', fontWeight: '900', textTransform: 'uppercase', lineHeight: '1', color: 'var(--text-primary)' }}>
               POR QUÉ <span className="text-brand">ELEGIRNOS</span>
             </h2>
           </div>

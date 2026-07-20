@@ -5,32 +5,32 @@
 /* 🎨 Design Tokens — Endorfitness Brand */
 :root {
   /* Brand */
-  --color-brand: #39FF14;
-  --color-brand-dim: #2ecc10;
+  --color-brand: #D85A30;
+  --color-brand-dim: #993C1D;
 
   /* Backgrounds */
-  --bg-primary: #050505;
-  --bg-secondary: #080808;
-  --bg-tertiary: #0a0a0a;
-  --bg-surface: #111111;
-  --bg-card: #111111;
-  --bg-input: #000000;
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #FAFAF8;
+  --bg-tertiary: #F5F5F3;
+  --bg-surface: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-input: #FFFFFF;
 
   /* Text */
-  --text-primary: #ffffff;
-  --text-secondary: #cccccc;
-  --text-muted: #999999;
-  --text-dim: #666666;
+  --text-primary: #111111;
+  --text-secondary: #333333;
+  --text-muted: #888888;
+  --text-dim: #AAAAAA;
 
   /* Borders */
-  --border-subtle: #222222;
-  --border-input: #333333;
+  --border-subtle: #EEEEEE;
+  --border-input: #DDDDDD;
 
   /* WhatsApp */
   --color-whatsapp: #25D366;
 
   /* Legacy aliases (backward compat) */
-  --background: var(--bg-tertiary);
+  --background: var(--bg-primary);
   --foreground: var(--text-primary);
   --primary: var(--color-brand);
   --card: var(--bg-card);

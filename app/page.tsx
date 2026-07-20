@@ -75,6 +75,21 @@ export default function HomePage() {
             onMouseEnter={() => setHoveredLink('acondicionamiento')}
             onMouseLeave={() => setHoveredLink(null)}
             onTouchStart={() => setHoveredLink(hoveredLink === 'acondicionamiento' ? null : 'acondicionamiento')}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '4px',
+              padding: '5px 14px',
+              borderRadius: '100px',
+              fontSize: '11px',
+              fontWeight: 800,
+              letterSpacing: '1px',
+              textTransform: 'uppercase',
+              whiteSpace: 'nowrap',
+              textDecoration: 'none',
+              backgroundColor: 'var(--color-brand)',
+              color: '#FFFFFF',
+            }}
           >
             <span className="badge-label">Acondicionamiento</span>
           </a>
@@ -84,9 +99,24 @@ export default function HomePage() {
             onMouseEnter={() => setHoveredLink('dojo')}
             onMouseLeave={() => setHoveredLink(null)}
             onTouchStart={() => setHoveredLink(hoveredLink === 'dojo' ? null : 'dojo')}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '4px',
+              padding: '5px 14px',
+              borderRadius: '100px',
+              fontSize: '11px',
+              fontWeight: 800,
+              letterSpacing: '1px',
+              textTransform: 'uppercase',
+              whiteSpace: 'nowrap',
+              textDecoration: 'none',
+              backgroundColor: '#0B0B0C',
+              color: '#F4F0E6',
+            }}
           >
             <span className="badge-label">Dojo Ichigeki</span>
-            <span className="badge-sublabel">CAÑETE</span>
+            <span style={{ color: '#C4122E', fontWeight: 800 }}>CAÑETE</span>
           </Link>
         </div>
       </nav>
@@ -122,47 +152,21 @@ export default function HomePage() {
           text-decoration: none;
         }
 
-        /* --- Badge base (shared pill shape) --- */
-        .nav-badge-endorfitness,
-        .nav-badge-dojo {
-          display: inline-flex;
-          align-items: center;
-          gap: 4px;
-          padding: 5px 14px;
-          border-radius: 100px;
-          font-size: 11px;
-          font-weight: 800;
-          letter-spacing: 1px;
-          text-transform: uppercase;
-          white-space: nowrap;
+        /* --- Badge hover effects (global to pierce Link's <a>) --- */
+        :global(.nav-badge-endorfitness),
+        :global(.nav-badge-dojo) {
           transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
-        .nav-badge-endorfitness:hover,
-        .nav-badge-dojo:hover {
+        :global(.nav-badge-endorfitness:hover),
+        :global(.nav-badge-dojo:hover) {
           transform: scale(1.04);
         }
-
-        /* --- Endorfitness badge (coral solid) --- */
-        .nav-badge-endorfitness {
-          background-color: var(--color-brand);
-          color: #FFFFFF;
-        }
-        .nav-badge-endorfitness:hover {
-          background-color: var(--color-brand-dim);
+        :global(.nav-badge-endorfitness:hover) {
+          background-color: var(--color-brand-dim) !important;
           box-shadow: 0 4px 12px rgba(216, 90, 48, 0.35);
         }
-
-        /* --- Dojo Ichigeki badge (dark) --- */
-        .nav-badge-dojo {
-          background-color: #0B0B0C;
-          color: #F4F0E6;
-        }
-        .nav-badge-dojo:hover {
+        :global(.nav-badge-dojo:hover) {
           box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-        }
-        .badge-sublabel {
-          color: #C4122E;
-          font-weight: 800;
         }
 
         @media (max-width: 640px) {
@@ -177,20 +181,20 @@ export default function HomePage() {
           .nav-links {
             gap: 10px;
           }
-          .nav-badge-endorfitness,
-          .nav-badge-dojo {
-            font-size: 10px;
-            padding: 4px 12px;
+          :global(.nav-badge-endorfitness),
+          :global(.nav-badge-dojo) {
+            font-size: 10px !important;
+            padding: 4px 12px !important;
           }
         }
         @media (max-width: 375px) {
           .nav-links {
             gap: 8px;
           }
-          .nav-badge-endorfitness,
-          .nav-badge-dojo {
-            font-size: 9px;
-            padding: 3px 10px;
+          :global(.nav-badge-endorfitness),
+          :global(.nav-badge-dojo) {
+            font-size: 9px !important;
+            padding: 3px 10px !important;
           }
         }
       `}</style>

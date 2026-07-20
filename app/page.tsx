@@ -61,24 +61,19 @@ export default function HomePage() {
     <div className="bg-primary" style={{ minHeight: '100vh', fontFamily: 'system-ui, sans-serif', position: 'relative', overflowX: 'hidden' }}>
 
       {/* --- NAVEGACIÓN --- */}
-      <nav style={{ padding: 'clamp(12px, 3vw, 20px)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', maxWidth: '1200px', margin: '0 auto', position: 'relative', zIndex: 20 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 'clamp(6px, 1.5vw, 10px)' }}>
+      <nav className="main-nav">
+        <div className="nav-logo">
           <Image src="/logo-navbar.png" alt="Endorfitness" width={40} height={40} priority />
-          <span style={{ fontWeight: '800', fontSize: 'clamp(11px, 2.5vw, 14px)' }}>ESTUDIO <span className="text-brand">ENDORFITNESS</span></span>
+          <span>ESTUDIO <span className="text-brand">ENDORFITNESS</span></span>
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 'clamp(4px, 1.5vw, 20px)', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+        <div className="nav-links">
           <a
             href="#planes"
             onMouseEnter={() => setHoveredLink('acondicionamiento')}
             onMouseLeave={() => setHoveredLink(null)}
             onTouchStart={() => setHoveredLink(hoveredLink === 'acondicionamiento' ? null : 'acondicionamiento')}
             style={{
-              fontSize: 'clamp(9px, 2vw, 12px)',
-              fontWeight: '700',
-              letterSpacing: '1px',
-              textTransform: 'uppercase',
               color: hoveredLink === 'acondicionamiento' ? 'var(--color-brand)' : 'var(--text-muted)',
-              textDecoration: 'none',
               transition: 'color 0.2s ease',
             }}
           >Acondicionamiento</a>
@@ -88,12 +83,7 @@ export default function HomePage() {
             onMouseLeave={() => setHoveredLink(null)}
             onTouchStart={() => setHoveredLink(hoveredLink === 'karate' ? null : 'karate')}
             style={{
-              fontSize: 'clamp(9px, 2vw, 12px)',
-              fontWeight: '700',
-              letterSpacing: '1px',
-              textTransform: 'uppercase',
               color: hoveredLink === 'karate' ? '#C4122E' : 'var(--text-muted)',
-              textDecoration: 'none',
               transition: 'color 0.2s ease',
             }}
           >Karate</Link>
@@ -103,17 +93,72 @@ export default function HomePage() {
             onMouseLeave={() => setHoveredLink(null)}
             onTouchStart={() => setHoveredLink(hoveredLink === 'kickboxing' ? null : 'kickboxing')}
             style={{
-              fontSize: 'clamp(9px, 2vw, 12px)',
-              fontWeight: '700',
-              letterSpacing: '1px',
-              textTransform: 'uppercase',
               color: hoveredLink === 'kickboxing' ? '#C4122E' : 'var(--text-muted)',
-              textDecoration: 'none',
               transition: 'color 0.2s ease',
             }}
           >Kickboxing</Link>
         </div>
       </nav>
+
+      <style jsx>{`
+        .main-nav {
+          padding: 20px;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          max-width: 1200px;
+          margin: 0 auto;
+          position: relative;
+          z-index: 20;
+        }
+        .nav-logo {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          font-weight: 800;
+          font-size: 14px;
+          white-space: nowrap;
+        }
+        .nav-links {
+          display: flex;
+          align-items: center;
+          gap: 20px;
+        }
+        .nav-links a,
+        .nav-links a:any-link {
+          font-size: 13px;
+          font-weight: 700;
+          letter-spacing: 1px;
+          text-transform: uppercase;
+          text-decoration: none;
+        }
+        @media (max-width: 640px) {
+          .main-nav {
+            flex-direction: column;
+            gap: 10px;
+            padding: 14px 16px;
+          }
+          .nav-logo {
+            font-size: 13px;
+          }
+          .nav-links {
+            gap: 14px;
+          }
+          .nav-links a,
+          .nav-links a:any-link {
+            font-size: 12px;
+          }
+        }
+        @media (max-width: 375px) {
+          .nav-links {
+            gap: 10px;
+          }
+          .nav-links a,
+          .nav-links a:any-link {
+            font-size: 11px;
+          }
+        }
+      `}</style>
 
       {/* --- HERO --- */}
       <header style={{ minHeight: '100svh', position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>

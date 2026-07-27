@@ -4,14 +4,16 @@ import { DisciplineSeal } from '../_components/DisciplineSeal';
 import { ScheduleBoard } from '../_components/ScheduleBoard';
 import AchievementsSection from '../_components/AchievementsSection';
 import type { Achievement } from '../_components/AchievementsSection';
+import { getTorneosPorDisciplina } from '../../../sanity/lib/queries';
 
 export const metadata: Metadata = {
   title: 'Kickboxing Ichigeki | Dojo Ichigeki Cañete',
   description: 'Clases de Kickboxing Ichigeki en el Dojo Ichigeki Cañete, lunes, miércoles y viernes.',
 };
 
-export default function KickboxingPage() {
+export default async function KickboxingPage() {
   const achievements: Achievement[] = [];
+  const torneos = await getTorneosPorDisciplina('kickboxing');
 
   return (
     <section style={{ maxWidth: '820px', margin: '0 auto', padding: '70px 24px 100px' }}>
@@ -42,7 +44,7 @@ export default function KickboxingPage() {
 
       <p style={{ fontSize: '16px', lineHeight: 1.7, color: DOJO.grey, marginBottom: '50px' }}>
         Kickboxing Ichigeki combina golpes de puño y pierna con un trabajo físico intenso,
-        bajo la metodología de Ichigeki International Academy — &quot;ichigeki&quot;, un solo
+        bajo la metodología de Ichigeki International Academy — "ichigeki", un solo
         golpe decisivo.
       </p>
 
@@ -65,7 +67,7 @@ export default function KickboxingPage() {
       />
 
       <p style={{ fontSize: '13px', color: DOJO.grey, marginTop: '16px', lineHeight: 1.6 }}>
-        Nota: el horario de &quot;Kickboxing recreativo&quot; (lunes y miércoles 17:30) es una
+        Nota: el horario de "Kickboxing recreativo" (lunes y miércoles 17:30) es una
         clase distinta del estudio general, no forma parte de esta disciplina. Avísame si
         quieres que también la enlacemos desde aquí.
       </p>
@@ -84,7 +86,7 @@ export default function KickboxingPage() {
         Senpai Ramón Sanhueza y Senpai Elizabeth Torres.
       </p>
 
-      <AchievementsSection posts={achievements} />
+      <AchievementsSection posts={achievements} torneos={torneos} />
     </section>
   );
 }

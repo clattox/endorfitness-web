@@ -4,14 +4,16 @@ import { DisciplineSeal } from '../_components/DisciplineSeal';
 import { ScheduleBoard } from '../_components/ScheduleBoard';
 import AchievementsSection from '../_components/AchievementsSection';
 import type { Achievement } from '../_components/AchievementsSection';
+import { getTorneosPorDisciplina } from '../../../sanity/lib/queries';
 
 export const metadata: Metadata = {
   title: 'Karate Kyokushin | Dojo Ichigeki Cañete',
   description: 'Clases de Karate Kyokushin en el Dojo Ichigeki Cañete, martes y jueves 19:30 hrs.',
 };
 
-export default function KaratePage() {
+export default async function KaratePage() {
   const achievements: Achievement[] = [];
+  const torneos = await getTorneosPorDisciplina('karate');
 
   return (
     <section style={{ maxWidth: '820px', margin: '0 auto', padding: '70px 24px 100px' }}>
@@ -78,7 +80,7 @@ export default function KaratePage() {
         Senpai Ramón Sanhueza y Senpai Elizabeth Torres.
       </p>
 
-      <AchievementsSection posts={achievements} />
+      <AchievementsSection posts={achievements} torneos={torneos} />
     </section>
   );
 }

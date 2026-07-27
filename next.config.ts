@@ -15,6 +15,7 @@ const securityHeaders = [
       "font-src 'self' https://fonts.gstatic.com",
       "img-src 'self' data: blob: https:",
       "connect-src 'self' https://*.supabase.co wss://*.supabase.co",
+      "frame-src 'self' https://www.facebook.com https://web.facebook.com https://www.instagram.com",
       "frame-ancestors 'self'",
     ].join("; "),
   },

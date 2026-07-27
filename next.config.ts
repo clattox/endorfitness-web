@@ -30,11 +30,11 @@ const studioSecurityHeaders = [
     key: "Content-Security-Policy",
     value: [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://endorfitness.cl https://*.sanity.io https://*.sanity.build",
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://endorfitness.cl https://*.sanity.io https://*.sanity.build https://*.sanity-cdn.com",
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.sanity.io",
       "font-src 'self' https://fonts.gstatic.com https://*.sanity.io",
       "img-src 'self' data: blob: https:",
-      "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.sanity.io https://*.sanity.build wss://*.sanity.io wss://*.sanity.build https://*.api.sanity.io https://api.sanity.io https://apicdn.sanity.io",
+      "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.sanity.io https://*.sanity.build wss://*.sanity.io wss://*.sanity.build https://*.api.sanity.io https://api.sanity.io https://apicdn.sanity.io https://*.sanity-cdn.com wss://*.sanity-cdn.com",
       "frame-ancestors 'self'",
       "worker-src 'self' blob:",
     ].join("; "),
@@ -48,16 +48,16 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        source: "/(.*)",
+        headers: securityHeaders,
+      },
+      {
         source: "/studio",
         headers: studioSecurityHeaders,
       },
       {
         source: "/studio/:path*",
         headers: studioSecurityHeaders,
-      },
-      {
-        source: "/(.*)",
-        headers: securityHeaders,
       },
     ];
   },

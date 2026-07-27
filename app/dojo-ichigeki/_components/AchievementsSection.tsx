@@ -9,24 +9,13 @@ import type { TorneoConImagen } from '../../../sanity/lib/queries';
 //  ACHIEVEMENTS SECTION — Logros y campeonatos del Dojo Ichigeki
 // ─────────────────────────────────────────────────────────────────────────────
 //
-//  CÓMO AGREGAR UN POST NUEVO (cuando Cata tenga contenido real):
+//  Las publicaciones (Facebook/Instagram embeds) vienen desde Sanity como
+//  documentos de tipo "publicacion". Cata las crea desde el Studio pegando
+//  el código "Insertar publicación" de cada red social.
 //
-//  1. En la página que corresponda (karate/page.tsx o kickboxing/page.tsx),
-//     agrega un objeto al array `posts`:
-//
-//     const posts: Achievement[] = [
-//       {
-//         id: 'post-1',
-//         embedHtml: `<iframe src="https://www.facebook.com/plugins/post.php?href=...&show_text=true&width=500" width="500" height="600" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>`,
-//       },
-//     ];
-//
-//  2. Para Instagram, el embed se ve así:
-//     `<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/XXXXX/" ...></blockquote>`
-//
-//  3. Los scripts de Facebook SDK e Instagram embed.js se cargan
-//     automáticamente con next/script (lazyOnload) cuando hay al menos
-//     un post en el array — no necesitas hacer nada extra.
+//  Los scripts de Facebook SDK e Instagram embed.js se cargan
+//  automáticamente con next/script (lazyOnload) cuando hay al menos
+//  un post en el array — no necesitas hacer nada extra.
 //
 //  URLs oficiales de los scripts (ya incluidos abajo, solo como referencia):
 //    - Facebook SDK:  https://connect.facebook.net/es_LA/sdk.js#xfbml=1&version=v22.0
@@ -361,16 +350,45 @@ export default function AchievementsSection({ posts, torneos = [] }: Props) {
               <div
                 key={post.id}
                 style={{
-                  backgroundColor: 'rgba(244,240,230,0.03)',
+                  backgroundColor: DOJO.black,
                   border: '1px solid rgba(244,240,230,0.14)',
-                  borderRadius: '6px',
-                  padding: '20px',
+                  borderRadius: '12px',
                   overflow: 'hidden',
                 }}
               >
+                {/* Header de la tarjeta */}
                 <div
-                  dangerouslySetInnerHTML={{ __html: post.embedHtml }}
-                />
+                  style={{
+                    padding: '14px 20px 0',
+                  }}
+                >
+                  <span
+                    style={{
+                      fontFamily: 'var(--font-display)',
+                      fontSize: '13px',
+                      letterSpacing: '3px',
+                      color: DOJO.red,
+                      textTransform: 'uppercase',
+                    }}
+                  >
+                    PUBLICACIÓN DESTACADA
+                  </span>
+                </div>
+                {/* Contenedor del embed con padding y scroll horizontal de seguridad */}
+                <div
+                  style={{
+                    padding: '16px 20px 20px',
+                    width: '100%',
+                    overflowX: 'auto',
+                    display: 'flex',
+                    justifyContent: 'center',
+                  }}
+                >
+                  <div
+                    style={{ minWidth: '300px', maxWidth: '100%' }}
+                    dangerouslySetInnerHTML={{ __html: post.embedHtml }}
+                  />
+                </div>
               </div>
             ))}
           </div>

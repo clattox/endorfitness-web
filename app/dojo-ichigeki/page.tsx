@@ -42,9 +42,9 @@ export default function DojoIchigekiPage() {
             right: '2%',
             top: '50%',
             transform: 'translateY(-50%)',
-            width: 'clamp(50px, 10vw, 130px)',
-            height: 'clamp(50px, 10vw, 130px)',
-            opacity: 0.18,
+            width: 'clamp(70px, 14vw, 180px)',
+            height: 'clamp(70px, 14vw, 180px)',
+            opacity: 0.4,
             pointerEvents: 'none',
           }}
         >

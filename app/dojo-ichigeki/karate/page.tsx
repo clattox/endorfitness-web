@@ -4,7 +4,7 @@ import { DisciplineSeal } from '../_components/DisciplineSeal';
 import { ScheduleBoard } from '../_components/ScheduleBoard';
 import AchievementsSection from '../_components/AchievementsSection';
 import type { Achievement } from '../_components/AchievementsSection';
-import { getTorneosPorDisciplina } from '../../../sanity/lib/queries';
+import { getTorneosPorDisciplina, getPublicacionesPorDisciplina } from '../../../sanity/lib/queries';
 
 export const revalidate = 60;
 
@@ -14,13 +14,15 @@ export const metadata: Metadata = {
 };
 
 export default async function KaratePage() {
-  const achievements: Achievement[] = [
-    {
-      id: 'fb-noticias-al-dia-kyokushin-chiloe',
-      embedHtml: `<iframe src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fpermalink.php%3Fstory_fbid%3Dpfbid0cv1UCwKorcnaUeQCaLEqEEfaLQG5Lkd4Rxq3yUXG881WohMhFRcuT7YoSJUZGHDyl%26id%3D100045542240788&show_text=true&width=500" width="500" height="767" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>`,
-    },
-  ];
-  const torneos = await getTorneosPorDisciplina('karate');
+  const [publicaciones, torneos] = await Promise.all([
+    getPublicacionesPorDisciplina('karate'),
+    getTorneosPorDisciplina('karate'),
+  ]);
+
+  const achievements: Achievement[] = publicaciones.map((p) => ({
+    id: p._id,
+    embedHtml: p.embedHtml,
+  }));
 
   return (
     <section style={{ maxWidth: '820px', margin: '0 auto', padding: '70px 24px 100px' }}>

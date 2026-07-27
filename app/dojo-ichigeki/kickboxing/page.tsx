@@ -4,7 +4,7 @@ import { DisciplineSeal } from '../_components/DisciplineSeal';
 import { ScheduleBoard } from '../_components/ScheduleBoard';
 import AchievementsSection from '../_components/AchievementsSection';
 import type { Achievement } from '../_components/AchievementsSection';
-import { getTorneosPorDisciplina } from '../../../sanity/lib/queries';
+import { getTorneosPorDisciplina, getPublicacionesPorDisciplina } from '../../../sanity/lib/queries';
 
 export const revalidate = 60;
 
@@ -14,8 +14,15 @@ export const metadata: Metadata = {
 };
 
 export default async function KickboxingPage() {
-  const achievements: Achievement[] = [];
-  const torneos = await getTorneosPorDisciplina('kickboxing');
+  const [publicaciones, torneos] = await Promise.all([
+    getPublicacionesPorDisciplina('kickboxing'),
+    getTorneosPorDisciplina('kickboxing'),
+  ]);
+
+  const achievements: Achievement[] = publicaciones.map((p) => ({
+    id: p._id,
+    embedHtml: p.embedHtml,
+  }));
 
   return (
     <section style={{ maxWidth: '820px', margin: '0 auto', padding: '70px 24px 100px' }}>

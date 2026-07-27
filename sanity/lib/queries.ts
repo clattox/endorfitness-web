@@ -28,6 +28,21 @@ function formatFecha(fecha: string): string {
   })
 }
 
+export interface Publicacion {
+  _id: string
+  titulo: string
+  embedHtml: string
+  disciplina: string[]
+  fecha?: string
+}
+
+export async function getPublicacionesPorDisciplina(disciplina: string): Promise<Publicacion[]> {
+  return client.fetch(
+    `*[_type == "publicacion" && $disciplina in disciplina] | order(fecha desc)`,
+    { disciplina }
+  )
+}
+
 export async function getTorneosPorDisciplina(disciplina: string): Promise<TorneoConImagen[]> {
   const torneos: Torneo[] = await client.fetch(
     `*[_type == "torneo" && $disciplina in disciplina && fecha >= now()] | order(fecha asc)`,

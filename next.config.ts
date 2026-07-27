@@ -44,6 +44,14 @@ const studioSecurityHeaders = [
 const nextConfig: NextConfig = {
   images: {
     unoptimized: false,
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'cdn.sanity.io',
+        port: '',
+        pathname: '/images/**',
+      },
+    ],
   },
   async headers() {
     return [

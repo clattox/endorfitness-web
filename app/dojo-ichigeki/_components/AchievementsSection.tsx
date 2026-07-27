@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
+import Image from 'next/image';
 import Script from 'next/script';
 import { DOJO } from './dojo-tokens';
 import type { TorneoConImagen } from '../../../sanity/lib/queries';
@@ -155,49 +156,44 @@ function TorneoCard({
       onClick={() => torneo.imagenUrl && onImageClick(torneo.imagenUrl)}
       style={{
         position: 'relative',
+        height: '180px',
         borderRadius: '6px',
         overflow: 'hidden',
         cursor: torneo.imagenUrl ? 'zoom-in' : 'default',
-        minHeight: '180px',
-        display: 'flex',
-        flexDirection: 'row',
         border: '1px solid rgba(244,240,230,0.14)',
         backgroundColor: DOJO.black,
       }}
     >
-      {/* Imagen de fondo con overlay — todo en un solo div con CSS background */}
+      {/* Imagen de fondo con next/image fill */}
       {torneo.imagenUrl && (
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            height: '100%',
-            backgroundImage: `url(${torneo.imagenUrl})`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            backgroundRepeat: 'no-repeat',
-          }}
-        >
-          {/* Degradado de izquierda a derecha para legibilidad */}
-          <div
-            style={{
-              position: 'absolute',
-              inset: 0,
-              background:
-                'linear-gradient(to right, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.5) 40%, rgba(0,0,0,0.3) 70%, rgba(0,0,0,0.6) 100%)',
-            }}
-          />
-        </div>
+        <Image
+          src={torneo.imagenUrl}
+          alt={torneo.titulo}
+          fill
+          sizes="(max-width: 768px) 100vw, 600px"
+          style={{ objectFit: 'cover' }}
+        />
       )}
 
-      {/* Capa de contenido (sobre la imagen y el overlay) */}
+      {/* Degradado de izquierda a derecha para legibilidad */}
       <div
         style={{
-          position: 'relative',
+          position: 'absolute',
+          inset: 0,
           zIndex: 1,
+          background:
+            'linear-gradient(to right, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.5) 40%, rgba(0,0,0,0.3) 70%, rgba(0,0,0,0.6) 100%)',
+        }}
+      />
+
+      {/* Capa de contenido (sobre la imagen y el degradado) */}
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          zIndex: 2,
           display: 'flex',
           flexDirection: 'row',
-          width: '100%',
           alignItems: 'stretch',
         }}
       >

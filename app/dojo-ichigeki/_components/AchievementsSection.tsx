@@ -43,6 +43,20 @@ interface Props {
   torneos?: TorneoConImagen[];
 }
 
+// ── Helpers ──────────────────────────────────────────────────────────────────
+
+function abrevDia(fecha: string): string {
+  const dias = ['DOM', 'LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB'];
+  const d = new Date(fecha + 'T12:00:00');
+  return dias[d.getDay()];
+}
+
+function numDia(fecha: string): string {
+  return new Date(fecha + 'T12:00:00').getDate().toString();
+}
+
+// ── Lightbox ─────────────────────────────────────────────────────────────────
+
 function Lightbox({ src, alt, onClose }: { src: string; alt: string; onClose: () => void }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -105,13 +119,208 @@ function Lightbox({ src, alt, onClose }: { src: string; alt: string; onClose: ()
         style={{
           maxWidth: '95vw',
           maxHeight: '95vh',
+          width: 'auto',
+          height: 'auto',
           objectFit: 'contain',
           display: 'block',
+          margin: '0 auto',
         }}
       />
     </dialog>
   );
 }
+
+// ── TorneoCard ───────────────────────────────────────────────────────────────
+
+function TorneoCard({
+  torneo,
+  onImageClick,
+}: {
+  torneo: TorneoConImagen;
+  onImageClick: (url: string) => void;
+}) {
+  const diaAbr = abrevDia(torneo.fecha);
+  const diaNum = numDia(torneo.fecha);
+
+  return (
+    <div
+      onClick={() => torneo.imagenUrl && onImageClick(torneo.imagenUrl)}
+      style={{
+        position: 'relative',
+        borderRadius: '6px',
+        overflow: 'hidden',
+        cursor: torneo.imagenUrl ? 'zoom-in' : 'default',
+        minHeight: '180px',
+        display: 'flex',
+        flexDirection: 'row',
+        border: '1px solid rgba(244,240,230,0.14)',
+        backgroundColor: DOJO.black,
+      }}
+    >
+      {/* Imagen de fondo con overlay */}
+      {torneo.imagenUrl && (
+        <>
+          <img
+            src={torneo.imagenUrl}
+            alt=""
+            aria-hidden
+            style={{
+              position: 'absolute',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              display: 'block',
+            }}
+          />
+          {/* Degradado de izquierda a derecha para legibilidad */}
+          <div
+            style={{
+              position: 'absolute',
+              inset: 0,
+              background:
+                'linear-gradient(to right, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.5) 40%, rgba(0,0,0,0.3) 70%, rgba(0,0,0,0.6) 100%)',
+            }}
+          />
+        </>
+      )}
+
+      {/* Capa de contenido (sobre la imagen y el overlay) */}
+      <div
+        style={{
+          position: 'relative',
+          zIndex: 1,
+          display: 'flex',
+          flexDirection: 'row',
+          width: '100%',
+          alignItems: 'stretch',
+        }}
+      >
+        {/* ── Bloque de fecha (izquierda) ── */}
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            minWidth: '90px',
+            padding: '16px 12px',
+            backgroundColor: 'rgba(0,0,0,0.5)',
+            backdropFilter: 'blur(2px)',
+            flexShrink: 0,
+          }}
+        >
+          <span
+            style={{
+              fontSize: '11px',
+              fontWeight: 700,
+              letterSpacing: '2px',
+              color: DOJO.red,
+              textTransform: 'uppercase',
+            }}
+          >
+            {diaAbr}
+          </span>
+          <span
+            style={{
+              fontSize: '32px',
+              fontWeight: 700,
+              lineHeight: 1,
+              color: DOJO.paper,
+              margin: '4px 0',
+            }}
+          >
+            {diaNum}
+          </span>
+          {torneo.hora && (
+            <span
+              style={{
+                fontSize: '11px',
+                color: DOJO.grey,
+                letterSpacing: '0.5px',
+              }}
+            >
+              {torneo.hora}
+            </span>
+          )}
+        </div>
+
+        {/* ── Contenido central (título + lugar/desc) ── */}
+        <div
+          style={{
+            flex: 1,
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'center',
+            padding: '16px 20px',
+            minWidth: 0,
+          }}
+        >
+          <h3
+            style={{
+              fontFamily: 'var(--font-display)',
+              fontSize: '18px',
+              letterSpacing: '0.5px',
+              margin: '0 0 4px',
+              color: DOJO.paper,
+            }}
+          >
+            {torneo.titulo}
+          </h3>
+          <p
+            style={{
+              fontSize: '13px',
+              color: DOJO.grey,
+              margin: 0,
+              lineHeight: 1.5,
+              overflow: 'hidden',
+              textOverflow: 'ellipsis',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            {torneo.lugar && <span>{torneo.lugar}</span>}
+            {torneo.lugar && torneo.descripcion && <span> · </span>}
+            {torneo.descripcion && <span>{torneo.descripcion}</span>}
+          </p>
+        </div>
+
+        {/* ── Pills de disciplina (derecha) ── */}
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'flex-end',
+            justifyContent: 'center',
+            gap: '6px',
+            padding: '16px 16px 16px 8px',
+            flexShrink: 0,
+          }}
+        >
+          {torneo.disciplina.map((d) => (
+            <span
+              key={d}
+              style={{
+                fontSize: '10px',
+                fontWeight: 700,
+                letterSpacing: '1px',
+                textTransform: 'uppercase',
+                color: DOJO.paper,
+                backgroundColor: `${DOJO.red}CC`,
+                padding: '3px 10px',
+                borderRadius: '12px',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              {d === 'karate' ? 'Karate' : 'Kickboxing'}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ── AchievementsSection ──────────────────────────────────────────────────────
 
 export default function AchievementsSection({ posts, torneos = [] }: Props) {
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
@@ -160,80 +369,11 @@ export default function AchievementsSection({ posts, torneos = [] }: Props) {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
             {/* Torneos desde Sanity */}
             {torneos.map((torneo) => (
-              <div
+              <TorneoCard
                 key={torneo._id}
-                style={{
-                  backgroundColor: 'rgba(244,240,230,0.03)',
-                  border: '1px solid rgba(244,240,230,0.14)',
-                  borderRadius: '6px',
-                  overflow: 'hidden',
-                }}
-              >
-                {torneo.imagenUrl && (
-                  <img
-                    src={torneo.imagenUrl}
-                    alt={torneo.titulo}
-                    onClick={() => setLightboxSrc(torneo.imagenUrl!)}
-                    style={{
-                      width: '100%',
-                      height: 'auto',
-                      maxHeight: '300px',
-                      objectFit: 'cover',
-                      display: 'block',
-                      cursor: 'zoom-in',
-                    }}
-                  />
-                )}
-                <div style={{ padding: '20px' }}>
-                  <h3
-                    style={{
-                      fontFamily: 'var(--font-display)',
-                      fontSize: '18px',
-                      letterSpacing: '0.5px',
-                      margin: '0 0 6px',
-                      color: DOJO.paper,
-                    }}
-                  >
-                    {torneo.titulo}
-                  </h3>
-                  <p
-                    style={{
-                      fontSize: '13px',
-                      color: DOJO.red,
-                      margin: '0 0 6px',
-                      letterSpacing: '0.5px',
-                    }}
-                  >
-                    {torneo.fecha}
-                  </p>
-                  {(torneo.hora || torneo.lugar) && (
-                    <p
-                      style={{
-                        fontSize: '13px',
-                        color: DOJO.grey,
-                        margin: '0 0 10px',
-                        lineHeight: 1.5,
-                      }}
-                    >
-                      {torneo.hora && <>{torneo.hora}</>}
-                      {torneo.hora && torneo.lugar && <>{' · '}</>}
-                      {torneo.lugar && <>{torneo.lugar}</>}
-                    </p>
-                  )}
-                  {torneo.descripcion && (
-                    <p
-                      style={{
-                        fontSize: '14px',
-                        lineHeight: 1.6,
-                        color: DOJO.grey,
-                        margin: 0,
-                      }}
-                    >
-                      {torneo.descripcion}
-                    </p>
-                  )}
-                </div>
-              </div>
+                torneo={torneo}
+                onImageClick={(url) => setLightboxSrc(url)}
+              />
             ))}
 
             {/* Posts de redes sociales (Facebook/Instagram embeds) */}

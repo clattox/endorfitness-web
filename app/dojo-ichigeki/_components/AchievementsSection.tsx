@@ -45,14 +45,14 @@ interface Props {
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
 
-function abrevDia(fechaIso: string): string {
-  const dias = ['DOM', 'LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB'];
-  const d = new Date(fechaIso + 'T12:00:00');
-  return dias[d.getDay()];
-}
+const MESES = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DEC'];
 
 function numDia(fechaIso: string): string {
   return new Date(fechaIso + 'T12:00:00').getDate().toString();
+}
+
+function mesAbr(fechaIso: string): string {
+  return MESES[new Date(fechaIso + 'T12:00:00').getMonth()];
 }
 
 // ── Lightbox ─────────────────────────────────────────────────────────────────
@@ -81,10 +81,11 @@ function Lightbox({ src, alt, onClose }: { src: string; alt: string; onClose: ()
       style={{
         position: 'fixed',
         inset: 0,
-        width: '100vw',
-        height: '100vh',
-        maxWidth: '100vw',
-        maxHeight: '100vh',
+        width: '100dvw',
+        height: '100dvh',
+        maxWidth: '100dvw',
+        maxHeight: '100dvh',
+        margin: 0,
         padding: 0,
         border: 'none',
         background: 'rgba(0,0,0,0.88)',
@@ -93,6 +94,7 @@ function Lightbox({ src, alt, onClose }: { src: string; alt: string; onClose: ()
         justifyContent: 'center',
         cursor: 'zoom-out',
         zIndex: 9999,
+        boxSizing: 'border-box',
       }}
     >
       <button
@@ -117,8 +119,8 @@ function Lightbox({ src, alt, onClose }: { src: string; alt: string; onClose: ()
         src={src}
         alt={alt}
         style={{
-          maxWidth: '95vw',
-          maxHeight: '95vh',
+          maxWidth: 'min(95dvw, 95%)',
+          maxHeight: 'min(95dvh, 95%)',
           width: 'auto',
           height: 'auto',
           objectFit: 'contain',
@@ -139,8 +141,8 @@ function TorneoCard({
   torneo: TorneoConImagen;
   onImageClick: (url: string) => void;
 }) {
-  const diaAbr = abrevDia(torneo.fechaIso);
   const diaNum = numDia(torneo.fechaIso);
+  const mes = mesAbr(torneo.fechaIso);
 
   return (
     <div
@@ -192,7 +194,7 @@ function TorneoCard({
           alignItems: 'stretch',
         }}
       >
-        {/* ── Bloque de fecha (izquierda) ── */}
+        {/* ── Bloque de fecha (izquierda) — número grande + mes + hora ── */}
         <div
           style={{
             display: 'flex',
@@ -208,25 +210,26 @@ function TorneoCard({
         >
           <span
             style={{
-              fontSize: '11px',
-              fontWeight: 700,
-              letterSpacing: '2px',
-              color: DOJO.red,
-              textTransform: 'uppercase',
-            }}
-          >
-            {diaAbr}
-          </span>
-          <span
-            style={{
               fontSize: '32px',
               fontWeight: 700,
               lineHeight: 1,
               color: DOJO.paper,
-              margin: '4px 0',
+              margin: 0,
             }}
           >
             {diaNum}
+          </span>
+          <span
+            style={{
+              fontSize: '13px',
+              fontWeight: 700,
+              letterSpacing: '2px',
+              color: DOJO.red,
+              textTransform: 'uppercase',
+              marginTop: '2px',
+            }}
+          >
+            {mes}
           </span>
           {torneo.hora && (
             <span
@@ -234,6 +237,7 @@ function TorneoCard({
                 fontSize: '11px',
                 color: DOJO.grey,
                 letterSpacing: '0.5px',
+                marginTop: '6px',
               }}
             >
               {torneo.hora}

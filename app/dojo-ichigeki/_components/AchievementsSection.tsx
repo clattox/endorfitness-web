@@ -63,43 +63,37 @@ function mesAbr(fechaIso: string): string {
 // ── Lightbox ─────────────────────────────────────────────────────────────────
 
 function Lightbox({ src, alt, onClose }: { src: string; alt: string; onClose: () => void }) {
-  const dialogRef = useRef<HTMLDialogElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const dialog = dialogRef.current;
-    if (dialog && !dialog.open) {
-      dialog.showModal();
-    }
+    // Prevenir scroll del body mientras el lightbox está abierto
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = '';
+    };
   }, []);
 
   const handleBackdropClick = (e: React.MouseEvent) => {
-    if (e.target === dialogRef.current) {
+    if (e.target === overlayRef.current) {
       onClose();
     }
   };
 
   return (
-    <dialog
-      ref={dialogRef}
-      onClose={onClose}
+    <div
+      ref={overlayRef}
       onClick={handleBackdropClick}
       style={{
         position: 'fixed',
         inset: 0,
         width: '100dvw',
         height: '100dvh',
-        maxWidth: '100dvw',
-        maxHeight: '100dvh',
-        margin: 0,
-        padding: 0,
-        border: 'none',
-        background: 'rgba(0,0,0,0.88)',
+        backgroundColor: 'rgba(0,0,0,0.88)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
         cursor: 'zoom-out',
         zIndex: 9999,
-        boxSizing: 'border-box',
       }}
     >
       <button
@@ -124,16 +118,15 @@ function Lightbox({ src, alt, onClose }: { src: string; alt: string; onClose: ()
         src={src}
         alt={alt}
         style={{
-          maxWidth: 'min(95dvw, 95%)',
-          maxHeight: 'min(95dvh, 95%)',
+          maxWidth: '95dvw',
+          maxHeight: '95dvh',
           width: 'auto',
           height: 'auto',
           objectFit: 'contain',
           display: 'block',
-          margin: '0 auto',
         }}
       />
-    </dialog>
+    </div>
   );
 }
 

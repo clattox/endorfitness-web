@@ -30,7 +30,7 @@ function formatFecha(fecha: string): string {
 
 export async function getTorneosPorDisciplina(disciplina: string): Promise<TorneoConImagen[]> {
   const torneos: Torneo[] = await client.fetch(
-    `*[_type == "torneo" && $disciplina in disciplina] | order(fecha desc)`,
+    `*[_type == "torneo" && $disciplina in disciplina && fecha >= now()] | order(fecha asc)`,
     { disciplina }
   )
 

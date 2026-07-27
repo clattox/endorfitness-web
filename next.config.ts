@@ -34,7 +34,7 @@ const studioSecurityHeaders = [
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.sanity.io",
       "font-src 'self' https://fonts.gstatic.com https://*.sanity.io",
       "img-src 'self' data: blob: https:",
-      "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.sanity.io https://*.sanity.build wss://*.sanity.io wss://*.sanity.build https://api.sanity.io https://apicdn.sanity.io",
+      "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.sanity.io https://*.sanity.build wss://*.sanity.io wss://*.sanity.build https://*.api.sanity.io https://api.sanity.io https://apicdn.sanity.io",
       "frame-ancestors 'self'",
       "worker-src 'self' blob:",
     ].join("; "),

@@ -45,7 +45,12 @@ interface Props {
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
 
+const DIAS = ['DOMINGO', 'LUNES', 'MARTES', 'MIÉRCOLES', 'JUEVES', 'VIERNES', 'SÁBADO'];
 const MESES = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DEC'];
+
+function diaCompleto(fechaIso: string): string {
+  return DIAS[new Date(fechaIso + 'T12:00:00').getDay()];
+}
 
 function numDia(fechaIso: string): string {
   return new Date(fechaIso + 'T12:00:00').getDate().toString();
@@ -141,6 +146,7 @@ function TorneoCard({
   torneo: TorneoConImagen;
   onImageClick: (url: string) => void;
 }) {
+  const dia = diaCompleto(torneo.fechaIso);
   const diaNum = numDia(torneo.fechaIso);
   const mes = mesAbr(torneo.fechaIso);
 
@@ -165,6 +171,7 @@ function TorneoCard({
           style={{
             position: 'absolute',
             inset: 0,
+            height: '100%',
             backgroundImage: `url(${torneo.imagenUrl})`,
             backgroundSize: 'cover',
             backgroundPosition: 'center',
@@ -194,20 +201,32 @@ function TorneoCard({
           alignItems: 'stretch',
         }}
       >
-        {/* ── Bloque de fecha (izquierda) — número grande + mes + hora ── */}
+        {/* ── Bloque de fecha (izquierda) — día completo + número + mes + hora ── */}
         <div
           style={{
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            minWidth: '90px',
-            padding: '16px 12px',
+            minWidth: '100px',
+            padding: '16px 14px',
             backgroundColor: 'rgba(0,0,0,0.5)',
             backdropFilter: 'blur(2px)',
             flexShrink: 0,
           }}
         >
+          <span
+            style={{
+              fontSize: '10px',
+              fontWeight: 700,
+              letterSpacing: '1.5px',
+              color: DOJO.red,
+              textTransform: 'uppercase',
+              marginBottom: '4px',
+            }}
+          >
+            {dia}
+          </span>
           <span
             style={{
               fontSize: '32px',

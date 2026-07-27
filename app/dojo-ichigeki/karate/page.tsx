@@ -14,7 +14,12 @@ export const metadata: Metadata = {
 };
 
 export default async function KaratePage() {
-  const achievements: Achievement[] = [];
+  const achievements: Achievement[] = [
+    {
+      id: 'fb-noticias-al-dia-kyokushin-chiloe',
+      embedHtml: `<iframe src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fpermalink.php%3Fstory_fbid%3Dpfbid0cv1UCwKorcnaUeQCaLEqEEfaLQG5Lkd4Rxq3yUXG881WohMhFRcuT7YoSJUZGHDyl%26id%3D100045542240788&show_text=true&width=500" width="500" height="767" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>`,
+    },
+  ];
   const torneos = await getTorneosPorDisciplina('karate');
 
   return (

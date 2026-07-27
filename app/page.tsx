@@ -363,7 +363,7 @@ export default function HomePage() {
           {[
             { img: '/Images/gym-hero2.jpeg', title: 'ENTRENAMIENTO GRUPAL', text: 'Entrena con rutinas planificadas mensualmente acompañada de personas con tu misma energía.' },
             { img: '/Images/gym-hero4.jpeg', title: 'ENTRENAMIENTO PERSONALIZADO', text: 'Un plan 100% diseñado para tus metas y tu ritmo, con atención exclusiva de un profesional.' },
-            { img: '/Images/gym-hero1.jpeg', title: 'KICKBOXING ESTUDIO', text: 'Clases y personalizados los martes y jueves a las 18:00. ¡Ven a liberar toda tu energía!' }
+            { img: '/Images/adulto-senior.png', title: 'CLASE PARA ADULTOS SENIOR', text: 'Martes y viernes 18:00 hrs. ¡Ven a liberar toda tu energía!' }
           ].map((plan, i) => (
             <div key={i} className="bg-card" style={{ textAlign: 'left', borderRadius: '30px', border: '1px solid var(--border-subtle)', overflow: 'hidden' }}>
               <div style={{ position: 'relative' }}>

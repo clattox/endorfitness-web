@@ -15,6 +15,7 @@ export interface Torneo {
 
 export interface TorneoConImagen extends Omit<Torneo, 'imagen'> {
   imagenUrl?: string
+  imagenUrlCompleta?: string
   fechaIso: string
 }
 
@@ -38,5 +39,6 @@ export async function getTorneosPorDisciplina(disciplina: string): Promise<Torne
     fecha: formatFecha(t.fecha),
     fechaIso: t.fecha,
     imagenUrl: t.imagen ? urlFor(t.imagen).width(600).height(400).url() : undefined,
+    imagenUrlCompleta: t.imagen ? urlFor(t.imagen).width(1600).fit('max').url() : undefined,
   }))
 }

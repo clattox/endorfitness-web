@@ -118,10 +118,10 @@ function Lightbox({ src, alt, onClose }: { src: string; alt: string; onClose: ()
         src={src}
         alt={alt}
         style={{
-          maxWidth: '95dvw',
-          maxHeight: '95dvh',
-          width: 'auto',
-          height: 'auto',
+          maxWidth: '95vw',
+          maxHeight: '95vh',
+          width: '100%',
+          height: '100%',
           objectFit: 'contain',
           display: 'block',
         }}

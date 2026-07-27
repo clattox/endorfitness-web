@@ -45,14 +45,14 @@ interface Props {
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
 
-function abrevDia(fecha: string): string {
+function abrevDia(fechaIso: string): string {
   const dias = ['DOM', 'LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB'];
-  const d = new Date(fecha + 'T12:00:00');
+  const d = new Date(fechaIso + 'T12:00:00');
   return dias[d.getDay()];
 }
 
-function numDia(fecha: string): string {
-  return new Date(fecha + 'T12:00:00').getDate().toString();
+function numDia(fechaIso: string): string {
+  return new Date(fechaIso + 'T12:00:00').getDate().toString();
 }
 
 // ── Lightbox ─────────────────────────────────────────────────────────────────
@@ -139,8 +139,8 @@ function TorneoCard({
   torneo: TorneoConImagen;
   onImageClick: (url: string) => void;
 }) {
-  const diaAbr = abrevDia(torneo.fecha);
-  const diaNum = numDia(torneo.fecha);
+  const diaAbr = abrevDia(torneo.fechaIso);
+  const diaNum = numDia(torneo.fechaIso);
 
   return (
     <div
@@ -157,22 +157,18 @@ function TorneoCard({
         backgroundColor: DOJO.black,
       }}
     >
-      {/* Imagen de fondo con overlay */}
+      {/* Imagen de fondo con overlay — todo en un solo div con CSS background */}
       {torneo.imagenUrl && (
-        <>
-          <img
-            src={torneo.imagenUrl}
-            alt=""
-            aria-hidden
-            style={{
-              position: 'absolute',
-              inset: 0,
-              width: '100%',
-              height: '100%',
-              objectFit: 'cover',
-              display: 'block',
-            }}
-          />
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            backgroundImage: `url(${torneo.imagenUrl})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            backgroundRepeat: 'no-repeat',
+          }}
+        >
           {/* Degradado de izquierda a derecha para legibilidad */}
           <div
             style={{
@@ -182,7 +178,7 @@ function TorneoCard({
                 'linear-gradient(to right, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.5) 40%, rgba(0,0,0,0.3) 70%, rgba(0,0,0,0.6) 100%)',
             }}
           />
-        </>
+        </div>
       )}
 
       {/* Capa de contenido (sobre la imagen y el overlay) */}

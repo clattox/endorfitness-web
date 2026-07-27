@@ -15,6 +15,7 @@ export interface Torneo {
 
 export interface TorneoConImagen extends Omit<Torneo, 'imagen'> {
   imagenUrl?: string
+  fechaIso: string
 }
 
 function formatFecha(fecha: string): string {
@@ -35,6 +36,7 @@ export async function getTorneosPorDisciplina(disciplina: string): Promise<Torne
   return torneos.map((t) => ({
     ...t,
     fecha: formatFecha(t.fecha),
+    fechaIso: t.fecha,
     imagenUrl: t.imagen ? urlFor(t.imagen).width(600).height(400).url() : undefined,
   }))
 }

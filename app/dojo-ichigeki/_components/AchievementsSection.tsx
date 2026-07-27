@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
-import Image from 'next/image';
 import Script from 'next/script';
 import { DOJO } from './dojo-tokens';
 import type { TorneoConImagen } from '../../../sanity/lib/queries';
@@ -151,126 +150,101 @@ function TorneoCard({
   const diaNum = numDia(torneo.fechaIso);
   const mes = mesAbr(torneo.fechaIso);
 
+  const bgImage = torneo.imagenUrl
+    ? `linear-gradient(to right, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.5) 40%, rgba(0,0,0,0.3) 70%, rgba(0,0,0,0.6) 100%), url(${torneo.imagenUrl})`
+    : undefined;
+
   return (
     <div
       onClick={() => torneo.imagenUrl && onImageClick(torneo.imagenUrl)}
       style={{
-        position: 'relative',
-        height: '180px',
-        borderRadius: '6px',
+        display: 'flex',
         overflow: 'hidden',
+        borderRadius: '6px',
         cursor: torneo.imagenUrl ? 'zoom-in' : 'default',
         border: '1px solid rgba(244,240,230,0.14)',
-        backgroundColor: DOJO.black,
       }}
     >
-      {/* Imagen de fondo con next/image fill */}
-      {torneo.imagenUrl && (
-        <Image
-          src={torneo.imagenUrl}
-          alt={torneo.titulo}
-          fill
-          sizes="(max-width: 768px) 100vw, 600px"
-          style={{ objectFit: 'cover' }}
-        />
-      )}
-
-      {/* Degradado de izquierda a derecha para legibilidad */}
+      {/* ── Bloque de fecha (izquierda) — día completo + número + mes + hora ── */}
       <div
         style={{
-          position: 'absolute',
-          inset: 0,
-          zIndex: 1,
-          background:
-            'linear-gradient(to right, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.5) 40%, rgba(0,0,0,0.3) 70%, rgba(0,0,0,0.6) 100%)',
-        }}
-      />
-
-      {/* Capa de contenido (sobre la imagen y el degradado) */}
-      <div
-        style={{
-          position: 'absolute',
-          inset: 0,
-          zIndex: 2,
           display: 'flex',
-          flexDirection: 'row',
-          alignItems: 'stretch',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          flex: '0 0 100px',
+          backgroundColor: DOJO.black,
+          padding: '16px 14px',
         }}
       >
-        {/* ── Bloque de fecha (izquierda) — día completo + número + mes + hora ── */}
-        <div
+        <span
           style={{
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            minWidth: '100px',
-            padding: '16px 14px',
-            backgroundColor: 'rgba(0,0,0,0.5)',
-            backdropFilter: 'blur(2px)',
-            flexShrink: 0,
+            fontSize: '10px',
+            fontWeight: 700,
+            letterSpacing: '1.5px',
+            color: DOJO.red,
+            textTransform: 'uppercase',
+            marginBottom: '4px',
           }}
         >
+          {dia}
+        </span>
+        <span
+          style={{
+            fontSize: '32px',
+            fontWeight: 700,
+            lineHeight: 1,
+            color: DOJO.paper,
+            fontFamily: 'var(--font-display)',
+            margin: 0,
+          }}
+        >
+          {diaNum}
+        </span>
+        <span
+          style={{
+            fontSize: '13px',
+            fontWeight: 700,
+            letterSpacing: '2px',
+            color: DOJO.red,
+            textTransform: 'uppercase',
+            marginTop: '2px',
+          }}
+        >
+          {mes}
+        </span>
+        {torneo.hora && (
           <span
             style={{
-              fontSize: '10px',
-              fontWeight: 700,
-              letterSpacing: '1.5px',
-              color: DOJO.red,
-              textTransform: 'uppercase',
-              marginBottom: '4px',
+              fontSize: '11px',
+              color: DOJO.grey,
+              letterSpacing: '0.5px',
+              marginTop: '6px',
             }}
           >
-            {dia}
+            {torneo.hora}
           </span>
-          <span
-            style={{
-              fontSize: '32px',
-              fontWeight: 700,
-              lineHeight: 1,
-              color: DOJO.paper,
-              margin: 0,
-            }}
-          >
-            {diaNum}
-          </span>
-          <span
-            style={{
-              fontSize: '13px',
-              fontWeight: 700,
-              letterSpacing: '2px',
-              color: DOJO.red,
-              textTransform: 'uppercase',
-              marginTop: '2px',
-            }}
-          >
-            {mes}
-          </span>
-          {torneo.hora && (
-            <span
-              style={{
-                fontSize: '11px',
-                color: DOJO.grey,
-                letterSpacing: '0.5px',
-                marginTop: '6px',
-              }}
-            >
-              {torneo.hora}
-            </span>
-          )}
-        </div>
+        )}
+      </div>
 
-        {/* ── Contenido central (título + lugar/desc) ── */}
-        <div
-          style={{
-            flex: 1,
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'center',
-            padding: '16px 20px',
-            minWidth: 0,
-          }}
-        >
+      {/* ── Contenido con imagen de fondo — TODO EN UN SOLO DIV ── */}
+      <div
+        style={{
+          flex: 1,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '12px',
+          padding: '16px',
+          backgroundImage: bgImage,
+          backgroundColor: DOJO.black,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
+        }}
+      >
+        {/* Texto (título + lugar/desc) */}
+        <div style={{ minWidth: 0 }}>
           <h3
             style={{
               fontFamily: 'var(--font-display)',
@@ -299,15 +273,13 @@ function TorneoCard({
           </p>
         </div>
 
-        {/* ── Pills de disciplina (derecha) ── */}
+        {/* Pills de disciplina */}
         <div
           style={{
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'flex-end',
-            justifyContent: 'center',
             gap: '6px',
-            padding: '16px 16px 16px 8px',
             flexShrink: 0,
           }}
         >

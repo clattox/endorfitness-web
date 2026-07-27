@@ -94,6 +94,7 @@ function Lightbox({ src, alt, onClose }: { src: string; alt: string; onClose: ()
         justifyContent: 'center',
         cursor: 'zoom-out',
         zIndex: 9999,
+        border: '5px solid lime',
       }}
     >
       <button
@@ -124,6 +125,7 @@ function Lightbox({ src, alt, onClose }: { src: string; alt: string; onClose: ()
           height: '100%',
           objectFit: 'contain',
           display: 'block',
+          border: '5px solid magenta',
         }}
       />
     </div>

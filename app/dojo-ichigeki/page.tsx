@@ -35,22 +35,30 @@ export default function DojoIchigekiPage() {
         >
           拳
         </span>
-        <span
+        <div
           aria-hidden
           style={{
             position: 'absolute',
             right: '2%',
-            top: '10%',
-            writingMode: 'vertical-rl',
-            fontSize: 'clamp(60px, 12vw, 160px)',
-            fontFamily: 'var(--font-display)',
-            color: 'rgba(196,18,46,0.12)',
-            letterSpacing: '10px',
-            userSelect: 'none',
+            top: '50%',
+            transform: 'translateY(-50%)',
+            width: 'clamp(50px, 10vw, 130px)',
+            height: 'clamp(50px, 10vw, 130px)',
+            opacity: 0.18,
+            pointerEvents: 'none',
           }}
         >
-          拳
-        </span>
+          <img
+            src="/Images/dojo/logo-ichigeki-fitness.png"
+            alt=""
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'contain',
+              display: 'block',
+            }}
+          />
+        </div>
 
         <span
           style={{

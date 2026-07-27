@@ -48,6 +48,10 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        source: "/studio",
+        headers: studioSecurityHeaders,
+      },
+      {
         source: "/studio/:path*",
         headers: studioSecurityHeaders,
       },

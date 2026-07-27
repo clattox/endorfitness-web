@@ -34,6 +34,8 @@ export interface Publicacion {
   embedHtml: string
   disciplina: string[]
   fecha?: string
+  resumen?: string
+  imagenUrl?: string
 }
 
 export async function getPublicacionesPorDisciplina(disciplina: string): Promise<Publicacion[]> {

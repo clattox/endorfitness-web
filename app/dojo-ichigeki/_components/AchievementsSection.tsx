@@ -25,6 +25,11 @@ import type { TorneoConImagen } from '../../../sanity/lib/queries';
 export interface Achievement {
   id: string;
   embedHtml: string;
+  titulo?: string;
+  resumen?: string;
+  imagenUrl?: string;
+  fecha?: string;
+  disciplina?: string[];
 }
 
 interface Props {
@@ -49,18 +54,20 @@ function mesAbr(fechaIso: string): string {
   return MESES[new Date(fechaIso + 'T12:00:00').getMonth()];
 }
 
-// ── Lightbox ─────────────────────────────────────────────────────────────────
+// ── Lightbox para imagen de torneo ───────────────────────────────────────────
 
-function Lightbox({ src, alt, onClose }: { src: string; alt: string; onClose: () => void }) {
+function ImageLightbox({ src, alt, onClose }: { src: string; alt: string; onClose: () => void }) {
   const overlayRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Prevenir scroll del body mientras el lightbox está abierto
     document.body.style.overflow = 'hidden';
+    const handleKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', handleKey);
     return () => {
       document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKey);
     };
-  }, []);
+  }, [onClose]);
 
   const handleBackdropClick = (e: React.MouseEvent) => {
     if (e.target === overlayRef.current) {
@@ -119,7 +126,121 @@ function Lightbox({ src, alt, onClose }: { src: string; alt: string; onClose: ()
   );
 }
 
-// ── TorneoCard ───────────────────────────────────────────────────────────────
+// ── Lightbox para embed de publicación (Facebook/Instagram) ──────────────────
+
+function EmbedLightbox({ embedHtml, onClose }: { embedHtml: string; onClose: () => void }) {
+  const overlayRef = useRef<HTMLDivElement>(null);
+  const embedContainerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    document.body.style.overflow = 'hidden';
+    const handleKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', handleKey);
+
+    // Reprocesar los widgets de Facebook/Instagram después de montar el HTML
+    const timer = setTimeout(() => {
+      if (typeof (window as any).FB !== 'undefined' && (window as any).FB?.XFBML) {
+        try { (window as any).FB.XFBML.parse(embedContainerRef.current); } catch {}
+      }
+      if (typeof (window as any).instgrm !== 'undefined' && (window as any).instgrm?.Embeds) {
+        try { (window as any).instgrm.Embeds.process(); } catch {}
+      }
+    }, 500);
+
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKey);
+      clearTimeout(timer);
+    };
+  }, [onClose]);
+
+  const handleBackdropClick = (e: React.MouseEvent) => {
+    if (e.target === overlayRef.current) {
+      onClose();
+    }
+  };
+
+  return (
+    <div
+      ref={overlayRef}
+      onClick={handleBackdropClick}
+      style={{
+        position: 'fixed',
+        inset: 0,
+        width: '100dvw',
+        height: '100dvh',
+        backgroundColor: 'rgba(0,0,0,0.88)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        zIndex: 9999,
+      }}
+    >
+      <button
+        onClick={onClose}
+        aria-label="Cerrar"
+        style={{
+          position: 'absolute',
+          top: '16px',
+          right: '20px',
+          background: 'none',
+          border: 'none',
+          color: DOJO.red,
+          fontSize: '32px',
+          cursor: 'pointer',
+          lineHeight: 1,
+          zIndex: 1,
+        }}
+      >
+        ✕
+      </button>
+      <div
+        ref={embedContainerRef}
+        style={{
+          backgroundColor: '#ffffff',
+          borderRadius: '12px',
+          padding: '20px',
+          maxWidth: '500px',
+          width: '100%',
+          maxHeight: '90vh',
+          overflowY: 'auto',
+          margin: '0 16px',
+          boxShadow: '0 8px 32px rgba(0,0,0,0.5)',
+        }}
+        dangerouslySetInnerHTML={{ __html: embedHtml }}
+      />
+    </div>
+  );
+}
+
+// ── Tarjeta unificada (torneo / publicación) ─────────────────────────────────
+
+function UnifiedCard({
+  children,
+  onClick,
+  cursor,
+}: {
+  children: React.ReactNode;
+  onClick?: () => void;
+  cursor?: string;
+}) {
+  return (
+    <div
+      onClick={onClick}
+      style={{
+        display: 'flex',
+        overflow: 'hidden',
+        borderRadius: '6px',
+        cursor: cursor || 'default',
+        border: '1px solid rgba(244,240,230,0.14)',
+      }}
+    >
+      {children}
+    </div>
+  );
+}
+
+// ── TorneoCard (sin cambios visuales) ────────────────────────────────────────
 
 function TorneoCard({
   torneo,
@@ -137,79 +258,14 @@ function TorneoCard({
     : undefined;
 
   return (
-    <div
+    <UnifiedCard
       onClick={() => torneo.imagenUrlCompleta && onImageClick(torneo.imagenUrlCompleta)}
-      style={{
-        display: 'flex',
-        overflow: 'hidden',
-        borderRadius: '6px',
-        cursor: torneo.imagenUrl ? 'zoom-in' : 'default',
-        border: '1px solid rgba(244,240,230,0.14)',
-      }}
+      cursor={torneo.imagenUrl ? 'zoom-in' : 'default'}
     >
-      {/* ── Bloque de fecha (izquierda) — día completo + número + mes + hora ── */}
-      <div
-        style={{
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          flex: '0 0 100px',
-          backgroundColor: DOJO.black,
-          padding: '16px 14px',
-        }}
-      >
-        <span
-          style={{
-            fontSize: '10px',
-            fontWeight: 700,
-            letterSpacing: '1.5px',
-            color: DOJO.red,
-            textTransform: 'uppercase',
-            marginBottom: '4px',
-          }}
-        >
-          {dia}
-        </span>
-        <span
-          style={{
-            fontSize: '32px',
-            fontWeight: 700,
-            lineHeight: 1,
-            color: DOJO.paper,
-            fontFamily: 'var(--font-display)',
-            margin: 0,
-          }}
-        >
-          {diaNum}
-        </span>
-        <span
-          style={{
-            fontSize: '13px',
-            fontWeight: 700,
-            letterSpacing: '2px',
-            color: DOJO.red,
-            textTransform: 'uppercase',
-            marginTop: '2px',
-          }}
-        >
-          {mes}
-        </span>
-        {torneo.hora && (
-          <span
-            style={{
-              fontSize: '11px',
-              color: DOJO.grey,
-              letterSpacing: '0.5px',
-              marginTop: '6px',
-            }}
-          >
-            {torneo.hora}
-          </span>
-        )}
-      </div>
+      {/* ── Bloque de fecha (izquierda) ── */}
+      <DateBlock dia={dia} diaNum={diaNum} mes={mes} hora={torneo.hora} />
 
-      {/* ── Contenido con imagen de fondo — TODO EN UN SOLO DIV ── */}
+      {/* ── Contenido con imagen de fondo ── */}
       <div
         style={{
           flex: 1,
@@ -225,7 +281,6 @@ function TorneoCard({
           backgroundRepeat: 'no-repeat',
         }}
       >
-        {/* Texto (título + lugar/desc) */}
         <div style={{ minWidth: 0 }}>
           <h3
             style={{
@@ -256,35 +311,267 @@ function TorneoCard({
         </div>
 
         {/* Pills de disciplina */}
-        <div
-          style={{
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'flex-end',
-            gap: '6px',
-            flexShrink: 0,
-          }}
-        >
-          {torneo.disciplina.map((d) => (
-            <span
-              key={d}
+        <DisciplinePills disciplina={torneo.disciplina} />
+      </div>
+    </UnifiedCard>
+  );
+}
+
+// ── PublicacionCard (mismo layout visual que TorneoCard) ─────────────────────
+
+function PublicacionCard({
+  post,
+  onEmbedClick,
+}: {
+  post: Achievement;
+  onEmbedClick: () => void;
+}) {
+  // Bloque izquierdo: fecha si existe, o ícono de publicación
+  const leftBlock = post.fecha ? (
+    <DateBlock
+      dia={diaCompleto(post.fecha)}
+      diaNum={numDia(post.fecha)}
+      mes={mesAbr(post.fecha)}
+    />
+  ) : (
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        flex: '0 0 100px',
+        backgroundColor: DOJO.black,
+        padding: '16px 14px',
+      }}
+    >
+      <svg
+        width="28"
+        height="28"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke={DOJO.red}
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6z" />
+        <path d="M8 10h8" />
+        <path d="M8 14h5" />
+        <path d="M8 18h8" />
+      </svg>
+      <span
+        style={{
+          fontSize: '9px',
+          fontWeight: 700,
+          letterSpacing: '1.5px',
+          color: DOJO.grey,
+          textTransform: 'uppercase',
+          marginTop: '6px',
+        }}
+      >
+        Post
+      </span>
+    </div>
+  );
+
+  // Imagen de fondo
+  const bgImage = post.imagenUrl
+    ? `linear-gradient(to right, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.5) 40%, rgba(0,0,0,0.3) 70%, rgba(0,0,0,0.6) 100%), url(${post.imagenUrl})`
+    : undefined;
+
+  // Fondo de respaldo si no hay imagenUrl
+  const fallbackBg = !post.imagenUrl
+    ? {
+        background: `radial-gradient(circle at 20% 30%, ${DOJO.redDark}40 0%, ${DOJO.black} 100%)`,
+        position: 'relative' as const,
+        overflow: 'hidden' as const,
+      }
+    : {};
+
+  return (
+    <UnifiedCard onClick={onEmbedClick} cursor="pointer">
+      {leftBlock}
+
+      <div
+        style={{
+          flex: 1,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '12px',
+          padding: '16px',
+          backgroundImage: bgImage,
+          backgroundColor: DOJO.black,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
+          ...fallbackBg,
+        }}
+      >
+        {/* Ícono decorativo semi-transparente en fondo de respaldo */}
+        {!post.imagenUrl && (
+          <div
+            style={{
+              position: 'absolute',
+              right: '-10px',
+              bottom: '-10px',
+              opacity: 0.08,
+              pointerEvents: 'none',
+            }}
+          >
+            <svg width="100" height="100" viewBox="0 0 24 24" fill={DOJO.red} stroke="none">
+              <path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6z" />
+              <path d="M8 10h8" />
+              <path d="M8 14h5" />
+              <path d="M8 18h8" />
+            </svg>
+          </div>
+        )}
+
+        <div style={{ minWidth: 0, position: 'relative', zIndex: 1 }}>
+          <h3
+            style={{
+              fontFamily: 'var(--font-display)',
+              fontSize: '18px',
+              letterSpacing: '0.5px',
+              margin: '0 0 4px',
+              color: DOJO.paper,
+            }}
+          >
+            {post.titulo || 'Publicación'}
+          </h3>
+          {post.resumen && (
+            <p
               style={{
-                fontSize: '10px',
-                fontWeight: 700,
-                letterSpacing: '1px',
-                textTransform: 'uppercase',
-                color: DOJO.paper,
-                backgroundColor: `${DOJO.red}CC`,
-                padding: '3px 10px',
-                borderRadius: '12px',
+                fontSize: '13px',
+                color: DOJO.grey,
+                margin: 0,
+                lineHeight: 1.5,
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
                 whiteSpace: 'nowrap',
               }}
             >
-              {d === 'karate' ? 'Karate' : 'Kickboxing'}
-            </span>
-          ))}
+              {post.resumen}
+            </p>
+          )}
         </div>
+
+        {post.disciplina && post.disciplina.length > 0 && (
+          <DisciplinePills disciplina={post.disciplina} />
+        )}
       </div>
+    </UnifiedCard>
+  );
+}
+
+// ── Sub-componentes compartidos ──────────────────────────────────────────────
+
+function DateBlock({
+  dia,
+  diaNum,
+  mes,
+  hora,
+}: {
+  dia: string;
+  diaNum: string;
+  mes: string;
+  hora?: string;
+}) {
+  return (
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        flex: '0 0 100px',
+        backgroundColor: DOJO.black,
+        padding: '16px 14px',
+      }}
+    >
+      <span
+        style={{
+          fontSize: '10px',
+          fontWeight: 700,
+          letterSpacing: '1.5px',
+          color: DOJO.red,
+          textTransform: 'uppercase',
+          marginBottom: '4px',
+        }}
+      >
+        {dia}
+      </span>
+      <span
+        style={{
+          fontSize: '32px',
+          fontWeight: 700,
+          lineHeight: 1,
+          color: DOJO.paper,
+          fontFamily: 'var(--font-display)',
+          margin: 0,
+        }}
+      >
+        {diaNum}
+      </span>
+      <span
+        style={{
+          fontSize: '13px',
+          fontWeight: 700,
+          letterSpacing: '2px',
+          color: DOJO.red,
+          textTransform: 'uppercase',
+          marginTop: '2px',
+        }}
+      >
+        {mes}
+      </span>
+      {hora && (
+        <span
+          style={{
+            fontSize: '11px',
+            color: DOJO.grey,
+            letterSpacing: '0.5px',
+            marginTop: '6px',
+          }}
+        >
+          {hora}
+        </span>
+      )}
+    </div>
+  );
+}
+
+function DisciplinePills({ disciplina }: { disciplina: string[] }) {
+  return (
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'flex-end',
+        gap: '6px',
+        flexShrink: 0,
+      }}
+    >
+      {disciplina.map((d) => (
+        <span
+          key={d}
+          style={{
+            fontSize: '10px',
+            fontWeight: 700,
+            letterSpacing: '1px',
+            textTransform: 'uppercase',
+            color: DOJO.paper,
+            backgroundColor: `${DOJO.red}CC`,
+            padding: '3px 10px',
+            borderRadius: '12px',
+            whiteSpace: 'nowrap',
+          }}
+        >
+          {d === 'karate' ? 'Karate' : 'Kickboxing'}
+        </span>
+      ))}
     </div>
   );
 }
@@ -293,6 +580,7 @@ function TorneoCard({
 
 export default function AchievementsSection({ posts, torneos = [] }: Props) {
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
+  const [embedContent, setEmbedContent] = useState<string | null>(null);
   const hasPosts = posts.length > 0;
   const hasTorneos = torneos.length > 0;
   const hasAnyContent = hasPosts || hasTorneos;
@@ -311,11 +599,20 @@ export default function AchievementsSection({ posts, torneos = [] }: Props) {
         LOGROS Y <span style={{ color: DOJO.red }}>CAMPEONATOS</span>
       </h2>
 
+      {/* Lightbox para imagen de torneo */}
       {lightboxSrc && (
-        <Lightbox
+        <ImageLightbox
           src={lightboxSrc}
           alt="Imagen del torneo"
           onClose={() => setLightboxSrc(null)}
+        />
+      )}
+
+      {/* Lightbox para embed de publicación */}
+      {embedContent && (
+        <EmbedLightbox
+          embedHtml={embedContent}
+          onClose={() => setEmbedContent(null)}
         />
       )}
 
@@ -345,51 +642,13 @@ export default function AchievementsSection({ posts, torneos = [] }: Props) {
               />
             ))}
 
-            {/* Posts de redes sociales (Facebook/Instagram embeds) */}
+            {/* Posts de redes sociales (tarjetas unificadas) */}
             {posts.map((post) => (
-              <div
+              <PublicacionCard
                 key={post.id}
-                style={{
-                  backgroundColor: DOJO.black,
-                  border: '1px solid rgba(244,240,230,0.14)',
-                  borderRadius: '12px',
-                  overflow: 'hidden',
-                }}
-              >
-                {/* Header de la tarjeta */}
-                <div
-                  style={{
-                    padding: '14px 20px 0',
-                  }}
-                >
-                  <span
-                    style={{
-                      fontFamily: 'var(--font-display)',
-                      fontSize: '13px',
-                      letterSpacing: '3px',
-                      color: DOJO.red,
-                      textTransform: 'uppercase',
-                    }}
-                  >
-                    PUBLICACIÓN DESTACADA
-                  </span>
-                </div>
-                {/* Contenedor del embed con padding y scroll horizontal de seguridad */}
-                <div
-                  style={{
-                    padding: '16px 20px 20px',
-                    width: '100%',
-                    overflowX: 'auto',
-                    display: 'flex',
-                    justifyContent: 'center',
-                  }}
-                >
-                  <div
-                    style={{ minWidth: '300px', maxWidth: '100%' }}
-                    dangerouslySetInnerHTML={{ __html: post.embedHtml }}
-                  />
-                </div>
-              </div>
+                post={post}
+                onEmbedClick={() => setEmbedContent(post.embedHtml)}
+              />
             ))}
           </div>
         </>

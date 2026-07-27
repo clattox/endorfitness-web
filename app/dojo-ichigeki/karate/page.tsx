@@ -22,6 +22,11 @@ export default async function KaratePage() {
   const achievements: Achievement[] = publicaciones.map((p) => ({
     id: p._id,
     embedHtml: p.embedHtml,
+    titulo: p.titulo,
+    resumen: p.resumen,
+    imagenUrl: p.imagenUrl,
+    fecha: p.fecha,
+    disciplina: p.disciplina,
   }));
 
   return (

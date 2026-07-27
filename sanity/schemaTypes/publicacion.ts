@@ -37,6 +37,20 @@ export const publicacion = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: 'resumen',
+      title: 'Resumen',
+      type: 'text',
+      description: 'Resumen corto de 1-2 líneas para mostrar en la tarjeta chica.',
+      rows: 3,
+    }),
+    defineField({
+      name: 'imagenUrl',
+      title: 'Imagen de portada',
+      type: 'url',
+      description:
+        'Pega aquí el link directo de una foto del post: en Facebook, clic derecho sobre la foto → "Copiar dirección de la imagen". Si lo dejas vacío, se muestra un fondo genérico.',
+    }),
+    defineField({
       name: 'fecha',
       title: 'Fecha',
       type: 'date',

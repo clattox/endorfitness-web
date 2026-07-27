@@ -6,6 +6,8 @@ import AchievementsSection from '../_components/AchievementsSection';
 import type { Achievement } from '../_components/AchievementsSection';
 import { getTorneosPorDisciplina } from '../../../sanity/lib/queries';
 
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: 'Kickboxing Ichigeki | Dojo Ichigeki Cañete',
   description: 'Clases de Kickboxing Ichigeki en el Dojo Ichigeki Cañete, lunes, miércoles y viernes.',

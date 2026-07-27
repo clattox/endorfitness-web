@@ -6,6 +6,8 @@ export interface Torneo {
   _id: string
   titulo: string
   fecha: string
+  hora?: string
+  lugar?: string
   descripcion?: string
   imagen?: SanityImageSource
   disciplina: string[]

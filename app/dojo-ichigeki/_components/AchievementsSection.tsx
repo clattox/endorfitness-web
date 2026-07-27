@@ -200,12 +200,26 @@ export default function AchievementsSection({ posts, torneos = [] }: Props) {
                     style={{
                       fontSize: '13px',
                       color: DOJO.red,
-                      margin: '0 0 10px',
+                      margin: '0 0 6px',
                       letterSpacing: '0.5px',
                     }}
                   >
                     {torneo.fecha}
                   </p>
+                  {(torneo.hora || torneo.lugar) && (
+                    <p
+                      style={{
+                        fontSize: '13px',
+                        color: DOJO.grey,
+                        margin: '0 0 10px',
+                        lineHeight: 1.5,
+                      }}
+                    >
+                      {torneo.hora && <>{torneo.hora}</>}
+                      {torneo.hora && torneo.lugar && <>{' · '}</>}
+                      {torneo.lugar && <>{torneo.lugar}</>}
+                    </p>
+                  )}
                   {torneo.descripcion && (
                     <p
                       style={{

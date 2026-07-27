@@ -36,6 +36,18 @@ export const torneo = defineType({
       validation: (rule) => rule.required().min(1),
     }),
     defineField({
+      name: 'hora',
+      title: 'Hora',
+      type: 'string',
+      description: 'Ej: "19:00 hrs" o "18:00 - 20:00"',
+    }),
+    defineField({
+      name: 'lugar',
+      title: 'Lugar',
+      type: 'string',
+      description: 'Ej: "Gimnasio Municipal de Cañete"',
+    }),
+    defineField({
       name: 'descripcion',
       title: 'Descripción',
       type: 'text',

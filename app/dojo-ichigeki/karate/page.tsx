@@ -6,6 +6,8 @@ import AchievementsSection from '../_components/AchievementsSection';
 import type { Achievement } from '../_components/AchievementsSection';
 import { getTorneosPorDisciplina } from '../../../sanity/lib/queries';
 
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: 'Karate Kyokushin | Dojo Ichigeki Cañete',
   description: 'Clases de Karate Kyokushin en el Dojo Ichigeki Cañete, martes y jueves 19:30 hrs.',

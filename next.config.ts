@@ -72,21 +72,20 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      // TODO: cambiar destination a https://dojocañete.cl cuando el dominio esté conectado
       {
         source: '/dojo-ichigeki',
-        destination: 'https://dojo-ichigeki-web.vercel.app',
-        permanent: false, // dejar en false (307) hasta que el dominio final esté conectado; luego cambiar a true (301)
+        destination: 'https://dojocañete.cl',
+        permanent: true,
       },
       {
         source: '/dojo-ichigeki/karate',
-        destination: 'https://dojo-ichigeki-web.vercel.app/karate',
-        permanent: false,
+        destination: 'https://dojocañete.cl/karate',
+        permanent: true,
       },
       {
         source: '/dojo-ichigeki/kickboxing',
-        destination: 'https://dojo-ichigeki-web.vercel.app/kickboxing',
-        permanent: false,
+        destination: 'https://dojocañete.cl/kickboxing',
+        permanent: true,
       },
     ];
   },

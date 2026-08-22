@@ -15,7 +15,7 @@ const securityHeaders = [
       "font-src 'self' https://fonts.gstatic.com",
       "img-src 'self' data: blob: https:",
       "connect-src 'self' https://*.supabase.co wss://*.supabase.co",
-      "frame-src 'self' https://www.facebook.com https://web.facebook.com https://www.instagram.com",
+      "frame-src 'self'",
       "frame-ancestors 'self'",
     ].join("; "),
   },
@@ -67,6 +67,26 @@ const nextConfig: NextConfig = {
       {
         source: "/studio/:path*",
         headers: studioSecurityHeaders,
+      },
+    ];
+  },
+  async redirects() {
+    return [
+      // TODO: cambiar destination a https://dojocañete.cl cuando el dominio esté conectado
+      {
+        source: '/dojo-ichigeki',
+        destination: 'https://dojo-ichigeki-web.vercel.app',
+        permanent: false, // dejar en false (307) hasta que el dominio final esté conectado; luego cambiar a true (301)
+      },
+      {
+        source: '/dojo-ichigeki/karate',
+        destination: 'https://dojo-ichigeki-web.vercel.app/karate',
+        permanent: false,
+      },
+      {
+        source: '/dojo-ichigeki/kickboxing',
+        destination: 'https://dojo-ichigeki-web.vercel.app/kickboxing',
+        permanent: false,
       },
     ];
   },

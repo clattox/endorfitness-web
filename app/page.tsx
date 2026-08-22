@@ -93,31 +93,6 @@ export default function HomePage() {
           >
             <span className="badge-label">Acondicionamiento</span>
           </a>
-          <Link
-            href="/dojo-ichigeki"
-            className="nav-link nav-badge-dojo"
-            onMouseEnter={() => setHoveredLink('dojo')}
-            onMouseLeave={() => setHoveredLink(null)}
-            onTouchStart={() => setHoveredLink(hoveredLink === 'dojo' ? null : 'dojo')}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '4px',
-              padding: '5px 14px',
-              borderRadius: '100px',
-              fontSize: '11px',
-              fontWeight: 800,
-              letterSpacing: '1px',
-              textTransform: 'uppercase',
-              whiteSpace: 'nowrap',
-              textDecoration: 'none',
-              backgroundColor: '#0B0B0C',
-              color: '#F4F0E6',
-            }}
-          >
-            <span className="badge-label">Dojo Ichigeki</span>
-            <span style={{ color: '#C4122E', fontWeight: 800 }}>CAÑETE</span>
-          </Link>
         </div>
       </nav>
 
@@ -153,20 +128,13 @@ export default function HomePage() {
         }
 
         /* --- Badge hover effects (global to pierce Link's <a>) --- */
-        :global(.nav-badge-endorfitness),
-        :global(.nav-badge-dojo) {
+        :global(.nav-badge-endorfitness) {
           transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
-        :global(.nav-badge-endorfitness:hover),
-        :global(.nav-badge-dojo:hover) {
-          transform: scale(1.04);
-        }
         :global(.nav-badge-endorfitness:hover) {
+          transform: scale(1.04);
           background-color: var(--color-brand-dim) !important;
           box-shadow: 0 4px 12px rgba(216, 90, 48, 0.35);
-        }
-        :global(.nav-badge-dojo:hover) {
-          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
         }
 
         @media (max-width: 640px) {
@@ -181,8 +149,7 @@ export default function HomePage() {
           .nav-links {
             gap: 10px;
           }
-          :global(.nav-badge-endorfitness),
-          :global(.nav-badge-dojo) {
+          :global(.nav-badge-endorfitness) {
             font-size: 10px !important;
             padding: 4px 12px !important;
           }
@@ -191,8 +158,7 @@ export default function HomePage() {
           .nav-links {
             gap: 8px;
           }
-          :global(.nav-badge-endorfitness),
-          :global(.nav-badge-dojo) {
+          :global(.nav-badge-endorfitness) {
             font-size: 9px !important;
             padding: 3px 10px !important;
           }

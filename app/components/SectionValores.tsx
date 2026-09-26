@@ -1,0 +1,182 @@
+'use client';
+
+import { useEffect } from 'react';
+
+// -----------------------------------------------------------------------------
+//  SECCION: MAS QUE UN ESTUDIO — 4 valores con numeracion grande
+//  Estilos en el <style> del final (misma convencion que Navbar/Hero).
+// -----------------------------------------------------------------------------
+
+const VALORES = [
+  {
+    title: 'ESPACIO SEGURO',
+    text: 'Entrena sin presiones en un ambiente diseñado para tu comodidad y respeto.',
+  },
+  {
+    title: 'SISTEMA DE HORARIOS',
+    text: 'Cupos asegurados mediante nuestro sistema flexible de registro inteligente.',
+  },
+  {
+    title: 'COMUNIDAD',
+    text: 'No entrenas sola, te integras a un grupo que celebra cada uno de tus avances.',
+  },
+  {
+    title: 'PLANIFICACIÓN',
+    text: 'Entrena con propósito bajo la guía de profesionales en cada paso.',
+  },
+];
+
+export default function SectionValores() {
+  // Reveal al entrar en viewport (IntersectionObserver, threshold 0.15)
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    document.querySelectorAll('.reveal, .reveal-fast').forEach((el) => {
+      observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <>
+{/* --- SECCIÓN: MÁS QUE UN ESTUDIO (valores en grid de 4 columnas) --- */}
+<section className="ef-valores" id="valores">
+  <div className="ef-valores__inner">
+
+    <header className="ef-valores__head reveal-fast">
+      <span className="label-eyebrow">NUESTRO ENFOQUE</span>
+      <h2 className="heading-display ef-valores__h2">
+        MÁS QUE UN <span className="ef-valores__accent">ESTUDIO</span>
+      </h2>
+    </header>
+
+    <div className="ef-valores__grid">
+      {VALORES.map((valor, i) => (
+        <div
+          key={valor.title}
+          className="valor-item reveal"
+          style={{ transitionDelay: `${i * 80}ms` }}
+        >
+          <div className="valor-numero-display">{String(i + 1).padStart(2, '0')}</div>
+          <h3 className="valor-titulo">{valor.title}</h3>
+          <p className="valor-texto">{valor.text}</p>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<style>{`
+  /* --- Seccion: MAS QUE UN ESTUDIO --- */
+  .ef-valores {
+    background-color: var(--bg-secondary);
+    padding-block: var(--space-section-desktop);
+    padding-inline: var(--padding-inline);
+  }
+  .ef-valores__inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+  }
+  .ef-valores__head {
+    max-width: 760px;
+    margin-bottom: 80px;
+  }
+  .ef-valores__h2 {
+    margin: 16px 0 0;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    color: var(--text-primary);
+  }
+  .ef-valores__accent {
+    color: var(--color-brand);
+  }
+  .ef-valores__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 48px;
+  }
+
+  /* --- Item de valor --- */
+  /* Numero grande tenue: elemento visual principal del item */
+  .valor-numero-display {
+    font-family: var(--font-display);
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: rgba(216, 90, 48, 0.12);
+    margin-bottom: 20px;
+    transition: color 220ms ease;
+  }
+  .valor-item:hover .valor-numero-display {
+    color: rgba(216, 90, 48, 0.28);
+  }
+  .valor-titulo {
+    position: relative;
+    margin: 0 0 12px;
+    padding-bottom: 12px;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+  }
+  /* Linea naranja bajo el titulo (aparece en hover) */
+  .valor-titulo::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 24px;
+    height: 2px;
+    background: var(--color-brand);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 220ms ease;
+  }
+  .valor-item:hover .valor-titulo::after {
+    transform: scaleX(1);
+  }
+  .valor-texto {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    line-height: 1.65;
+    color: var(--text-muted);
+  }
+
+  /* --- Tablet (<=1024px): 2x2 --- */
+  @media (max-width: 1024px) {
+    .ef-valores__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  /* --- Mobile (<=640px): 1 columna --- */
+  @media (max-width: 640px) {
+    .ef-valores {
+      padding-block: var(--space-section-mobile);
+    }
+    .ef-valores__head {
+      margin-bottom: 48px;
+    }
+    .ef-valores__grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+`}</style>
+    </>
+  );
+}

@@ -133,3 +133,98 @@ button {
     min-height: 52px;
   }
 }
+
+/* 🔤 Typography system */
+:root {
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+}
+
+/* 📐 Spacing scale */
+:root {
+  --space-section-desktop: 8rem;   /* 128px */
+  --space-section-tablet: 6rem;    /* 96px */
+  --space-section-mobile: 5rem;    /* 80px */
+  --space-section-cta: 10rem;      /* 160px desktop CTA final */
+}
+
+/* 📦 Layout */
+:root {
+  --max-width: 1280px;
+  --padding-inline: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+/* 🔲 Border radius scale */
+:root {
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+}
+
+/* 🎨 Color tokens adicionales */
+:root {
+  --border-brand: #E7E7E3;
+  --color-brand-dark: #993C1D;
+  --bg-footer: #111111;
+  --text-footer: #888888;
+}
+
+/* 📝 Escala tipográfica — títulos con Space Grotesk */
+.heading-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.94;
+}
+
+/* Label / eyebrow estándar */
+.label-eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-brand);
+}
+
+/* 🎬 Animaciones de reveal (scroll) */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-fast {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 400ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-fast.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ♿ Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-fast {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+

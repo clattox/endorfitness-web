@@ -83,8 +83,9 @@ export default function HomePage() {
         ATTENDANCE_SYSTEM_ENABLED={ATTENDANCE_SYSTEM_ENABLED}
       />
 
+      <DiagonalDivider fill="#5fad80" />
       <SectionValores />
-      <DiagonalDivider fill="#c8e6d4" flip />
+      <DiagonalDivider fill="#5fad80" flip />
       <SectionPlanes />
       <DiagonalDivider fill="#1a1a1a" />
       <SectionPorQue />

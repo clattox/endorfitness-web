@@ -85,7 +85,7 @@ export default function SectionValores() {
   .ef-valores {
     position: relative;
     overflow: hidden;
-    background-color: #c8e6d4;
+    background-color: #5fad80;
     padding-block: var(--space-section-desktop);
     padding-inline: var(--padding-inline);
   }

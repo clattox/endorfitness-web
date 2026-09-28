@@ -14,6 +14,10 @@ import Image from 'next/image';
 //  Estilos en el <style> del final (misma convencion que Hero/Navbar/Valores).
 // -----------------------------------------------------------------------------
 
+// Todos los CTA de los planes abren el WhatsApp del estudio (mismo numero que
+// el boton flotante y el CTA final).
+const WHATSAPP_URL = 'https://wa.me/56966862346';
+
 const SLIDES = [
   {
     img: '/Images/gym-hero1.jpeg',
@@ -21,7 +25,7 @@ const SLIDES = [
     num: '01',
     title: ['ENTRENA', 'EN GRUPO'],
     desc: 'Entrena con rutinas planificadas mensualmente acompañada de personas con tu misma energía.',
-    href: '#contacto',
+    href: WHATSAPP_URL,
   },
   {
     img: '/Images/gym-grupal2.jpg',
@@ -29,7 +33,7 @@ const SLIDES = [
     num: '02',
     title: ['ENERGÍA', 'COLECTIVA'],
     desc: 'Cada sesión grupal está diseñada para mantenerte en movimiento y superar tus límites.',
-    href: '#contacto',
+    href: WHATSAPP_URL,
   },
   {
     img: '/Images/gym-hero4.jpeg',
@@ -37,7 +41,7 @@ const SLIDES = [
     num: '03',
     title: ['PLAN', 'A TU MEDIDA'],
     desc: 'Un plan 100% diseñado para tus metas y tu ritmo, con atención exclusiva de un profesional.',
-    href: '#contacto',
+    href: WHATSAPP_URL,
   },
   {
     img: '/Images/gym-equipamiento.jpg',
@@ -45,7 +49,7 @@ const SLIDES = [
     num: '04',
     title: ['EQUIPO', 'PROFESIONAL'],
     desc: 'Accede a equipamiento de primer nivel con la guía de un especialista dedicado a ti.',
-    href: '#contacto',
+    href: WHATSAPP_URL,
   },
   {
     img: '/Images/adulto-senior.png',
@@ -53,7 +57,7 @@ const SLIDES = [
     num: '05',
     title: ['CLASE', 'SENIOR'],
     desc: 'Martes y viernes 18:00 hrs. Un espacio diseñado para moverse con respeto y propósito.',
-    href: '#contacto',
+    href: WHATSAPP_URL,
   },
 ];
 
@@ -279,7 +283,16 @@ export default function PlansCarousel() {
                 {slide.title[0]}<br />{slide.title[1]}
               </h3>
               <p className="ef-plans-carousel__desc">{slide.desc}</p>
-              <a className="ef-plans-carousel__cta" href={slide.href}>CONOCER PLAN →</a>
+              {/* CTA externo: abre WhatsApp en pestana nueva; rel="noopener" evita
+                  que la pestana externa pueda manipular la del sitio. */}
+              <a
+                className="ef-plans-carousel__cta"
+                href={slide.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                CONOCER PLAN →
+              </a>
             </div>
           </article>
         );

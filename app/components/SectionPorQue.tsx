@@ -25,6 +25,16 @@ const RAZONES = [
 export default function SectionPorQue() {
   // Reveal al entrar en viewport (IntersectionObserver, threshold 0.15)
   useEffect(() => {
+    const targets = document.querySelectorAll('.reveal, .reveal-fast');
+
+    // Sin IntersectionObserver (Safari < 12.1, webviews antiguas) se revela al
+    // instante: si no, el contenido quedaria invisible para siempre y el error
+    // se llevaria por delante el render completo de la pagina.
+    if (typeof IntersectionObserver === 'undefined') {
+      targets.forEach((el) => el.classList.add('visible'));
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -37,9 +47,7 @@ export default function SectionPorQue() {
       { threshold: 0.15 }
     );
 
-    document.querySelectorAll('.reveal, .reveal-fast').forEach((el) => {
-      observer.observe(el);
-    });
+    targets.forEach((el) => observer.observe(el));
 
     return () => observer.disconnect();
   }, []);

@@ -86,7 +86,7 @@ export default function HomePage() {
       <SectionValores />
       <DiagonalDivider fill="var(--bg-secondary)" flip />
       <SectionPlanes />
-      <DiagonalDivider fill="var(--bg-tertiary)" />
+      <DiagonalDivider fill="#1a1a1a" />
       <SectionPorQue />
       <DiagonalDivider fill="#D85A30" />
       <CTAFinal />

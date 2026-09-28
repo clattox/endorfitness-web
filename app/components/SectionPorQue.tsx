@@ -85,7 +85,7 @@ export default function SectionPorQue() {
   .ef-porq {
     position: relative;
     overflow: hidden;
-    background-color: var(--bg-tertiary);
+    background-color: #1a1a1a;
     border-top: 1px solid var(--border-brand);
     padding-block: var(--space-section-desktop);
     padding-inline: var(--padding-inline);
@@ -176,6 +176,24 @@ export default function SectionPorQue() {
     transform: translateY(-50%);
     width: clamp(200px, 20vw, 340px);
     opacity: 0.05;
+    filter: brightness(0) invert(1);
+  }
+
+  /* --- Tema oscuro: texto en blanco sobre el fondo #1a1a1a --- */
+  .ef-porq .porq-headline {
+    color: #ffffff;
+  }
+  .ef-porq .porq-titulo {
+    color: #ffffff;
+  }
+  .ef-porq .porq-desc {
+    color: rgba(255, 255, 255, 0.65);
+  }
+  .ef-porq .label-eyebrow {
+    color: var(--color-brand);
+  }
+  .ef-porq .porq-divider {
+    border-top-color: rgba(255, 255, 255, 0.12);
   }
 `}</style>
     </>

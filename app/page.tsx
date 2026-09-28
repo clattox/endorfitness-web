@@ -84,7 +84,7 @@ export default function HomePage() {
       />
 
       <SectionValores />
-      <DiagonalDivider fill="var(--bg-secondary)" flip />
+      <DiagonalDivider fill="#c8e6d4" flip />
       <SectionPlanes />
       <DiagonalDivider fill="#1a1a1a" />
       <SectionPorQue />

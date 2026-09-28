@@ -68,7 +68,11 @@ export default function PlansCarousel() {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
-  const [inView, setInView] = useState(false);
+  // Sin IntersectionObserver (Safari < 12.1, webviews antiguas) `inView` debe
+  // arrancar en true o el autoplay jamas arrancaria. El inicializador se evalua
+  // tambien en SSR (donde tampoco existe IO), pero `inView` no participa del
+  // render: no hay mismatch de hidratacion.
+  const [inView, setInView] = useState(() => typeof IntersectionObserver === 'undefined');
 
   const sectionRef = useRef<HTMLElement | null>(null);
   // clientX del touchstart; null = no hay gesto en curso.
@@ -102,6 +106,13 @@ export default function PlansCarousel() {
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
+
+    // Fallback sin IntersectionObserver: el observer nunca revelaria el header,
+    // asi que se hace a mano y se corta aca (`inView` ya arranco en true).
+    if (typeof IntersectionObserver === 'undefined') {
+      section.querySelectorAll('.reveal-fast').forEach((el) => el.classList.add('visible'));
+      return;
+    }
 
     const revealObserver = new IntersectionObserver(
       (entries) => {
@@ -177,6 +188,13 @@ export default function PlansCarousel() {
     else goPrev();
   };
 
+  // 🖱 El autoplay se pausa solo mientras el puntero esta sobre el carousel o
+  // sus indicadores. Antes el pause vivia en el <section> completo, asi que
+  // pasar el mouse por el header (mitad superior de la seccion) detenia el
+  // autoplay sin que el usuario estuviera mirando un slide.
+  const pauseAutoplay = useCallback(() => setPaused(true), []);
+  const resumeAutoplay = useCallback(() => setPaused(false), []);
+
   return (
     <>
 {/* --- SECCIÓN PLANES: carousel editorial cinematográfico (PlansCarousel) --- */}
@@ -187,8 +205,6 @@ export default function PlansCarousel() {
   role="region"
   aria-roledescription="carrusel"
   aria-label="Planes presenciales"
-  onMouseEnter={() => setPaused(true)}
-  onMouseLeave={() => setPaused(false)}
 >
   <div className="ef-plans__inner">
 
@@ -231,6 +247,8 @@ export default function PlansCarousel() {
     {/* Stage: los 5 slides viven apilados; solo el activo es visible y focusable */}
     <div
       className="ef-plans-carousel"
+      onMouseEnter={pauseAutoplay}
+      onMouseLeave={resumeAutoplay}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
@@ -299,8 +317,13 @@ export default function PlansCarousel() {
       })}
     </div>
 
-    {/* Indicadores: barras horizontales + contador 01 / 05 */}
-    <div className="ef-plans-carousel__indicators">
+    {/* Indicadores: barras horizontales + contador 01 / 05. Comparten el
+        hover-pause con el stage: el puntero suele pasar por aqui al navegar. */}
+    <div
+      className="ef-plans-carousel__indicators"
+      onMouseEnter={pauseAutoplay}
+      onMouseLeave={resumeAutoplay}
+    >
       <div className="ef-plans-carousel__bars">
         {SLIDES.map((slide, i) => (
           <button

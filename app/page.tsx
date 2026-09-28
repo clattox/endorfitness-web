@@ -8,6 +8,7 @@ import SectionValores from './components/SectionValores';
 import SectionPlanes from './components/SectionPlanes';
 import SectionPorQue from './components/SectionPorQue';
 import CTAFinal from './components/CTAFinal';
+import DiagonalDivider from './components/DiagonalDivider';
 import WhatsAppButton from './components/WhatsAppButton';
 import Footer from './components/Footer';
 
@@ -83,11 +84,11 @@ export default function HomePage() {
       />
 
       <SectionValores />
-
+      <DiagonalDivider fill="var(--bg-secondary)" flip />
       <SectionPlanes />
-
+      <DiagonalDivider fill="var(--bg-tertiary)" />
       <SectionPorQue />
-
+      <DiagonalDivider fill="#D85A30" />
       <CTAFinal />
 
       <WhatsAppButton />

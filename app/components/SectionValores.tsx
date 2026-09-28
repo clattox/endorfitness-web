@@ -52,6 +52,8 @@ export default function SectionValores() {
     <>
 {/* --- SECCIÓN: MÁS QUE UN ESTUDIO (valores en grid de 4 columnas) --- */}
 <section className="ef-valores" id="valores">
+  <img src="/Images/deco/dumbbell.svg" alt="" aria-hidden="true" className="ef-valores__deco ef-valores__deco--dumbbell" />
+  <img src="/Images/deco/weight-plate.svg" alt="" aria-hidden="true" className="ef-valores__deco ef-valores__deco--plate" />
   <div className="ef-valores__inner">
 
     <header className="ef-valores__head reveal-fast">
@@ -81,6 +83,8 @@ export default function SectionValores() {
 <style>{`
   /* --- Seccion: MAS QUE UN ESTUDIO --- */
   .ef-valores {
+    position: relative;
+    overflow: hidden;
     background-color: var(--bg-secondary);
     padding-block: var(--space-section-desktop);
     padding-inline: var(--padding-inline);
@@ -175,6 +179,26 @@ export default function SectionValores() {
       grid-template-columns: 1fr;
       gap: 32px;
     }
+  }
+
+  /* --- Decoraciones de fondo (SVG en public/Images/deco) --- */
+  .ef-valores__deco {
+    position: absolute;
+    pointer-events: none;
+    user-select: none;
+  }
+  .ef-valores__deco--dumbbell {
+    right: -60px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: clamp(280px, 30vw, 480px);
+    opacity: 0.055;
+  }
+  .ef-valores__deco--plate {
+    left: -80px;
+    bottom: -40px;
+    width: clamp(180px, 18vw, 300px);
+    opacity: 0.04;
   }
 `}</style>
     </>

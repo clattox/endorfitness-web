@@ -33,6 +33,8 @@ export default function CTAFinal() {
     <>
 {/* --- SECCIÓN: CTA FINAL --- */}
 <section className="ef-cta">
+  <img src="/Images/deco/motion-lines.svg" alt="" aria-hidden="true" className="ef-cta__deco ef-cta__deco--lines" />
+  <img src="/Images/deco/weight-plate.svg" alt="" aria-hidden="true" className="ef-cta__deco ef-cta__deco--plate" />
   <div className="ef-cta__inner">
     <p className="ef-cta__eyebrow reveal-fast">DA EL SIGUIENTE PASO</p>
     <h2 className="ef-cta__headline reveal" style={{ transitionDelay: '100ms' }}>
@@ -58,6 +60,8 @@ export default function CTAFinal() {
      @tailwind base, sintaxis v3 ignorada por v4), asi que <h2>/<p> conservan
      los margenes del navegador: aqui se neutralizan explicitamente. */
   .ef-cta {
+    position: relative;
+    overflow: hidden;
     background-color: #D85A30;
     padding-block: 10rem; /* 160px */
     padding-inline: clamp(1.25rem, 4vw, 4rem);
@@ -123,6 +127,28 @@ export default function CTAFinal() {
     .ef-cta {
       padding-block: 6rem; /* 96px */
     }
+  }
+
+  /* --- Decoraciones de fondo (SVG en public/Images/deco) --- */
+  .ef-cta__deco {
+    position: absolute;
+    pointer-events: none;
+    user-select: none;
+  }
+  .ef-cta__deco--lines {
+    right: -20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: clamp(200px, 22vw, 360px);
+    opacity: 0.12;
+    filter: brightness(0) invert(1);
+  }
+  .ef-cta__deco--plate {
+    left: -60px;
+    bottom: -40px;
+    width: clamp(160px, 16vw, 260px);
+    opacity: 0.08;
+    filter: brightness(0) invert(1);
   }
 `}</style>
     </>

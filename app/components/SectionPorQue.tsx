@@ -48,6 +48,7 @@ export default function SectionPorQue() {
     <>
 {/* --- SECCIÓN: POR QUÉ ELEGIRNOS (2 columnas: editorial + razones) --- */}
 <section className="ef-porq" id="porque">
+  <img src="/Images/deco/kettlebell.svg" alt="" aria-hidden="true" className="ef-porq__deco ef-porq__deco--kettlebell" />
   <div className="ef-porq__inner">
     <div className="ef-porq__grid">
 
@@ -82,6 +83,8 @@ export default function SectionPorQue() {
 <style>{`
   /* --- Seccion: POR QUE ELEGIRNOS --- */
   .ef-porq {
+    position: relative;
+    overflow: hidden;
     background-color: var(--bg-tertiary);
     border-top: 1px solid var(--border-brand);
     padding-block: var(--space-section-desktop);
@@ -159,6 +162,20 @@ export default function SectionPorQue() {
     .ef-porq {
       padding-block: var(--space-section-mobile);
     }
+  }
+
+  /* --- Decoraciones de fondo (SVG en public/Images/deco) --- */
+  .ef-porq__deco {
+    position: absolute;
+    pointer-events: none;
+    user-select: none;
+  }
+  .ef-porq__deco--kettlebell {
+    right: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: clamp(200px, 20vw, 340px);
+    opacity: 0.05;
   }
 `}</style>
     </>

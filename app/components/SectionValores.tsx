@@ -205,13 +205,13 @@ export default function SectionValores() {
 
   /* --- Tema naranja: textos en blanco sobre el fondo #D85A30 --- */
   .ef-valores .label-eyebrow {
-    color: rgba(255, 255, 255, 0.75);
+    color: rgba(255, 255, 255, 0.95);
   }
   .ef-valores .ef-valores__h2 {
     color: #ffffff;
   }
   .ef-valores .ef-valores__accent {
-    color: #ffffff;
+    color: #1a1a1a;
   }
   .ef-valores .valor-numero-display {
     color: rgba(255, 255, 255, 0.15);
@@ -226,7 +226,7 @@ export default function SectionValores() {
     background: rgba(255, 255, 255, 0.6);
   }
   .ef-valores .valor-texto {
-    color: rgba(255, 255, 255, 0.75);
+    color: rgba(255, 255, 255, 0.95);
   }
 `}</style>
     </>

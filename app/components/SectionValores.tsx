@@ -193,12 +193,14 @@ export default function SectionValores() {
     transform: translateY(-50%);
     width: clamp(280px, 30vw, 480px);
     opacity: 0.055;
+    filter: brightness(0) invert(1);
   }
   .ef-valores__deco--plate {
     left: -80px;
     bottom: -40px;
     width: clamp(180px, 18vw, 300px);
     opacity: 0.04;
+    filter: brightness(0) invert(1);
   }
 
   /* --- Tema naranja: textos en blanco sobre el fondo #D85A30 --- */

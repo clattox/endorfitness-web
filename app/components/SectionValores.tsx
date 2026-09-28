@@ -85,7 +85,7 @@ export default function SectionValores() {
   .ef-valores {
     position: relative;
     overflow: hidden;
-    background-color: #5fad80;
+    background-color: #D85A30;
     padding-block: var(--space-section-desktop);
     padding-inline: var(--padding-inline);
   }
@@ -199,6 +199,32 @@ export default function SectionValores() {
     bottom: -40px;
     width: clamp(180px, 18vw, 300px);
     opacity: 0.04;
+  }
+
+  /* --- Tema naranja: textos en blanco sobre el fondo #D85A30 --- */
+  .ef-valores .label-eyebrow {
+    color: rgba(255, 255, 255, 0.75);
+  }
+  .ef-valores .ef-valores__h2 {
+    color: #ffffff;
+  }
+  .ef-valores .ef-valores__accent {
+    color: #ffffff;
+  }
+  .ef-valores .valor-numero-display {
+    color: rgba(255, 255, 255, 0.15);
+  }
+  .ef-valores .valor-item:hover .valor-numero-display {
+    color: rgba(255, 255, 255, 0.30);
+  }
+  .ef-valores .valor-titulo {
+    color: #ffffff;
+  }
+  .ef-valores .valor-titulo::after {
+    background: rgba(255, 255, 255, 0.6);
+  }
+  .ef-valores .valor-texto {
+    color: rgba(255, 255, 255, 0.75);
   }
 `}</style>
     </>

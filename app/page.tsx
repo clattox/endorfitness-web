@@ -25,7 +25,13 @@ export default function HomePage() {
 
   const ATTENDANCE_SYSTEM_ENABLED = false; // Temporalmente desactivado — cambiar a true para reactivar el registro de asistencia
 
-  const heroImages = ['/Images/gym-hero1.jpeg', '/Images/gym-hero2.jpeg', '/Images/gym-hero3.jpeg', '/Images/gym-hero4.jpeg'];
+  const heroImages = [
+    '/Images/gym-hero1.jpeg',
+    '/Images/gym-hero2.jpeg',
+    '/Images/gym-hero3.jpeg',
+    '/Images/gym-hero4.jpeg',
+    '/Images/gym-grupal2.jpg',
+  ];
 
   useEffect(() => {
     if (sent) {

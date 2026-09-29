@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef, useSyncExternalStore } from 'react';
 
 // ─────────────────────────────────────────────────────────────────────────────
 //  COOKIE BANNER — Cumplimiento Ley 21.719 (Chile, vigente 1 dic 2026)
@@ -32,6 +32,30 @@ function getStoredConsent(): ConsentChoice {
   return localStorage.getItem(STORAGE_KEY) as ConsentChoice;
 }
 
+// ── La decisión de cookies como store externo (para useSyncExternalStore) ────
+// Evento interno con el que avisamos que la decisión cambió.
+const CONSENT_EVENT = 'endorfitness-cookie-consent-change';
+
+function subscribeToConsent(onChange: () => void): () => void {
+  // 'storage' cubre los cambios hechos desde otra pestaña; CONSENT_EVENT los locales.
+  window.addEventListener('storage', onChange);
+  window.addEventListener(CONSENT_EVENT, onChange);
+  return () => {
+    window.removeEventListener('storage', onChange);
+    window.removeEventListener(CONSENT_EVENT, onChange);
+  };
+}
+
+function getConsentSnapshot(): ConsentChoice {
+  return getStoredConsent();
+}
+
+// En el server no hay localStorage: se asume "sin decisión" (el banner sale en el
+// HTML) y React re-lee el snapshot real al terminar la hidratación.
+function getServerConsentSnapshot(): ConsentChoice {
+  return null;
+}
+
 function getStoredPreferences(): CookiePreferences {
   if (typeof window === 'undefined') return { necessary: true, analytics: false };
   try {
@@ -42,38 +66,73 @@ function getStoredPreferences(): CookiePreferences {
 }
 
 export default function CookieBanner() {
-  const [consent, setConsent] = useState<ConsentChoice>(null);
+  // La decisión vive en localStorage (store externo): useSyncExternalStore la lee
+  // sin efectos de inicialización ni estados espejo, y re-renderiza cuando cambia.
+  const consent = useSyncExternalStore(
+    subscribeToConsent,
+    getConsentSnapshot,
+    getServerConsentSnapshot
+  );
   const [showConfig, setShowConfig] = useState(false);
   const [prefs, setPrefs] = useState<CookiePreferences>({ necessary: true, analytics: false });
+  const bannerRef = useRef<HTMLDivElement>(null);
 
-  // Inicializar desde localStorage al montar
+  // 🍪 Publica la altura real del banner en <body> mientras está visible.
+  // La consume el botón de WhatsApp desde globals.css (.pill-whatsapp) para
+  // correrse hacia arriba y no quedar tapado por el banner (zIndex 9999).
+  // Va antes del return condicional de abajo porque los hooks no se condicionan.
   useEffect(() => {
-    const stored = getStoredConsent();
-    setConsent(stored);
-    if (stored === 'configured') {
-      setPrefs(getStoredPreferences());
-    }
-  }, []);
+    const el = bannerRef.current;
+    const body = document.body;
+    // Sin banner montado (ya decidió, o se desmonta en la hidratación si había
+    // decisión guardada) no publicamos nada.
+    if (!el || getStoredConsent() !== null) return;
+
+    const sync = () => {
+      const height = Math.ceil(el.getBoundingClientRect().height);
+      body.dataset.cookieBanner = 'visible';
+      body.style.setProperty('--cookie-banner-height', `${height}px`);
+      window.dispatchEvent(
+        new CustomEvent('cookie-banner:change', { detail: { visible: true, height } })
+      );
+    };
+
+    sync(); // vista principal, al montar
+    const resizeObserver = new ResizeObserver(sync); // cambio de vista, wrap o resize
+    resizeObserver.observe(el);
+
+    return () => {
+      resizeObserver.disconnect();
+      body.removeAttribute('data-cookie-banner');
+      body.style.removeProperty('--cookie-banner-height');
+      window.dispatchEvent(
+        new CustomEvent('cookie-banner:change', { detail: { visible: false, height: 0 } })
+      );
+    };
+  }, [consent, showConfig]);
 
   // No mostrar nada si ya decidió
   if (consent !== null) return null;
 
-  const handleAccept = () => {
-    localStorage.setItem(STORAGE_KEY, 'accepted');
-    localStorage.setItem(PREFERENCES_KEY, JSON.stringify({ necessary: true, analytics: true }));
-    setConsent('accepted');
+  // Guarda la decisión en localStorage y avisa al store (dispara el re-render)
+  const saveConsent = (choice: ConsentChoice, preferences: CookiePreferences) => {
+    localStorage.setItem(STORAGE_KEY, choice as string);
+    localStorage.setItem(PREFERENCES_KEY, JSON.stringify(preferences));
+    window.dispatchEvent(new Event(CONSENT_EVENT));
   };
 
-  const handleReject = () => {
-    localStorage.setItem(STORAGE_KEY, 'rejected');
-    localStorage.setItem(PREFERENCES_KEY, JSON.stringify({ necessary: true, analytics: false }));
-    setConsent('rejected');
+  const handleAccept = () => saveConsent('accepted', { necessary: true, analytics: true });
+
+  const handleReject = () => saveConsent('rejected', { necessary: true, analytics: false });
+
+  // Abre la vista de configuración con las preferencias guardadas (si las hay)
+  const handleOpenConfig = () => {
+    setPrefs(getStoredPreferences());
+    setShowConfig(true);
   };
 
   const handleSaveConfig = () => {
-    localStorage.setItem(STORAGE_KEY, 'configured');
-    localStorage.setItem(PREFERENCES_KEY, JSON.stringify(prefs));
-    setConsent('configured');
+    saveConsent('configured', prefs);
     setShowConfig(false);
   };
 
@@ -81,6 +140,7 @@ export default function CookieBanner() {
   if (showConfig) {
     return (
       <div
+        ref={bannerRef}
         style={{
           position: 'fixed',
           bottom: 0,
@@ -239,6 +299,7 @@ export default function CookieBanner() {
   // Vista principal del banner
   return (
     <div
+      ref={bannerRef}
       style={{
         position: 'fixed',
         bottom: 0,
@@ -327,7 +388,7 @@ export default function CookieBanner() {
             Rechazar
           </button>
           <button
-            onClick={() => setShowConfig(true)}
+            onClick={handleOpenConfig}
             style={{
               flex: '1 1 140px',
               padding: '12px 20px',

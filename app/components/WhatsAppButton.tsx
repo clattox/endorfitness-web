@@ -16,8 +16,10 @@ export default function WhatsAppButton() {
      que el link necesita nombre accesible propio. Empieza con el texto visible
      para cumplir WCAG 2.5.3 (label in name). */
   aria-label="¿Cómo puedo ayudarte? Escríbenos por WhatsApp"
+  /* La posicion vertical (bottom) vive en globals.css, junto a las media queries
+     de este boton: sube sola mientras el banner de cookies esta visible. */
   style={{ 
-    position: 'fixed', bottom: '100px', right: '30px', backgroundColor: '#23583A', 
+    position: 'fixed', right: '30px', backgroundColor: '#23583A', 
     padding: '12px 24px', borderRadius: '50px', display: 'flex', justifyContent: 'center', 
     alignItems: 'center', gap: '12px', textDecoration: 'none', zIndex: 100, 
     boxShadow: '0 10px 20px rgba(0,0,0,0.3)', color: 'white', fontWeight: '700' 

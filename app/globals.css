@@ -126,6 +126,17 @@ button {
 .pill-whatsapp { transition: transform 0.3s ease, box-shadow 0.3s ease; }
 .pill-whatsapp:hover { transform: scale(1.05); box-shadow: 0 5px 15px rgba(35, 88, 58, 0.4); }
 
+/* 📍 Posicion vertical: 100px desde abajo por defecto.
+   Mientras el banner de cookies esta visible, CookieBanner.tsx publica en <body>
+   el atributo data-cookie-banner y la altura real del banner en la variable
+   --cookie-banner-height; ahi el boton se corre justo encima (20px de aire) para
+   no quedar tapado por el banner (zIndex 9999). La especificidad de
+   body[data-cookie-banner] .pill-whatsapp alcanza sin !important. */
+.pill-whatsapp { bottom: 100px; }
+body[data-cookie-banner="visible"] .pill-whatsapp {
+  bottom: calc(var(--cookie-banner-height, 0px) + 20px);
+}
+
 /* 📱 Touch target safety — ensure 44px min on mobile */
 @media (pointer: coarse) {
   .pill-whatsapp {

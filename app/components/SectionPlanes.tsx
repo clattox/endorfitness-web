@@ -432,7 +432,7 @@ export default function PlansCarousel() {
   .ef-plans-carousel {
     position: relative;
     margin-top: 56px;
-    height: clamp(480px, 55vw, 620px);
+    height: clamp(580px, 70vw, 780px);
     border-radius: var(--radius-lg); /* 20px */
     overflow: hidden;
     /* Base oscura bajo la foto: si la imagen todavia no ha pintado (o falla),

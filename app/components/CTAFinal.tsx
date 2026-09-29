@@ -10,7 +10,7 @@ import { useEffect } from 'react';
 export default function CTAFinal() {
   // Reveal al entrar en viewport (IntersectionObserver, threshold 0.15)
   useEffect(() => {
-    const targets = document.querySelectorAll('.reveal, .reveal-fast');
+    const targets = document.querySelectorAll('.reveal, .reveal-fast, .reveal-title');
 
     // Sin IntersectionObserver (Safari < 12.1, webviews antiguas) se revela al
     // instante: si no, el contenido quedaria invisible para siempre y el error
@@ -44,8 +44,8 @@ export default function CTAFinal() {
   <img src="/Images/deco/motion-lines.svg" alt="" aria-hidden="true" className="ef-cta__deco ef-cta__deco--lines" />
   <img src="/Images/deco/weight-plate.svg" alt="" aria-hidden="true" className="ef-cta__deco ef-cta__deco--plate" />
   <div className="ef-cta__inner">
-    <p className="ef-cta__eyebrow reveal-fast">DA EL SIGUIENTE PASO</p>
-    <h2 className="ef-cta__headline reveal" style={{ transitionDelay: '100ms' }}>
+    <p className="ef-cta__eyebrow reveal-title">DA EL SIGUIENTE PASO</p>
+    <h2 className="ef-cta__headline reveal-title delay-1">
       ¿LISTA PARA<br />EMPEZAR?
     </h2>
     <p className="ef-cta__sub reveal" style={{ transitionDelay: '200ms' }}>

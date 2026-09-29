@@ -110,7 +110,7 @@ export default function PlansCarousel() {
     // Fallback sin IntersectionObserver: el observer nunca revelaria el header,
     // asi que se hace a mano y se corta aca (`inView` ya arranco en true).
     if (typeof IntersectionObserver === 'undefined') {
-      section.querySelectorAll('.reveal-fast').forEach((el) => el.classList.add('visible'));
+      section.querySelectorAll('.reveal-fast, .reveal-title').forEach((el) => el.classList.add('visible'));
       return;
     }
 
@@ -125,7 +125,7 @@ export default function PlansCarousel() {
       },
       { threshold: 0.15 }
     );
-    section.querySelectorAll('.reveal-fast').forEach((el) => revealObserver.observe(el));
+    section.querySelectorAll('.reveal-fast, .reveal-title').forEach((el) => revealObserver.observe(el));
 
     // El teclado y el autoplay solo actuan cuando el carousel esta a la vista.
     const viewObserver = new IntersectionObserver(
@@ -208,15 +208,17 @@ export default function PlansCarousel() {
 >
   <div className="ef-plans__inner">
 
-    <header className="ef-plans__head reveal-fast">
+    <header className="ef-plans__head">
       <div className="ef-plans__head-text">
-        <span className="label-eyebrow">ENTRENAMIENTO PARA TI</span>
+        <span className="label-eyebrow reveal-title">ENTRENAMIENTO PARA TI</span>
+        {/* El reveal-title va en cada linea del H2 (no en el <h2>) para que
+            PLANES y PRESENCIALES entren una despues de la otra. */}
         <h2 className="heading-display ef-plans__h2">
-          PLANES<br />
-          <span className="ef-plans__accent">PRESENCIALES</span>
+          <span className="ef-plans__h2-line reveal-title delay-1">PLANES</span><br />
+          <span className="ef-plans__accent ef-plans__h2-line reveal-title delay-2">PRESENCIALES</span>
         </h2>
-        <p className="ef-plans__sub">ENTRENA A TU MANERA.</p>
-        <p className="ef-plans__sub2">Tres formas de entrenar. Un mismo objetivo: avanzar.</p>
+        <p className="ef-plans__sub reveal-title delay-3">ENTRENA A TU MANERA.</p>
+        <p className="ef-plans__sub2 reveal-title" style={{ transitionDelay: '320ms' }}>Tres formas de entrenar. Un mismo objetivo: avanzar.</p>
       </div>
 
       {/* Flechas prev/next: circulos de 44px en la esquina superior derecha */}
@@ -374,6 +376,11 @@ export default function PlansCarousel() {
     line-height: 0.92;
     letter-spacing: -0.045em;
     color: var(--text-primary);
+  }
+  /* Cada linea del H2 es un bloque inline: el reveal-title necesita una caja
+     propia para poder desplazarse (los inline puros ignoran el transform). */
+  .ef-plans__h2-line {
+    display: inline-block;
   }
   .ef-plans__accent {
     color: var(--color-brand); /* #D85A30 */

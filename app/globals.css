@@ -218,10 +218,41 @@ body {
   transform: translateY(0);
 }
 
+/* Fade + slide up mas generoso para titulos y eyebrows (32px, 800ms), con
+   stagger opcional: .delay-1/.delay-2/.delay-3 van de 80ms a 240ms. */
+.reveal-title {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 800ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-title.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-title.delay-1 { transition-delay: 80ms; }
+.reveal-title.delay-2 { transition-delay: 160ms; }
+.reveal-title.delay-3 { transition-delay: 240ms; }
+
+/* Entrada del hero: no depende del scroll (el hero ya esta en pantalla), la
+   dispara el setTimeout del componente al montar. */
+.hero-content-item {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hero-content-item.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 /* ♿ Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .reveal,
-  .reveal-fast {
+  .reveal-fast,
+  .reveal-title,
+  .hero-content-item {
     opacity: 1;
     transform: none;
     transition: none;

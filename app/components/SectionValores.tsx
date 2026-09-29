@@ -29,7 +29,7 @@ const VALORES = [
 export default function SectionValores() {
   // Reveal al entrar en viewport (IntersectionObserver, threshold 0.15)
   useEffect(() => {
-    const targets = document.querySelectorAll('.reveal, .reveal-fast');
+    const targets = document.querySelectorAll('.reveal, .reveal-fast, .reveal-title');
 
     // Sin IntersectionObserver (Safari < 12.1, webviews antiguas) se revela al
     // instante: si no, el contenido quedaria invisible para siempre y el error
@@ -64,9 +64,11 @@ export default function SectionValores() {
   <img src="/Images/deco/weight-plate.svg" alt="" aria-hidden="true" className="ef-valores__deco ef-valores__deco--plate" />
   <div className="ef-valores__inner">
 
-    <header className="ef-valores__head reveal-fast">
-      <span className="label-eyebrow">NUESTRO ENFOQUE</span>
-      <h2 className="heading-display ef-valores__h2">
+    {/* El reveal vive en el eyebrow y el H2 (reveal-title con delay), ya no en
+        el header: asi el titulo entra con su propio slide up y su stagger. */}
+    <header className="ef-valores__head">
+      <span className="label-eyebrow reveal-title">NUESTRO ENFOQUE</span>
+      <h2 className="heading-display ef-valores__h2 reveal-title delay-1">
         MÁS QUE UN <span className="ef-valores__accent">ESTUDIO</span>
       </h2>
     </header>

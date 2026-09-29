@@ -25,7 +25,7 @@ const RAZONES = [
 export default function SectionPorQue() {
   // Reveal al entrar en viewport (IntersectionObserver, threshold 0.15)
   useEffect(() => {
-    const targets = document.querySelectorAll('.reveal, .reveal-fast');
+    const targets = document.querySelectorAll('.reveal, .reveal-fast, .reveal-title');
 
     // Sin IntersectionObserver (Safari < 12.1, webviews antiguas) se revela al
     // instante: si no, el contenido quedaria invisible para siempre y el error
@@ -60,10 +60,11 @@ export default function SectionPorQue() {
   <div className="ef-porq__inner">
     <div className="ef-porq__grid">
 
-      {/* Columna izquierda: eyebrow + headline editorial */}
-      <div className="ef-porq__left reveal">
-        <span className="label-eyebrow">POR QUÉ ENDOR</span>
-        <h2 className="porq-headline">
+      {/* Columna izquierda: eyebrow + headline editorial. El reveal vive en cada
+          uno (reveal-title), no en la columna, para que entren escalonados. */}
+      <div className="ef-porq__left">
+        <span className="label-eyebrow reveal-title">POR QUÉ ENDOR</span>
+        <h2 className="porq-headline reveal-title delay-1">
           Entrenar mejor empieza por entrenar con propósito.
         </h2>
       </div>

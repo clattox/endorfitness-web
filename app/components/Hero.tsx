@@ -32,13 +32,14 @@ export default function Hero({
   handleSubmit,
   ATTENDANCE_SYSTEM_ENABLED,
 }: HeroProps) {
-  // Entrada cinematografica: los .hero-reveal aparecen con su delay inline
+  // Entrada cinematografica: los .hero-content-item aparecen al montar (el hero
+  // ya esta en pantalla, no hay scroll que esperar) con su delay inline.
   useEffect(() => {
+    const items = document.querySelectorAll('.hero-content-item');
+    items.forEach((el) => el.classList.remove('visible'));
     const timer = setTimeout(() => {
-      document.querySelectorAll('.hero-reveal').forEach((el) => {
-        el.classList.add('visible');
-      });
-    }, 100);
+      items.forEach((el) => el.classList.add('visible'));
+    }, 200);
     return () => clearTimeout(timer);
   }, []);
 
@@ -91,26 +92,26 @@ export default function Hero({
       <div className="ef-hero__inner">
         <div className="ef-hero__text">
           <p
-            className="label-eyebrow hero-reveal reveal-fast ef-hero__eyebrow"
+            className="label-eyebrow ef-hero__eyebrow hero-content-item"
             style={{ transitionDelay: '0ms' }}
           >
             <span className="ef-hero__eyebrow-line" aria-hidden="true" />
             Entrenamiento Inteligente
           </p>
 
-          <h1 className="ef-hero__title ef-hero__h1 hero-reveal reveal" style={{ transitionDelay: '100ms' }}>
+          <h1 className="ef-hero__title ef-hero__h1 hero-content-item" style={{ transitionDelay: '100ms' }}>
             POTENCIA TU<br />
             <span className="ef-hero__title-brand">MENTE</span><br />
             ENTRENA TU<br />
             CUERPO
           </h1>
 
-          <p className="ef-hero__subtitle hero-reveal reveal" style={{ transitionDelay: '200ms' }}>
+          <p className="ef-hero__subtitle hero-content-item" style={{ transitionDelay: '200ms' }}>
             Entrenamiento funcional, personalizado y artes marciales en Cañete. Descubre tu mejor versión.
           </p>
 
           {/* El wrapper lleva el reveal: el <a> conserva su hover sin delay */}
-          <div className="ef-hero__cta-reveal hero-reveal reveal-fast" style={{ transitionDelay: '300ms' }}>
+          <div className="ef-hero__cta-reveal hero-content-item" style={{ transitionDelay: '300ms' }}>
             <a href="#planes" className="ef-hero__cta">
               Ver Planes
             </a>

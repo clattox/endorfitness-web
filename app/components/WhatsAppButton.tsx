@@ -12,6 +12,10 @@ export default function WhatsAppButton() {
   href="https://wa.me/56966862346" 
   target="_blank" 
   className="pill-whatsapp"
+  /* El texto se oculta en mobile (ver .pill-whatsapp span en globals.css), asi
+     que el link necesita nombre accesible propio. Empieza con el texto visible
+     para cumplir WCAG 2.5.3 (label in name). */
+  aria-label="¿Cómo puedo ayudarte? Escríbenos por WhatsApp"
   style={{ 
     position: 'fixed', bottom: '100px', right: '30px', backgroundColor: '#23583A', 
     padding: '12px 24px', borderRadius: '50px', display: 'flex', justifyContent: 'center', 

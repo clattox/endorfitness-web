@@ -134,6 +134,22 @@ button {
   }
 }
 
+/* 📱 Mobile: el boton flotante se compacta a un circulo de 48px y esconde el
+   texto, para no tapar contenido. Va despues del bloque (pointer: coarse) a
+   proposito: misma especificidad y ambos con padding !important, asi que gana
+   el que aparece mas abajo en el archivo. */
+@media (max-width: 640px) {
+  .pill-whatsapp {
+    padding: 0 !important; /* el padding va inline en el JSX: exige !important */
+    width: 48px;
+    height: 48px;
+    min-height: auto; /* anula el min-height:52px de (pointer: coarse) */
+  }
+  .pill-whatsapp span {
+    display: none;
+  }
+}
+
 /* 🔤 Typography system */
 :root {
   --font-display: 'Space Grotesk', sans-serif;

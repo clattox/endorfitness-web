@@ -1,0 +1,202 @@
+/* Control remoto de la pantalla, pensado para celular. --coral: usar el de la marca. */
+.control {
+  --coral: #f26b1d; /* mismo naranjo de la pantalla */
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+  background: #141414;
+  color: #fff;
+  font-family: inherit;
+}
+
+.titulo {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.titulo span {
+  color: var(--coral);
+}
+
+.pinCaja {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #b5b5b5;
+}
+.pin {
+  padding: 14px 16px;
+  border: 2px solid #2c2c2c;
+  border-radius: 12px;
+  background: #1f1f1f;
+  color: #fff;
+  font-size: 24px;
+  letter-spacing: 0.3em;
+}
+.pin:focus {
+  outline: none;
+  border-color: var(--coral);
+}
+
+.botones {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.boton,
+.botonActivo {
+  min-height: 64px;
+  padding: 0 18px;
+  border-radius: 14px;
+  font-size: 19px;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+}
+.boton {
+  border: 2px solid #2c2c2c;
+  background: #1f1f1f;
+  color: #fff;
+}
+.botonActivo {
+  border: 2px solid var(--coral);
+  background: var(--coral);
+  color: #141414;
+}
+.boton:disabled,
+.botonActivo:disabled {
+  opacity: 0.5;
+}
+
+.aviso {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #3a1f1c;
+  color: #ffb4a8;
+  font-size: 15px;
+}
+
+.olvidar {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #8a8a8a;
+  font-size: 14px;
+  text-decoration: underline;
+}
+
+.ahora {
+  padding: 14px 16px;
+  border: 2px solid var(--coral);
+  border-radius: 14px;
+  background: #1f1f1f;
+}
+.ahoraEtiqueta {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--coral);
+}
+.ahoraTitulo {
+  margin-top: 2px;
+  font-size: 24px;
+  font-weight: 800;
+}
+.ahoraTiempo {
+  margin-top: 2px;
+  font-size: 17px;
+  color: #b5b5b5;
+  font-variant-numeric: tabular-nums;
+}
+
+.fila2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.fila2 .boton {
+  text-align: center;
+}
+
+.seccion {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.subtitulo {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #b5b5b5;
+}
+
+.chips {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.chip,
+.chipActivo {
+  min-height: 48px;
+  border-radius: 12px;
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.chip {
+  border: 2px solid #2c2c2c;
+  background: #1f1f1f;
+  color: #fff;
+}
+.chipActivo {
+  border: 2px solid var(--coral);
+  background: var(--coral);
+  color: #141414;
+}
+.chip:disabled,
+.chipActivo:disabled {
+  opacity: 0.5;
+}
+
+.otro {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+.otro .chip {
+  padding: 0 18px;
+}
+.otroInput {
+  min-height: 48px;
+  padding: 0 14px;
+  border: 2px solid #2c2c2c;
+  border-radius: 12px;
+  background: #1f1f1f;
+  color: #fff;
+  font-size: 17px;
+}
+.otroInput:focus {
+  outline: none;
+  border-color: var(--coral);
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}

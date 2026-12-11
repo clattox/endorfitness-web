@@ -1,0 +1,339 @@
+/* Pantalla del gym — diseño "Rutinas de entrenamiento" (basado en la propuesta de ChatGPT).
+   Una rutina por pantalla, con cuenta regresiva hasta la siguiente. Fondo claro.
+   TV 16:9 vista a varios metros: tamaños en vh/vw, se ve igual en 720p, 1080p o 4K.
+   --escala la calcula Pantalla.tsx según cuántos ejercicios trae cada rutina. */
+
+.pantalla {
+  --naranjo: #f26b1d;
+  /* Fondo claro (lo pidió la Cata) */
+  --fondo: #f4f4f2;
+  --tarjeta: #ffffff;
+  --linea: #e2e2e0;
+  --texto: #151515;
+  --suave: #5a5a5a;
+
+  /* Cubre navbar, footer, banner de cookies y botón de WhatsApp del layout */
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  flex-direction: column;
+  gap: 1.8vh;
+  padding: 2.2vh 2.2vw 2.6vh;
+  color: var(--texto);
+  overflow: hidden;
+  cursor: none;
+  background:
+    /* franjas diagonales en las esquinas */
+    repeating-linear-gradient(135deg, transparent 0 1.6vh, rgba(242, 107, 29, 0.55) 1.6vh 2.4vh, transparent 2.4vh 4vh)
+      top left / 9vh 9vh no-repeat,
+    repeating-linear-gradient(135deg, transparent 0 1.6vh, rgba(242, 107, 29, 0.55) 1.6vh 2.4vh, transparent 2.4vh 4vh)
+      bottom right / 9vh 14vh no-repeat,
+    var(--fondo);
+}
+
+/* ---------- Encabezado ---------- */
+.header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 7vh;
+  padding-left: 4vw;
+}
+.marcaBloque {
+  display: flex;
+  align-items: center;
+  gap: 1.2vw;
+}
+.marca {
+  font-size: 6.2vh;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+.marca span {
+  color: var(--naranjo);
+}
+.barras {
+  font-size: 5vh;
+  font-weight: 900;
+  font-style: italic;
+  color: var(--naranjo);
+  line-height: 1;
+}
+.subtitulo {
+  font-size: 2.2vh;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+.headerDerecha {
+  display: flex;
+  align-items: center;
+  gap: 1.6vw;
+}
+.dato {
+  display: flex;
+  align-items: center;
+  gap: 0.8vw;
+}
+.icono {
+  width: 4.4vh;
+  height: 4.4vh;
+  color: var(--naranjo);
+}
+.datoEtiqueta {
+  font-size: 1.8vh;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.datoValor {
+  font-size: 3vh;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.separador {
+  width: 2px;
+  height: 5vh;
+  background: var(--naranjo);
+}
+.reloj {
+  font-size: 6vh;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Pestañas naranjas con corte diagonal y franjas ---------- */
+.pestana,
+.pestanaChica {
+  position: relative;
+  margin: 0;
+  flex: none;
+  height: 100%;
+}
+.pestana span,
+.pestanaChica span {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 4vw 0 2.2vw;
+  background: var(--naranjo);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 3vh) 100%, 0 100%);
+  color: #0f0f0f;
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.pestana span {
+  font-size: 5vh;
+}
+.pestanaChica span {
+  padding: 0 2.6vw 0 1.2vw;
+  font-size: 3vh;
+}
+.pestana::after,
+.pestanaChica::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: calc(100% - 2vh);
+  width: 9vh;
+  height: 100%;
+  background: repeating-linear-gradient(115deg, transparent 0 1.2vh, rgba(242, 107, 29, 0.45) 1.2vh 2vh, transparent 2vh 2.6vh);
+}
+
+/* ---------- RUTINA EN PANTALLA (todo bajo el encabezado) ---------- */
+.zonaAhora {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ahora {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  border: 3px solid var(--naranjo);
+  border-radius: 1.8vh;
+  background: var(--tarjeta);
+  overflow: hidden;
+}
+
+.barraAhora {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 7.4vh;
+  border-bottom: 1px solid var(--linea);
+}
+
+.cuenta {
+  display: flex;
+  align-items: center;
+  gap: 0.8vw;
+  padding-right: 1.8vw;
+}
+.iconoCuenta {
+  width: 4.4vh;
+  height: 4.4vh;
+  color: var(--naranjo);
+}
+.cuentaEtiqueta {
+  font-size: 2.4vh;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--suave);
+}
+.cuentaValor {
+  min-width: 4.2ch;
+  font-size: 6vh;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.progreso {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 0.7vh;
+  background: var(--naranjo);
+  transform-origin: left center;
+  transition: transform 1s linear;
+}
+
+.gridAhora {
+  flex: 1;
+  display: grid;
+  /* 2 columnas que se llenan hacia abajo: 1-4 a la izquierda, 5-8 a la derecha */
+  grid-template-columns: 1fr 1fr;
+  grid-auto-flow: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-height: 0;
+}
+
+.celda {
+  display: flex;
+  align-items: center;
+  gap: 1vw;
+  min-width: 0;
+  padding: 1vh 1.2vw;
+  border-right: 1px solid var(--linea);
+  border-bottom: 1px solid var(--linea);
+}
+
+/* Dibujo con el número encima (esquina superior izquierda) */
+.marcoDibujo {
+  position: relative;
+  flex: none;
+}
+.marcoDibujo .numero {
+  position: absolute;
+  top: -0.6vh;
+  left: -0.6vh;
+  z-index: 1;
+}
+.marcoSolo {
+  flex: none;
+}
+
+.numero {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: calc(4.6vh * var(--escala, 1));
+  height: calc(4.6vh * var(--escala, 1));
+  border-radius: 0.8vh;
+  background: var(--naranjo);
+  color: #fff;
+  font-size: calc(3.2vh * var(--escala, 1));
+  font-weight: 800;
+}
+
+.ilustracion {
+  display: block;
+  flex: none;
+  width: calc(13vh * var(--escala, 1));
+  height: calc(11vh * var(--escala, 1));
+  object-fit: cover;
+  border-radius: 0.6vh;
+}
+
+.cuerpo {
+  min-width: 0;
+  padding-left: 0.9vw;
+  border-left: 2px solid var(--naranjo);
+  line-height: 1.05;
+}
+.nombre {
+  font-size: calc(2.8vh * var(--escala, 1));
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.reps {
+  font-size: calc(4.4vh * var(--escala, 1));
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.carga {
+  font-size: calc(2.3vh * var(--escala, 1));
+  font-weight: 500;
+  color: var(--suave);
+}
+
+/* "Sigue: Rutina 2" en la barra, junto a la cuenta regresiva */
+.sigue {
+  margin-left: auto;
+  margin-right: 2.4vw;
+  font-size: 2.6vh;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--suave);
+  white-space: nowrap;
+}
+.sigue b {
+  color: var(--texto);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+/* ---------- Cambio de rutina ----------
+   La actual sale por arriba y la nueva sube desde abajo. */
+.entra {
+  animation: subir 0.9s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+}
+.sale {
+  animation: salir 0.9s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+}
+@keyframes subir {
+  from { transform: translateY(105%); }
+  to   { transform: translateY(0); }
+}
+@keyframes salir {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-105%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .entra, .sale { animation: none; }
+  .sale { display: none; }
+}
+
+.vacio {
+  margin: auto;
+  font-size: 4vh;
+  color: var(--suave);
+}

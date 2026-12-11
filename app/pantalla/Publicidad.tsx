@@ -91,14 +91,14 @@ export default function Publicidad({
                   dangerouslySetInnerHTML={{ __html: a.qr }}
                 />
                 {/* Texto y número junto al QR: cada uno se puede ocultar desde el Studio */}
-                {(a.mostrarTextoQr !== false || a.mostrarEnlaceQr !== false) && (
+                {(!a.ocultarTextoQr || !a.ocultarEnlaceQr) && (
                   <div>
-                    {a.mostrarTextoQr !== false && (
+                    {!a.ocultarTextoQr && (
                       <div className={styles.qrTexto}>
                         {a.textoEnlace || "Escanea con tu celular"}
                       </div>
                     )}
-                    {a.mostrarEnlaceQr !== false && (
+                    {!a.ocultarEnlaceQr && (
                       <div className={styles.qrEnlace}>{a.enlaceVisible}</div>
                     )}
                   </div>

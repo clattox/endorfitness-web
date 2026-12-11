@@ -83,15 +83,15 @@ export type Aviso = {
   ajuste?: 'llenar' | 'completa' // solo formato imagen; por defecto llenar
   enlace?: string
   textoEnlace?: string
-  mostrarTextoQr?: boolean // false = sin texto junto al QR
-  mostrarEnlaceQr?: boolean // false = sin número/dirección junto al QR
+  ocultarTextoQr?: boolean // true = sin texto junto al QR
+  ocultarEnlaceQr?: boolean // true = sin número/dirección junto al QR
   enlaceVisible?: string // el enlace en texto legible (ej. +56 9 6686 2346)
   qr?: string // SVG del código QR
   segundos: number
 }
 
 const QUERY_AVISOS = `*[_type == "aviso" && activo != false] | order(orden asc, _createdAt asc)[0...20]{
-  _id, marca, formato, titulo, etiqueta, texto, puntos, enlace, textoEnlace, mostrarTextoQr, mostrarEnlaceQr, segundos,
+  _id, marca, formato, titulo, etiqueta, texto, puntos, enlace, textoEnlace, ocultarTextoQr, ocultarEnlaceQr, segundos,
   ajuste, "foto": foto, "imagen": imagen.asset->url
 }`
 

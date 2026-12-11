@@ -1,15 +1,27 @@
-'use client'
+"use client";
 
-import type { CSSProperties } from 'react'
-import type { Aviso, Marca } from './sanity'
-import styles from './publicidad.module.css'
+import type { CSSProperties } from "react";
+import type { Aviso, Marca } from "./sanity";
+import styles from "./publicidad.module.css";
 
 /** Colores y logo de cada marca */
-const MARCAS: Record<Marca, { color: string; colorTexto: string; logo?: string; nombre: string }> = {
-  endorfitness: { color: '#f26b1d', colorTexto: '#151515', nombre: 'Endorfitness' },
-  dojo: { color: '#d81f2a', colorTexto: '#ffffff', logo: '/pantalla/marcas/dojo-ichigeki.png', nombre: 'Dojo Ichigeki' },
-  claunet: { color: '#1a6fff', colorTexto: '#ffffff', nombre: 'ClauNet' },
-}
+const MARCAS: Record<
+  Marca,
+  { color: string; colorTexto: string; logo?: string; nombre: string }
+> = {
+  endorfitness: {
+    color: "#f26b1d",
+    colorTexto: "#151515",
+    nombre: "Endorfitness",
+  },
+  dojo: {
+    color: "#d81f2a",
+    colorTexto: "#ffffff",
+    logo: "/pantalla/marcas/dojo-ichigeki.png",
+    nombre: "Dojo Ichigeki",
+  },
+  claunet: { color: "#1a6fff", colorTexto: "#ffffff", nombre: "ClauNet" },
+};
 
 /**
  * Modo publicidad: un aviso a pantalla completa, cambia cada `segundos` con un fundido.
@@ -21,20 +33,32 @@ export default function Publicidad({
   progreso,
   hora,
 }: {
-  avisos: Aviso[]
-  indice: number
-  progreso: number
-  hora: string
+  avisos: Aviso[];
+  indice: number;
+  progreso: number;
+  hora: string;
 }) {
-  const a = avisos[indice]
-  if (!a) return null
-  const m = MARCAS[a.marca] ?? MARCAS.endorfitness
+  const a = avisos[indice];
+  if (!a) return null;
+  const m = MARCAS[a.marca] ?? MARCAS.endorfitness;
+  // Imagen propia: ocupa toda la pantalla, sin hora, puntitos ni barra encima
+  const soloImagen = a.formato === "imagen" && !!a.imagen;
 
   return (
-    <div className={styles.publicidad} style={{ '--marca': m.color, '--marcaTexto': m.colorTexto } as CSSProperties}>
-      {a.formato === 'imagen' && a.imagen ? (
+    <div
+      className={styles.publicidad}
+      style={
+        { "--marca": m.color, "--marcaTexto": m.colorTexto } as CSSProperties
+      }
+    >
+      {soloImagen ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img key={a._id} className={`${styles.imagenCompleta} ${styles.entra}`} src={`${a.imagen}?w=1920&auto=format`} alt="" />
+        <img
+          key={a._id}
+          className={`${styles.imagenCompleta} ${a.ajuste === "completa" ? styles.imagenContenida : ""} ${styles.entra}`}
+          src={`${a.imagen}?w=1920&auto=format`}
+          alt=""
+        />
       ) : (
         <article key={a._id} className={`${styles.plantilla} ${styles.entra}`}>
           <div className={styles.foto}>
@@ -62,9 +86,14 @@ export default function Publicidad({
 
             {a.qr && (
               <div className={styles.qrCaja}>
-                <div className={styles.qr} dangerouslySetInnerHTML={{ __html: a.qr }} />
+                <div
+                  className={styles.qr}
+                  dangerouslySetInnerHTML={{ __html: a.qr }}
+                />
                 <div>
-                  <div className={styles.qrTexto}>{a.textoEnlace || 'Escanea con tu celular'}</div>
+                  <div className={styles.qrTexto}>
+                    {a.textoEnlace || "Escanea con tu celular"}
+                  </div>
                   <div className={styles.qrEnlace}>{a.enlaceVisible}</div>
                 </div>
               </div>
@@ -73,36 +102,48 @@ export default function Publicidad({
         </article>
       )}
 
-      {/* Abajo: hora, puntos de avance y barra del aviso actual */}
-      <div className={styles.pie}>
-        {avisos.length > 1 && (
-          <div className={styles.puntitos}>
-            {avisos.map((x, i) => (
-              <span key={x._id} className={i === indice ? styles.puntitoActivo : styles.puntito} />
-            ))}
-          </div>
-        )}
-        <span className={styles.hora}>{hora}</span>
-      </div>
-      <span className={styles.barra} style={{ transform: `scaleX(${progreso})` }} />
+      {/* Abajo: hora, puntos de avance y barra del aviso actual (no en imágenes propias) */}
+      {!soloImagen && (
+        <div className={styles.pie}>
+          {avisos.length > 1 && (
+            <div className={styles.puntitos}>
+              {avisos.map((x, i) => (
+                <span
+                  key={x._id}
+                  className={
+                    i === indice ? styles.puntitoActivo : styles.puntito
+                  }
+                />
+              ))}
+            </div>
+          )}
+          <span className={styles.hora}>{hora}</span>
+        </div>
+      )}
+      {!soloImagen && (
+        <span
+          className={styles.barra}
+          style={{ transform: `scaleX(${progreso})` }}
+        />
+      )}
     </div>
-  )
+  );
 }
 
 function Logo({ marca }: { marca: Marca }) {
-  const m = MARCAS[marca]
-  if (marca === 'endorfitness') {
+  const m = MARCAS[marca];
+  if (marca === "endorfitness") {
     return (
       <div className={styles.logoTexto}>
         ENDOR<span>FITNESS</span>
       </div>
-    )
+    );
   }
-  if (marca === 'claunet') {
-    return <div className={styles.logoClaunet}>ClauNet</div>
+  if (marca === "claunet") {
+    return <div className={styles.logoClaunet}>ClauNet</div>;
   }
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img className={styles.logoImagen} src={m.logo} alt={m.nombre} />
-  )
+  );
 }

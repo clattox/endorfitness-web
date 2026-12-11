@@ -22,6 +22,8 @@ export const rutina = defineType({
       title: 'Fecha de inicio',
       type: 'date',
       options: { dateFormat: 'D/M/YYYY' },
+      // Por defecto, la fecha de hoy (según el reloj del computador o teléfono donde se edita)
+      initialValue: () => new Date().toLocaleDateString('sv-SE'),
     }),
     defineField({
       name: 'activa',

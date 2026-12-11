@@ -88,6 +88,14 @@ export const aviso = defineType({
       hidden: ({ parent }) => parent?.formato !== 'imagen',
     }),
     defineField({
+      name: 'imagenVertical',
+      title: 'Versión vertical (opcional, 1080×1920)',
+      type: 'image',
+      description:
+        'Solo si la tele se pone vertical. Si no la subes, en vertical se muestra la imagen horizontal completa, con franjas arriba y abajo.',
+      hidden: ({ parent }) => parent?.formato !== 'imagen',
+    }),
+    defineField({
       name: 'ajuste',
       title: 'Cómo se ajusta la imagen',
       type: 'string',

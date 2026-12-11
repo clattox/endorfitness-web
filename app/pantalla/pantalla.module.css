@@ -1,9 +1,14 @@
 /* Pantalla del gym — diseño "Rutinas de entrenamiento" (basado en la propuesta de ChatGPT).
    Una rutina por pantalla, con cuenta regresiva hasta la siguiente. Fondo claro.
-   TV 16:9 vista a varios metros: tamaños en vh/vw, se ve igual en 720p, 1080p o 4K.
+   TV 16:9 vista a varios metros: tamaños en --uh/--uw (vh/vw), se ve igual en 720p, 1080p o 4K.
    --escala la calcula Pantalla.tsx según cuántos ejercicios trae cada rutina. */
 
 .pantalla {
+  /* Unidades de la pantalla. Horizontal: vh y vw normales. Vertical (tele girada):
+     se intercambian, así cada cosa mide lo mismo en píxeles que en horizontal y solo
+     cambia la distribución (ver el bloque "Tele en vertical" al final). */
+  --uh: 1vh;
+  --uw: 1vw;
   --naranjo: #f26b1d;
   /* Fondo claro (lo pidió la Cata) */
   --fondo: #f4f4f2;
@@ -18,17 +23,17 @@
   z-index: 100000;
   display: flex;
   flex-direction: column;
-  gap: 1.8vh;
-  padding: 2.2vh 2.2vw 2.6vh;
+  gap: calc(1.8 * var(--uh));
+  padding: calc(2.2 * var(--uh)) calc(2.2 * var(--uw)) calc(2.6 * var(--uh));
   color: var(--texto);
   overflow: hidden;
   cursor: none;
   background:
     /* franjas diagonales en las esquinas */
-    repeating-linear-gradient(135deg, transparent 0 1.6vh, rgba(242, 107, 29, 0.55) 1.6vh 2.4vh, transparent 2.4vh 4vh)
-      top left / 9vh 9vh no-repeat,
-    repeating-linear-gradient(135deg, transparent 0 1.6vh, rgba(242, 107, 29, 0.55) 1.6vh 2.4vh, transparent 2.4vh 4vh)
-      bottom right / 9vh 14vh no-repeat,
+    repeating-linear-gradient(135deg, transparent 0 calc(1.6 * var(--uh)), rgba(242, 107, 29, 0.55) calc(1.6 * var(--uh)) calc(2.4 * var(--uh)), transparent calc(2.4 * var(--uh)) calc(4 * var(--uh)))
+      top left / calc(9 * var(--uh)) calc(9 * var(--uh)) no-repeat,
+    repeating-linear-gradient(135deg, transparent 0 calc(1.6 * var(--uh)), rgba(242, 107, 29, 0.55) calc(1.6 * var(--uh)) calc(2.4 * var(--uh)), transparent calc(2.4 * var(--uh)) calc(4 * var(--uh)))
+      bottom right / calc(9 * var(--uh)) calc(14 * var(--uh)) no-repeat,
     var(--fondo);
 }
 
@@ -38,16 +43,16 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 7vh;
-  padding-left: 4vw;
+  height: calc(7 * var(--uh));
+  padding-left: calc(4 * var(--uw));
 }
 .marcaBloque {
   display: flex;
   align-items: center;
-  gap: 1.2vw;
+  gap: calc(1.2 * var(--uw));
 }
 .marca {
-  font-size: 6.2vh;
+  font-size: calc(6.2 * var(--uh));
   font-weight: 900;
   font-style: italic;
   letter-spacing: -0.01em;
@@ -57,14 +62,14 @@
   color: var(--naranjo);
 }
 .barras {
-  font-size: 5vh;
+  font-size: calc(5 * var(--uh));
   font-weight: 900;
   font-style: italic;
   color: var(--naranjo);
   line-height: 1;
 }
 .subtitulo {
-  font-size: 2.2vh;
+  font-size: calc(2.2 * var(--uh));
   font-weight: 500;
   letter-spacing: 0.32em;
   text-transform: uppercase;
@@ -72,36 +77,36 @@
 .headerDerecha {
   display: flex;
   align-items: center;
-  gap: 1.6vw;
+  gap: calc(1.6 * var(--uw));
 }
 .dato {
   display: flex;
   align-items: center;
-  gap: 0.8vw;
+  gap: calc(0.8 * var(--uw));
 }
 .icono {
-  width: 4.4vh;
-  height: 4.4vh;
+  width: calc(4.4 * var(--uh));
+  height: calc(4.4 * var(--uh));
   color: var(--naranjo);
 }
 .datoEtiqueta {
-  font-size: 1.8vh;
+  font-size: calc(1.8 * var(--uh));
   font-weight: 700;
   text-transform: uppercase;
   line-height: 1;
 }
 .datoValor {
-  font-size: 3vh;
+  font-size: calc(3 * var(--uh));
   font-weight: 800;
   line-height: 1.1;
 }
 .separador {
   width: 2px;
-  height: 5vh;
+  height: calc(5 * var(--uh));
   background: var(--naranjo);
 }
 .reloj {
-  font-size: 6vh;
+  font-size: calc(6 * var(--uh));
   font-weight: 800;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -120,9 +125,9 @@
   display: flex;
   align-items: center;
   height: 100%;
-  padding: 0 4vw 0 2.2vw;
+  padding: 0 calc(4 * var(--uw)) 0 calc(2.2 * var(--uw));
   background: var(--naranjo);
-  clip-path: polygon(0 0, 100% 0, calc(100% - 3vh) 100%, 0 100%);
+  clip-path: polygon(0 0, 100% 0, calc(100% - calc(3 * var(--uh))) 100%, 0 100%);
   color: #0f0f0f;
   font-weight: 900;
   font-style: italic;
@@ -130,21 +135,21 @@
   white-space: nowrap;
 }
 .pestana span {
-  font-size: 5vh;
+  font-size: calc(5 * var(--uh));
 }
 .pestanaChica span {
-  padding: 0 2.6vw 0 1.2vw;
-  font-size: 3vh;
+  padding: 0 calc(2.6 * var(--uw)) 0 calc(1.2 * var(--uw));
+  font-size: calc(3 * var(--uh));
 }
 .pestana::after,
 .pestanaChica::after {
   content: '';
   position: absolute;
   top: 0;
-  left: calc(100% - 2vh);
-  width: 9vh;
+  left: calc(100% - calc(2 * var(--uh)));
+  width: calc(9 * var(--uh));
   height: 100%;
-  background: repeating-linear-gradient(115deg, transparent 0 1.2vh, rgba(242, 107, 29, 0.45) 1.2vh 2vh, transparent 2vh 2.6vh);
+  background: repeating-linear-gradient(115deg, transparent 0 calc(1.2 * var(--uh)), rgba(242, 107, 29, 0.45) calc(1.2 * var(--uh)) calc(2 * var(--uh)), transparent calc(2 * var(--uh)) calc(2.6 * var(--uh)));
 }
 
 /* ---------- RUTINA EN PANTALLA (todo bajo el encabezado) ---------- */
@@ -161,7 +166,7 @@
   display: flex;
   flex-direction: column;
   border: 3px solid var(--naranjo);
-  border-radius: 1.8vh;
+  border-radius: calc(1.8 * var(--uh));
   background: var(--tarjeta);
   overflow: hidden;
 }
@@ -172,23 +177,23 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 7.4vh;
+  height: calc(7.4 * var(--uh));
   border-bottom: 1px solid var(--linea);
 }
 
 .cuenta {
   display: flex;
   align-items: center;
-  gap: 0.8vw;
-  padding-right: 1.8vw;
+  gap: calc(0.8 * var(--uw));
+  padding-right: calc(1.8 * var(--uw));
 }
 .iconoCuenta {
-  width: 4.4vh;
-  height: 4.4vh;
+  width: calc(4.4 * var(--uh));
+  height: calc(4.4 * var(--uh));
   color: var(--naranjo);
 }
 .cuentaEtiqueta {
-  font-size: 2.4vh;
+  font-size: calc(2.4 * var(--uh));
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -196,7 +201,7 @@
 }
 .cuentaValor {
   min-width: 4.2ch;
-  font-size: 6vh;
+  font-size: calc(6 * var(--uh));
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   line-height: 1;
@@ -207,7 +212,7 @@
   left: 0;
   right: 0;
   bottom: -1px;
-  height: 0.7vh;
+  height: calc(0.7 * var(--uh));
   background: var(--naranjo);
   transform-origin: left center;
   transition: transform 1s linear;
@@ -228,9 +233,9 @@
 .celda {
   display: flex;
   align-items: center;
-  gap: 1vw;
+  gap: calc(1 * var(--uw));
   min-width: 0;
-  padding: 1vh 1.2vw;
+  padding: calc(1 * var(--uh)) calc(1.2 * var(--uw));
   border-right: 1px solid var(--linea);
   border-bottom: 1px solid var(--linea);
 }
@@ -242,8 +247,8 @@
 }
 .marcoDibujo .numero {
   position: absolute;
-  top: -0.6vh;
-  left: -0.6vh;
+  top: calc(-0.6 * var(--uh));
+  left: calc(-0.6 * var(--uh));
   z-index: 1;
 }
 .marcoSolo {
@@ -254,37 +259,37 @@
   flex: none;
   display: grid;
   place-items: center;
-  width: calc(4.6vh * var(--escala, 1));
-  height: calc(4.6vh * var(--escala, 1));
-  border-radius: 0.8vh;
+  width: calc(calc(4.6 * var(--uh)) * var(--escala, 1));
+  height: calc(calc(4.6 * var(--uh)) * var(--escala, 1));
+  border-radius: calc(0.8 * var(--uh));
   background: var(--naranjo);
   color: #fff;
-  font-size: calc(3.2vh * var(--escala, 1));
+  font-size: calc(calc(3.2 * var(--uh)) * var(--escala, 1));
   font-weight: 800;
 }
 
 .ilustracion {
   display: block;
   flex: none;
-  width: calc(13vh * var(--escala, 1));
-  height: calc(11vh * var(--escala, 1));
+  width: calc(calc(13 * var(--uh)) * var(--escala, 1));
+  height: calc(calc(11 * var(--uh)) * var(--escala, 1));
   object-fit: cover;
-  border-radius: 0.6vh;
+  border-radius: calc(0.6 * var(--uh));
 }
 
 .cuerpo {
   min-width: 0;
-  padding-left: 0.9vw;
+  padding-left: calc(0.9 * var(--uw));
   border-left: 2px solid var(--naranjo);
   line-height: 1.05;
 }
 .nombre {
-  font-size: calc(2.8vh * var(--escala, 1));
+  font-size: calc(calc(2.8 * var(--uh)) * var(--escala, 1));
   font-weight: 700;
   text-transform: uppercase;
 }
 .nombre + .series {
-  margin-top: 0.5vh;
+  margin-top: calc(0.5 * var(--uh));
 }
 /* Series en columnas: cada repetición con su peso justo debajo */
 .series {
@@ -295,30 +300,30 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-width: calc(6.2vw * var(--escala, 1));
-  padding: 0 calc(0.8vw * var(--escala, 1));
+  min-width: calc(calc(6.2 * var(--uw)) * var(--escala, 1));
+  padding: 0 calc(calc(0.8 * var(--uw)) * var(--escala, 1));
   border-left: 1px solid var(--linea);
 }
 .serie:first-child {
   border-left: 0;
 }
 .reps {
-  font-size: calc(4.4vh * var(--escala, 1));
+  font-size: calc(calc(4.4 * var(--uh)) * var(--escala, 1));
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   line-height: 1;
   white-space: nowrap;
 }
 .carga {
-  margin-top: 0.4vh;
-  font-size: calc(2.3vh * var(--escala, 1));
+  margin-top: calc(0.4 * var(--uh));
+  font-size: calc(calc(2.3 * var(--uh)) * var(--escala, 1));
   font-weight: 600;
   color: var(--suave);
   white-space: nowrap;
 }
 .nota {
-  margin-top: 0.4vh;
-  font-size: calc(2.1vh * var(--escala, 1));
+  margin-top: calc(0.4 * var(--uh));
+  font-size: calc(calc(2.1 * var(--uh)) * var(--escala, 1));
   font-weight: 500;
   color: var(--suave);
 }
@@ -326,8 +331,8 @@
 /* "Sigue: Rutina 2" en la barra, junto a la cuenta regresiva */
 .sigue {
   margin-left: auto;
-  margin-right: 2.4vw;
-  font-size: 2.6vh;
+  margin-right: calc(2.4 * var(--uw));
+  font-size: calc(2.6 * var(--uh));
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -363,6 +368,46 @@
 
 .vacio {
   margin: auto;
-  font-size: 4vh;
+  font-size: calc(4 * var(--uh));
   color: var(--suave);
+}
+
+/* ---------- Tele en vertical ----------
+   Se activa sola si la pantalla es más alta que ancha. Una columna de ejercicios
+   y el encabezado sin el subtítulo para que quepa. */
+.ahora {
+  --escala: var(--escalaH, 1);
+}
+.gridAhora {
+  grid-template-rows: repeat(var(--filasH, 4), 1fr);
+}
+@media (orientation: portrait) {
+  .pantalla {
+    --uh: 1vw;
+    --uw: 1vh;
+  }
+  .barras,
+  .subtitulo {
+    display: none;
+  }
+  .ahora {
+    --escala: var(--escalaV, 1);
+  }
+  .gridAhora {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(var(--filasV, 6), 1fr);
+  }
+  .celda {
+    border-right: 0;
+  }
+  .cuentaEtiqueta {
+    display: none;
+  }
+  .sigue {
+    min-width: 0;
+    margin-right: calc(1.2 * var(--uw));
+    overflow: hidden;
+    text-overflow: ellipsis;
+    letter-spacing: 0.1em;
+  }
 }

@@ -289,13 +289,20 @@ function RutinaAhora({
   progreso?: number | null
 }) {
   const ejercicios = rutina.ejercicios ?? []
-  // 2 columnas (1-4 a la izquierda, 5-8 a la derecha). Con pocas filas la letra crece;
-  // con más de 8 ejercicios se achica para que todo quepa.
-  const filas = Math.max(3, Math.ceil(ejercicios.length / 2))
-  const escala = Math.min(1.6, 5 / filas)
+  // Horizontal: 2 columnas (1-4 a la izquierda, 5-8 a la derecha). Vertical: 1 columna.
+  // Con pocas filas la letra crece; con muchos ejercicios se achica para que todo quepa.
+  // El CSS elige los valores H o V según cómo esté la tele.
+  const filasH = Math.max(3, Math.ceil(ejercicios.length / 2))
+  const filasV = Math.max(5, ejercicios.length)
+  const medidas = {
+    '--filasH': filasH,
+    '--escalaH': Math.min(1.6, 5 / filasH),
+    '--filasV': filasV,
+    '--escalaV': Math.min(1.6, 9 / filasV),
+  } as CSSProperties
 
   return (
-    <article className={`${styles.ahora} ${clase}`} style={{ '--escala': escala } as CSSProperties}>
+    <article className={`${styles.ahora} ${clase}`} style={medidas}>
       <div className={styles.barraAhora}>
         <h2 className={styles.pestana}>
           <span>{rutina.titulo}</span>
@@ -305,7 +312,7 @@ function RutinaAhora({
           <span className={styles.progreso} style={{ transform: `scaleX(${Math.min(1, Math.max(0, progreso))})` }} />
         )}
       </div>
-      <ol className={styles.gridAhora} style={{ gridTemplateRows: `repeat(${filas}, 1fr)` }}>
+      <ol className={styles.gridAhora}>
         {ejercicios.map((ej, i) => (
           <li key={ej._key} className={styles.celda}>
             <div className={ej.imagen ? styles.marcoDibujo : styles.marcoSolo}>

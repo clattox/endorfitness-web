@@ -52,13 +52,21 @@ export default function Publicidad({
       }
     >
       {soloImagen ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          key={a._id}
-          className={`${styles.imagenCompleta} ${a.ajuste === "completa" ? styles.imagenContenida : ""} ${styles.entra}`}
-          src={`${a.imagen}?w=1920&auto=format`}
-          alt=""
-        />
+        // Con la tele en vertical usa la versión vertical si existe
+        <picture key={a._id}>
+          {a.imagenVertical && (
+            <source
+              media="(orientation: portrait)"
+              srcSet={`${a.imagenVertical}?h=1920&auto=format`}
+            />
+          )}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            className={`${styles.imagenCompleta} ${a.ajuste === "completa" ? styles.imagenContenida : ""} ${a.imagenVertical ? "" : styles.sinVertical} ${styles.entra}`}
+            src={`${a.imagen}?w=1920&auto=format`}
+            alt=""
+          />
+        </picture>
       ) : (
         <article key={a._id} className={`${styles.plantilla} ${styles.entra}`}>
           <div className={styles.foto}>

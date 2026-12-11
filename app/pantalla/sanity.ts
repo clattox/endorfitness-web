@@ -28,7 +28,7 @@ export type Rutina = { _id: string; titulo: string; fechaInicio?: string; ejerci
 const QUERY = `{
   "rutinas": *[_type == "rutina" && activa == true] | order(orden asc, fechaInicio desc)[0...12]{
     _id, titulo, fechaInicio,
-    ejercicios[]{ _key, nombre, series[]{ reps, carga }, reps, carga, nota, "imagen": imagen.asset->url }
+    ejercicios[]{ _key, nombre, series[]{ reps, carga }, reps, carga, nota, "imagen": imagen.asset->url, "imagenVertical": imagenVertical.asset->url }
   },
   "biblioteca": *[_type == "ejercicio" && defined(dibujo.asset)]{ nombre, alias, "dibujo": dibujo.asset->url }
 }`
@@ -80,6 +80,7 @@ export type Aviso = {
   puntos?: string[]
   foto?: string // URL ya recortada según el punto de enfoque
   imagen?: string
+  imagenVertical?: string // versión para la tele en vertical (opcional)
   ajuste?: 'llenar' | 'completa' // solo formato imagen; por defecto llenar
   enlace?: string
   textoEnlace?: string

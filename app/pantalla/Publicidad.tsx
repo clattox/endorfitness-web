@@ -52,13 +52,20 @@ export default function Publicidad({
       }
     >
       {soloImagen ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          key={a._id}
-          className={`${styles.imagenCompleta} ${a.ajuste === "completa" ? styles.imagenContenida : ""} ${styles.entra}`}
-          src={`${a.imagen}?w=1920&auto=format`}
-          alt=""
-        />
+        // Con la tele en vertical usa la versión vertical si existe
+        <picture key={a._id}>
+          {a.imagenVertical && (
+            <source
+              media="(orientation: portrait)"
+              srcSet={`${a.imagenVertical}?h=1920&auto=format`}
+            />
+          )}
+          <img
+            className={`${styles.imagenCompleta} ${a.ajuste === "completa" ? styles.imagenContenida : ""} ${a.imagenVertical ? "" : styles.sinVertical} ${styles.entra}`}
+            src={`${a.imagen}?w=1920&auto=format`}
+            alt=""
+          />
+        </picture>
       ) : (
         <article key={a._id} className={`${styles.plantilla} ${styles.entra}`}>
           <div className={styles.foto}>
@@ -91,14 +98,14 @@ export default function Publicidad({
                   dangerouslySetInnerHTML={{ __html: a.qr }}
                 />
                 {/* Texto y número junto al QR: cada uno se puede ocultar desde el Studio */}
-                {(a.mostrarTextoQr !== false || a.mostrarEnlaceQr !== false) && (
+                {(!a.ocultarTextoQr || !a.ocultarEnlaceQr) && (
                   <div>
-                    {a.mostrarTextoQr !== false && (
+                    {!a.ocultarTextoQr && (
                       <div className={styles.qrTexto}>
                         {a.textoEnlace || "Escanea con tu celular"}
                       </div>
                     )}
-                    {a.mostrarEnlaceQr !== false && (
+                    {!a.ocultarEnlaceQr && (
                       <div className={styles.qrEnlace}>{a.enlaceVisible}</div>
                     )}
                   </div>

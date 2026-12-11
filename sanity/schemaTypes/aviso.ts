@@ -31,10 +31,11 @@ export const aviso = defineType({
       options: {
         list: [
           { title: 'Plantilla (escribo el texto y elijo una foto)', value: 'plantilla' },
-          { title: 'Imagen propia (lámina hecha en Canva u otro programa)', value: 'imagen' },
+          { title: 'Imagen a pantalla completa (lámina ya diseñada, ej. en Canva)', value: 'imagen' },
         ],
         layout: 'radio',
       },
+      description: 'Para poner una imagen que ocupe toda la tele, elige "Imagen a pantalla completa".',
       initialValue: 'plantilla',
       validation: (r) => r.required(),
     }),
@@ -42,7 +43,8 @@ export const aviso = defineType({
       name: 'titulo',
       title: 'Título',
       type: 'string',
-      description: 'Corto y grande. Ej: ¡Entrena en grupo!',
+      description:
+        'Corto y grande. Ej: ¡Entrena en grupo! (En "Imagen a pantalla completa" no se muestra: sirve para encontrar el aviso en la lista.)',
       validation: (r) => r.required().max(60),
     }),
     defineField({
@@ -74,14 +76,23 @@ export const aviso = defineType({
       title: 'Foto',
       type: 'image',
       options: { hotspot: true },
-      description: 'Va en la mitad izquierda. Usa el punto de enfoque para elegir qué parte se ve.',
+      description:
+        'Va en la mitad izquierda de la plantilla. Usa el punto de enfoque para elegir qué parte se ve. Para una imagen que ocupe toda la tele, cambia el Formato.',
       hidden: ({ parent }) => parent?.formato === 'imagen',
     }),
     defineField({
       name: 'imagen',
-      title: 'Imagen propia (horizontal, 1920×1080)',
+      title: 'Imagen a pantalla completa (horizontal, 1920×1080)',
       type: 'image',
       description: 'Se muestra a pantalla completa, sin la hora ni los puntitos encima.',
+      hidden: ({ parent }) => parent?.formato !== 'imagen',
+    }),
+    defineField({
+      name: 'imagenVertical',
+      title: 'Versión vertical (opcional, 1080×1920)',
+      type: 'image',
+      description:
+        'Solo si la tele se pone vertical. Si no la subes, en vertical se muestra la imagen horizontal completa, con franjas arriba y abajo.',
       hidden: ({ parent }) => parent?.formato !== 'imagen',
     }),
     defineField({
@@ -113,20 +124,21 @@ export const aviso = defineType({
       hidden: ({ parent }) => !parent?.enlace || parent?.formato === 'imagen',
     }),
     defineField({
-      name: 'mostrarTextoQr',
-      title: 'Mostrar el texto junto al QR',
+      name: 'ocultarTextoQr',
+      title: 'Ocultar el texto junto al QR',
       type: 'boolean',
-      initialValue: true,
       hidden: ({ parent }) => !parent?.enlace || parent?.formato === 'imagen',
     }),
     defineField({
-      name: 'mostrarEnlaceQr',
-      title: 'Mostrar el número o la dirección junto al QR',
+      name: 'ocultarEnlaceQr',
+      title: 'Ocultar el número o la dirección junto al QR',
       type: 'boolean',
       description: 'Ej: +56 9 6686 2346 o claunet.cl',
-      initialValue: true,
       hidden: ({ parent }) => !parent?.enlace || parent?.formato === 'imagen',
     }),
+    // Versión anterior de estas opciones: ya no se usan, quedan ocultas para no mostrar avisos de campos desconocidos
+    defineField({ name: 'mostrarTextoQr', type: 'boolean', hidden: true }),
+    defineField({ name: 'mostrarEnlaceQr', type: 'boolean', hidden: true }),
     defineField({
       name: 'activo',
       title: '¿Mostrar en la tele?',

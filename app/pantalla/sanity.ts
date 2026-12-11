@@ -28,7 +28,7 @@ export type Rutina = { _id: string; titulo: string; fechaInicio?: string; ejerci
 const QUERY = `{
   "rutinas": *[_type == "rutina" && activa == true] | order(orden asc, fechaInicio desc)[0...12]{
     _id, titulo, fechaInicio,
-    ejercicios[]{ _key, nombre, series[]{ reps, carga }, reps, carga, nota, "imagen": imagen.asset->url }
+    ejercicios[]{ _key, nombre, series[]{ reps, carga }, reps, carga, nota, "imagen": imagen.asset->url, "imagenVertical": imagenVertical.asset->url }
   },
   "biblioteca": *[_type == "ejercicio" && defined(dibujo.asset)]{ nombre, alias, "dibujo": dibujo.asset->url }
 }`
@@ -80,18 +80,19 @@ export type Aviso = {
   puntos?: string[]
   foto?: string // URL ya recortada según el punto de enfoque
   imagen?: string
+  imagenVertical?: string // versión para la tele en vertical (opcional)
   ajuste?: 'llenar' | 'completa' // solo formato imagen; por defecto llenar
   enlace?: string
   textoEnlace?: string
-  mostrarTextoQr?: boolean // false = sin texto junto al QR
-  mostrarEnlaceQr?: boolean // false = sin número/dirección junto al QR
+  ocultarTextoQr?: boolean // true = sin texto junto al QR
+  ocultarEnlaceQr?: boolean // true = sin número/dirección junto al QR
   enlaceVisible?: string // el enlace en texto legible (ej. +56 9 6686 2346)
   qr?: string // SVG del código QR
   segundos: number
 }
 
 const QUERY_AVISOS = `*[_type == "aviso" && activo != false] | order(orden asc, _createdAt asc)[0...20]{
-  _id, marca, formato, titulo, etiqueta, texto, puntos, enlace, textoEnlace, mostrarTextoQr, mostrarEnlaceQr, segundos,
+  _id, marca, formato, titulo, etiqueta, texto, puntos, enlace, textoEnlace, ocultarTextoQr, ocultarEnlaceQr, segundos,
   ajuste, "foto": foto, "imagen": imagen.asset->url
 }`
 

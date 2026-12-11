@@ -1,6 +1,6 @@
 import { createClient } from 'next-sanity'
 import QRCode from 'qrcode'
-import { dibujoPorNombre } from './dibujos'
+import { dibujoDesdeBiblioteca, dibujoPorNombre, type EntradaBiblioteca } from './dibujos'
 
 // Mismo proyecto Sanity que dojocanete.cl ("Endorfitness-System")
 const PROJECT_ID = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID ?? 'shyqi0mw'
@@ -25,21 +25,27 @@ export type Ejercicio = {
 }
 export type Rutina = { _id: string; titulo: string; fechaInicio?: string; ejercicios?: Ejercicio[] }
 
-const QUERY = `*[_type == "rutina" && activa == true] | order(orden asc, fechaInicio desc)[0...12]{
-  _id, titulo, fechaInicio,
-  ejercicios[]{ _key, nombre, series[]{ reps, carga }, reps, carga, nota, "imagen": imagen.asset->url }
+const QUERY = `{
+  "rutinas": *[_type == "rutina" && activa == true] | order(orden asc, fechaInicio desc)[0...12]{
+    _id, titulo, fechaInicio,
+    ejercicios[]{ _key, nombre, series[]{ reps, carga }, reps, carga, nota, "imagen": imagen.asset->url }
+  },
+  "biblioteca": *[_type == "ejercicio" && defined(dibujo.asset)]{ nombre, alias, "dibujo": dibujo.asset->url }
 }`
 
 export async function getRutinasActivas(): Promise<Rutina[]> {
   try {
-    const rutinas = await sanityPantalla.fetch<Rutina[]>(QUERY)
-    // Sin ilustración propia en Sanity → dibujo por defecto según el nombre del ejercicio
+    const { rutinas, biblioteca } = await sanityPantalla.fetch<{
+      rutinas: Rutina[]
+      biblioteca: EntradaBiblioteca[]
+    }>(QUERY)
+    // Dibujo: el propio del ejercicio → biblioteca de ejercicios → dibujos por defecto del código
     return rutinas.map((r) => ({
       ...r,
       ejercicios: r.ejercicios?.map((ej) => ({
         ...ej,
         series: ej.series?.length ? ej.series : seriesDesdeTexto(ej.reps, ej.carga),
-        imagen: ej.imagen ?? dibujoPorNombre(ej.nombre),
+        imagen: ej.imagen ?? dibujoDesdeBiblioteca(ej.nombre, biblioteca ?? []) ?? dibujoPorNombre(ej.nombre),
       })),
     }))
   } catch (e) {

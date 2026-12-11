@@ -235,7 +235,12 @@ function Dibujo({ src, hay }: { src?: string; hay: boolean }) {
   if (!hay) return null
   return src ? (
     // eslint-disable-next-line @next/next/no-img-element
-    <img className={styles.ilustracion} src={`${src}?w=360&auto=format`} alt="" />
+    <img
+      className={styles.ilustracion}
+      // Las de Sanity se piden achicadas; las por defecto ya vienen livianas
+      src={src.startsWith('https://cdn.sanity.io') ? `${src}?w=360&auto=format` : src}
+      alt=""
+    />
   ) : (
     <span className={styles.ilustracion} />
   )

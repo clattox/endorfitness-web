@@ -1,4 +1,5 @@
 import { createClient } from 'next-sanity'
+import { dibujoPorNombre } from './dibujos'
 
 // Mismo proyecto Sanity que dojocanete.cl ("Endorfitness-System")
 export const sanityPantalla = createClient({
@@ -25,7 +26,12 @@ const QUERY = `*[_type == "rutina" && activa == true] | order(orden asc, fechaIn
 
 export async function getRutinasActivas(): Promise<Rutina[]> {
   try {
-    return await sanityPantalla.fetch<Rutina[]>(QUERY)
+    const rutinas = await sanityPantalla.fetch<Rutina[]>(QUERY)
+    // Sin ilustración propia en Sanity → dibujo por defecto según el nombre del ejercicio
+    return rutinas.map((r) => ({
+      ...r,
+      ejercicios: r.ejercicios?.map((ej) => ({ ...ej, imagen: ej.imagen ?? dibujoPorNombre(ej.nombre) })),
+    }))
   } catch (e) {
     console.error('[pantalla] Error leyendo Sanity', e)
     return []

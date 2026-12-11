@@ -69,13 +69,17 @@ export default function Pantalla({ rutinas, inicio }: { rutinas: Rutina[]; inici
 
   // Reloj cada segundo, datos nuevos de Sanity cada 60 s, recarga completa cada 6 h
   useEffect(() => {
-    const t0 = Date.now()
-    setAhora(t0)
-    setEstado((e) => (e.inicioAt === 0 ? { ...e, inicioAt: t0 } : e))
+    // Primer valor apenas monta (en un callback, no directo en el efecto)
+    const inicio = setTimeout(() => {
+      const t0 = Date.now()
+      setAhora(t0)
+      setEstado((e) => (e.inicioAt === 0 ? { ...e, inicioAt: t0 } : e))
+    }, 0)
     const reloj = setInterval(() => setAhora(Date.now()), 1000)
     const datos = setInterval(() => router.refresh(), 60_000)
     const recarga = setTimeout(() => window.location.reload(), 6 * 60 * 60 * 1000)
     return () => {
+      clearTimeout(inicio)
       clearInterval(reloj)
       clearInterval(datos)
       clearTimeout(recarga)
@@ -169,7 +173,7 @@ export default function Pantalla({ rutinas, inicio }: { rutinas: Rutina[]; inici
           <div className={styles.marca}>
             ENDOR<span>FITNESS</span>
           </div>
-          <span className={styles.barras}>//</span>
+          <span className={styles.barras}>{'//'}</span>
           <span className={styles.subtitulo}>Rutinas de entrenamiento</span>
         </div>
 

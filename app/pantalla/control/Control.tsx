@@ -49,14 +49,20 @@ export default function Control({ titulos }: { titulos: string[] }) {
   const [minutosOtro, setMinutosOtro] = useState('')
 
   useEffect(() => {
-    const p = leerPin()
-    if (p) {
-      setPin(p)
-      setPinGuardado(true)
-    }
-    setAhora(Date.now())
+    // PIN guardado en este celular y primer valor del reloj (en un callback, no directo en el efecto)
+    const inicio = setTimeout(() => {
+      const p = leerPin()
+      if (p) {
+        setPin(p)
+        setPinGuardado(true)
+      }
+      setAhora(Date.now())
+    }, 0)
     const t = setInterval(() => setAhora(Date.now()), 1000)
-    return () => clearInterval(t)
+    return () => {
+      clearTimeout(inicio)
+      clearInterval(t)
+    }
   }, [])
 
   // Lo que muestra la tele ahora (se actualiza solo)

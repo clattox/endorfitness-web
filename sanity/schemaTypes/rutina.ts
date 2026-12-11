@@ -96,7 +96,8 @@ export const rutina = defineType({
               name: 'imagen',
               title: 'Ilustración (opcional)',
               type: 'image',
-              description: 'Dibujo del ejercicio. Si no hay, se muestra solo el texto.',
+              description:
+                'Solo si este ejercicio necesita un dibujo distinto. Si se deja vacío, se usa el de la biblioteca de ejercicios según el nombre.',
             }),
             defineField({
               name: 'nota',

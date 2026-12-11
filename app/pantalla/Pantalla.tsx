@@ -61,12 +61,10 @@ export default function Pantalla({
   rutinas,
   avisos,
   inicio,
-  qrWeb,
 }: {
   rutinas: Rutina[]
   avisos: Aviso[]
   inicio: string | null
-  qrWeb?: string // SVG del QR a endorfitness.cl
 }) {
   const router = useRouter()
   const total = rutinas.length
@@ -208,18 +206,6 @@ export default function Pantalla({
         </div>
 
         <div className={styles.headerDerecha}>
-          {qrWeb && (
-            <>
-              <div className={styles.qrWeb}>
-                <div className={styles.qrWebCodigo} dangerouslySetInnerHTML={{ __html: qrWeb }} />
-                <div>
-                  <div className={styles.datoEtiqueta}>Visítanos</div>
-                  <div className={styles.datoValor}>endorfitness.cl</div>
-                </div>
-              </div>
-              <span className={styles.separador} />
-            </>
-          )}
           {fecha && (
             <div className={styles.dato}>
               <CalendarDays className={styles.icono} strokeWidth={2.2} />

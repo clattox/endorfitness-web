@@ -110,7 +110,22 @@ export const aviso = defineType({
       title: 'Texto junto al QR',
       type: 'string',
       description: 'Ej: Escríbenos por WhatsApp',
-      hidden: ({ parent }) => !parent?.enlace,
+      hidden: ({ parent }) => !parent?.enlace || parent?.formato === 'imagen',
+    }),
+    defineField({
+      name: 'mostrarTextoQr',
+      title: 'Mostrar el texto junto al QR',
+      type: 'boolean',
+      initialValue: true,
+      hidden: ({ parent }) => !parent?.enlace || parent?.formato === 'imagen',
+    }),
+    defineField({
+      name: 'mostrarEnlaceQr',
+      title: 'Mostrar el número o la dirección junto al QR',
+      type: 'boolean',
+      description: 'Ej: +56 9 6686 2346 o claunet.cl',
+      initialValue: true,
+      hidden: ({ parent }) => !parent?.enlace || parent?.formato === 'imagen',
     }),
     defineField({
       name: 'activo',

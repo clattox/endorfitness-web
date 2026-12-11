@@ -90,12 +90,19 @@ export default function Publicidad({
                   className={styles.qr}
                   dangerouslySetInnerHTML={{ __html: a.qr }}
                 />
-                <div>
-                  <div className={styles.qrTexto}>
-                    {a.textoEnlace || "Escanea con tu celular"}
+                {/* Texto y número junto al QR: cada uno se puede ocultar desde el Studio */}
+                {(a.mostrarTextoQr !== false || a.mostrarEnlaceQr !== false) && (
+                  <div>
+                    {a.mostrarTextoQr !== false && (
+                      <div className={styles.qrTexto}>
+                        {a.textoEnlace || "Escanea con tu celular"}
+                      </div>
+                    )}
+                    {a.mostrarEnlaceQr !== false && (
+                      <div className={styles.qrEnlace}>{a.enlaceVisible}</div>
+                    )}
                   </div>
-                  <div className={styles.qrEnlace}>{a.enlaceVisible}</div>
-                </div>
+                )}
               </div>
             )}
           </div>

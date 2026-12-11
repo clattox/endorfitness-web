@@ -15,6 +15,7 @@ export type EstadoPantalla = {
   modoDesde: number // ms (epoch) en que se activó el modo actual
   actual: number // índice de la rutina cuando empezó a correr el tiempo
   rotacion: boolean // true = el tiempo corre y las rutinas avanzan solas
+  temporizador: boolean // false = apagado: la rutina queda fija y la tele no muestra el tiempo
   segundos: number // duración de cada rutina
   inicioAt: number // ms (epoch) en que empezó `actual`
   restante: number | null // en pausa: segundos que quedaban al pausar
@@ -25,6 +26,7 @@ export type FilaEstado = {
   modo_desde?: string | null
   actual: number
   rotacion: boolean
+  temporizador?: boolean | null // columna nueva: si el SQL aún no se corre, no viene
   segundos: number
   inicio_at: string
   restante: number | null
@@ -35,7 +37,9 @@ export function desdeFila(f: FilaEstado): EstadoPantalla {
     modo: f.modo === 'publicidad' ? 'publicidad' : 'rutinas',
     modoDesde: f.modo_desde ? new Date(f.modo_desde).getTime() : 0,
     actual: f.actual,
-    rotacion: f.rotacion,
+    // Con el temporizador apagado la rutina nunca avanza sola
+    rotacion: f.rotacion && f.temporizador !== false,
+    temporizador: f.temporizador !== false,
     segundos: Math.max(10, f.segundos),
     inicioAt: new Date(f.inicio_at).getTime(),
     restante: f.restante,

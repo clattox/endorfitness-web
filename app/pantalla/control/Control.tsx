@@ -9,12 +9,13 @@ const SUPA_URL = process.env.NEXT_PUBLIC_PANTALLA_SUPABASE_URL
 const SUPA_KEY = process.env.NEXT_PUBLIC_PANTALLA_SUPABASE_ANON_KEY
 const CLAVE_PIN = 'endor-pantalla-pin'
 const MINUTOS = [1, 2, 3, 5, 10, 15]
+const LARGO_PIN = 6
 
 const MENSAJES: Record<string, string> = {
   pin: 'PIN incorrecto.',
   bloqueado: 'Demasiados intentos. Espera 15 minutos o usa el teclado de la tele.',
   valor: 'Ese valor no es válido.',
-  accion: 'Acción no reconocida. Si fue el botón de publicidad, falta correr el SQL nuevo en Supabase.',
+  accion: 'Acción no reconocida: falta correr el SQL nuevo en Supabase.',
   sin_pin: 'El control no está configurado.',
 }
 
@@ -102,7 +103,8 @@ export default function Control({ titulos, totalAvisos }: { titulos: string[]; t
       setMensaje('No se pudo conectar. Revisa el internet e intenta de nuevo.')
       return
     }
-    if (data === 'ok') {
+    // 'accion' en "verificar" = el PIN pasó pero el SQL nuevo aún no se corre: también sirve
+    if (data === 'ok' || (nombre === 'verificar' && data === 'accion')) {
       guardarPin(pin)
       setPinGuardado(true)
       return
@@ -124,27 +126,50 @@ export default function Control({ titulos, totalAvisos }: { titulos: string[]; t
 
   const pos = estado && total > 0 ? posicion(estado, total, ahora) : null
   const bloqueado = enviando || !pin || total === 0
+  const temporizador = estado?.temporizador !== false
+
+  // Sin PIN guardado: solo se pide el PIN
+  if (!pinGuardado) {
+    return (
+      <main className={styles.control}>
+        <h1 className={styles.titulo}>
+          Pantalla <span>Endorfitness</span>
+        </h1>
+        <form
+          className={styles.pinCaja}
+          onSubmit={(e) => {
+            e.preventDefault()
+            if (pin.length === LARGO_PIN) accion('verificar')
+          }}
+        >
+          <label htmlFor="pin">PIN</label>
+          <input
+            id="pin"
+            className={styles.pin}
+            type="password"
+            inputMode="numeric"
+            pattern="[0-9]*"
+            maxLength={LARGO_PIN}
+            autoComplete="off"
+            autoFocus
+            value={pin}
+            onChange={(e) => setPin(e.target.value.replace(/\D/g, '').slice(0, LARGO_PIN))}
+            placeholder="••••••"
+          />
+          <button type="submit" className={styles.entrar} disabled={enviando || pin.length !== LARGO_PIN}>
+            {enviando ? 'Revisando…' : 'Entrar'}
+          </button>
+        </form>
+        {mensaje && <p className={styles.aviso}>{mensaje}</p>}
+      </main>
+    )
+  }
 
   return (
     <main className={styles.control}>
       <h1 className={styles.titulo}>
         Pantalla <span>Endorfitness</span>
       </h1>
-
-      {!pinGuardado && (
-        <label className={styles.pinCaja}>
-          PIN
-          <input
-            className={styles.pin}
-            type="password"
-            inputMode="numeric"
-            autoComplete="off"
-            value={pin}
-            onChange={(e) => setPin(e.target.value.replace(/\D/g, ''))}
-            placeholder="••••••"
-          />
-        </label>
-      )}
 
       {/* Rutinas o publicidad */}
       <div className={styles.modos}>
@@ -182,7 +207,9 @@ export default function Control({ titulos, totalAvisos }: { titulos: string[]; t
           <div className={styles.ahoraEtiqueta}>En pantalla</div>
           <div className={styles.ahoraTitulo}>{titulos[pos.indice]}</div>
           <div className={styles.ahoraTiempo}>
-            {estado.rotacion ? 'Siguiente en' : 'En pausa ·'} {formatoTiempo(pos.restante)}
+            {!temporizador
+              ? 'Temporizador apagado'
+              : `${estado.rotacion ? 'Siguiente en' : 'En pausa ·'} ${formatoTiempo(pos.restante)}`}
           </div>
         </section>
       )}
@@ -196,56 +223,87 @@ export default function Control({ titulos, totalAvisos }: { titulos: string[]; t
         </button>
       </div>
 
-      <button
-        type="button"
-        disabled={bloqueado}
-        className={estado?.rotacion === false ? styles.botonActivo : styles.boton}
-        onClick={() => accion(estado?.rotacion === false ? 'reanudar' : 'pausar')}
-      >
-        {estado?.rotacion === false ? '▶ Reanudar tiempo' : '❚❚ Pausar tiempo'}
-      </button>
-
-      {/* Tiempo por rutina */}
-      <section className={styles.seccion}>
-        <h2 className={styles.subtitulo}>Tiempo por rutina</h2>
-        <div className={styles.chips}>
-          {MINUTOS.map((m) => (
-            <button
-              key={m}
-              type="button"
-              disabled={bloqueado}
-              className={estado?.segundos === m * 60 ? styles.chipActivo : styles.chip}
-              onClick={() => accion('tiempo', m * 60)}
-            >
-              {m} min
-            </button>
-          ))}
-        </div>
-        <form
-          className={styles.otro}
-          onSubmit={(e) => {
-            e.preventDefault()
-            const m = Number(minutosOtro.replace(',', '.'))
-            if (m > 0) accion('tiempo', Math.round(m * 60))
-          }}
+      {temporizador && (
+        <button
+          type="button"
+          disabled={bloqueado}
+          className={estado?.rotacion === false ? styles.botonActivo : styles.boton}
+          onClick={() => accion(estado?.rotacion === false ? 'reanudar' : 'pausar')}
         >
-          <input
-            className={styles.otroInput}
-            inputMode="decimal"
-            placeholder="Otro (minutos)"
-            value={minutosOtro}
-            onChange={(e) => setMinutosOtro(e.target.value)}
-          />
-          <button type="submit" disabled={bloqueado || !minutosOtro} className={styles.chip}>
-            Usar
-          </button>
-        </form>
-      </section>
+          {estado?.rotacion === false ? '▶ Reanudar tiempo' : '❚❚ Pausar tiempo'}
+        </button>
+      )}
 
-      {/* Saltar a una rutina */}
-      <section className={styles.seccion}>
-        <h2 className={styles.subtitulo}>Ir a</h2>
-        <div className={styles.lista}>
+      {/* Temporizador: encender/apagar y tiempo por rutina (plegable) */}
+      <details className={styles.acordeon}>
+        <summary className={styles.acordeonTitulo}>
+          <span>Temporizador</span>
+          <span className={styles.acordeonResumen}>
+            {temporizador ? `Encendido · ${formatoTiempo(estado?.segundos ?? 0)}` : 'Apagado'}
+          </span>
+        </summary>
+        <div className={styles.acordeonCuerpo}>
+          <button
+            type="button"
+            disabled={bloqueado}
+            className={temporizador ? styles.boton : styles.botonActivo}
+            onClick={() => accion('temporizador', temporizador ? 0 : 1)}
+          >
+            {temporizador ? 'Apagar temporizador' : 'Encender temporizador'}
+          </button>
+          <p className={styles.ayuda}>
+            {temporizador
+              ? 'Apagado: la rutina queda fija y la tele no muestra el tiempo.'
+              : 'Al encenderlo, la rutina actual parte con su tiempo completo.'}
+          </p>
+
+          {temporizador && (
+            <>
+              <h2 className={styles.subtitulo}>Tiempo por rutina</h2>
+              <div className={styles.chips}>
+                {MINUTOS.map((m) => (
+                  <button
+                    key={m}
+                    type="button"
+                    disabled={bloqueado}
+                    className={estado?.segundos === m * 60 ? styles.chipActivo : styles.chip}
+                    onClick={() => accion('tiempo', m * 60)}
+                  >
+                    {m} min
+                  </button>
+                ))}
+              </div>
+              <form
+                className={styles.otro}
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  const m = Number(minutosOtro.replace(',', '.'))
+                  if (m > 0) accion('tiempo', Math.round(m * 60))
+                }}
+              >
+                <input
+                  className={styles.otroInput}
+                  inputMode="decimal"
+                  placeholder="Otro (minutos)"
+                  value={minutosOtro}
+                  onChange={(e) => setMinutosOtro(e.target.value)}
+                />
+                <button type="submit" disabled={bloqueado || !minutosOtro} className={styles.chip}>
+                  Usar
+                </button>
+              </form>
+            </>
+          )}
+        </div>
+      </details>
+
+      {/* Saltar a una rutina (plegable) */}
+      <details className={styles.acordeon}>
+        <summary className={styles.acordeonTitulo}>
+          <span>Ir a una rutina</span>
+          <span className={styles.acordeonResumen}>{total}</span>
+        </summary>
+        <div className={`${styles.acordeonCuerpo} ${styles.lista}`}>
           {titulos.map((t, i) => (
             <button
               key={`${t}-${i}`}
@@ -258,23 +316,21 @@ export default function Control({ titulos, totalAvisos }: { titulos: string[]; t
             </button>
           ))}
         </div>
-      </section>
+      </details>
 
       {mensaje && <p className={styles.aviso}>{mensaje}</p>}
 
-      {pinGuardado && (
-        <button
-          type="button"
-          className={styles.olvidar}
-          onClick={() => {
-            guardarPin(null)
-            setPin('')
-            setPinGuardado(false)
-          }}
-        >
-          Olvidar PIN en este celular
-        </button>
-      )}
+      <button
+        type="button"
+        className={styles.olvidar}
+        onClick={() => {
+          guardarPin(null)
+          setPin('')
+          setPinGuardado(false)
+        }}
+      >
+        Olvidar PIN en este celular
+      </button>
     </main>
   )
 }

@@ -54,17 +54,19 @@ function formatoInicio(iso: string | null) {
  * Teclado numérico:
  *   1-9   → ir a esa rutina (el tiempo parte de cero)
  *   + −   → rutina siguiente / anterior
- *   Enter → pausar / reanudar el tiempo
+ *   Enter → pausar / reanudar el tiempo (si el temporizador está encendido)
  *   /     → cambiar entre rutinas y publicidad (solo esta tele)
  */
 export default function Pantalla({
   rutinas,
   avisos,
   inicio,
+  qrWeb,
 }: {
   rutinas: Rutina[]
   avisos: Aviso[]
   inicio: string | null
+  qrWeb?: string // SVG del QR a endorfitness.cl
 }) {
   const router = useRouter()
   const total = rutinas.length
@@ -73,6 +75,7 @@ export default function Pantalla({
     modoDesde: 0,
     actual: 0,
     rotacion: true,
+    temporizador: true,
     segundos: SEGUNDOS_DEFECTO,
     inicioAt: 0,
     restante: null,
@@ -120,7 +123,7 @@ export default function Pantalla({
       } else if (ev.code === 'NumpadSubtract' || ev.key === '-' || ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') {
         setEstado((e) => irA(e, total, posicion(e, total, t).indice - 1, t))
       } else if (ev.key === 'Enter' || ev.code === 'NumpadEnter') {
-        setEstado((e) => pausarReanudar(e, total, t))
+        setEstado((e) => (e.temporizador ? pausarReanudar(e, total, t) : e))
       } else {
         return
       }
@@ -205,6 +208,18 @@ export default function Pantalla({
         </div>
 
         <div className={styles.headerDerecha}>
+          {qrWeb && (
+            <>
+              <div className={styles.qrWeb}>
+                <div className={styles.qrWebCodigo} dangerouslySetInnerHTML={{ __html: qrWeb }} />
+                <div>
+                  <div className={styles.datoEtiqueta}>Visítanos</div>
+                  <div className={styles.datoValor}>endorfitness.cl</div>
+                </div>
+              </div>
+              <span className={styles.separador} />
+            </>
+          )}
           {fecha && (
             <div className={styles.dato}>
               <CalendarDays className={styles.icono} strokeWidth={2.2} />
@@ -241,15 +256,18 @@ export default function Pantalla({
                     <span className={styles.sigue}>
                       Sigue: <b>{siguiente.titulo}</b>
                     </span>
-                    <div className={styles.cuenta}>
-                      <Timer className={styles.iconoCuenta} strokeWidth={2.4} />
-                      <span className={styles.cuentaEtiqueta}>{estado.rotacion ? 'Siguiente en' : 'En pausa'}</span>
-                      <span className={styles.cuentaValor}>{formatoTiempo(restante)}</span>
-                    </div>
+                    {/* Con el temporizador apagado no se muestra el tiempo */}
+                    {estado.temporizador && (
+                      <div className={styles.cuenta}>
+                        <Timer className={styles.iconoCuenta} strokeWidth={2.4} />
+                        <span className={styles.cuentaEtiqueta}>{estado.rotacion ? 'Siguiente en' : 'En pausa'}</span>
+                        <span className={styles.cuentaValor}>{formatoTiempo(restante)}</span>
+                      </div>
+                    )}
                   </>
                 ) : null
               }
-              progreso={total > 1 ? progreso : null}
+              progreso={total > 1 && estado.temporizador ? progreso : null}
             />
           </div>
         </>

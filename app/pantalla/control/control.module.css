@@ -232,3 +232,71 @@
 .modoActivo:disabled {
   opacity: 0.5;
 }
+
+/* Botón Entrar del PIN */
+.entrar {
+  min-height: 58px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--coral);
+  color: #141414;
+  font-size: 19px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.entrar:disabled {
+  opacity: 0.4;
+}
+
+/* Secciones plegables */
+.acordeon {
+  border: 2px solid #2c2c2c;
+  border-radius: 14px;
+  background: #1a1a1a;
+}
+.acordeonTitulo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+  padding: 0 16px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #e6e6e6;
+  list-style: none;
+  cursor: pointer;
+}
+.acordeonTitulo::-webkit-details-marker {
+  display: none;
+}
+.acordeonTitulo::after {
+  content: '▾';
+  margin-left: 4px;
+  color: var(--coral);
+  transition: transform 0.2s;
+}
+.acordeon[open] .acordeonTitulo::after {
+  transform: rotate(180deg);
+}
+.acordeonResumen {
+  margin-left: auto;
+  font-size: 14px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #9a9a9a;
+  font-variant-numeric: tabular-nums;
+}
+.acordeonCuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 14px 16px;
+}
+.ayuda {
+  margin: 0;
+  font-size: 14px;
+  color: #9a9a9a;
+}

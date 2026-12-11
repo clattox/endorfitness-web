@@ -60,7 +60,6 @@ export default function Publicidad({
               srcSet={`${a.imagenVertical}?h=1920&auto=format`}
             />
           )}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             className={`${styles.imagenCompleta} ${a.ajuste === "completa" ? styles.imagenContenida : ""} ${a.imagenVertical ? "" : styles.sinVertical} ${styles.entra}`}
             src={`${a.imagen}?w=1920&auto=format`}

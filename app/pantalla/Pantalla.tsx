@@ -298,7 +298,7 @@ function RutinaAhora({
     '--filasH': filasH,
     '--escalaH': Math.min(1.6, 5 / filasH),
     '--filasV': filasV,
-    '--escalaV': Math.min(1.6, 9 / filasV),
+    '--escalaV': Math.min(1.6, 10 / filasV),
   } as CSSProperties
 
   return (

@@ -200,3 +200,35 @@
   flex-direction: column;
   gap: 8px;
 }
+
+/* Rutinas | Publicidad */
+.modos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 16px;
+  background: #1f1f1f;
+  border: 2px solid #2c2c2c;
+}
+.modo,
+.modoActivo {
+  min-height: 56px;
+  border: 0;
+  border-radius: 11px;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.modo {
+  background: transparent;
+  color: #bdbdbd;
+}
+.modoActivo {
+  background: var(--coral);
+  color: #141414;
+}
+.modo:disabled,
+.modoActivo:disabled {
+  opacity: 0.5;
+}

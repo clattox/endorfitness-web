@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Control from './Control'
-import { getRutinasActivas } from '../sanity'
+import { getAvisosActivos, getRutinasActivas } from '../sanity'
 
 export const revalidate = 60
 
@@ -10,6 +10,6 @@ export const metadata: Metadata = {
 }
 
 export default async function ControlPage() {
-  const rutinas = await getRutinasActivas()
-  return <Control titulos={rutinas.map((r) => r.titulo)} />
+  const [rutinas, avisos] = await Promise.all([getRutinasActivas(), getAvisosActivos()])
+  return <Control titulos={rutinas.map((r) => r.titulo)} totalAvisos={avisos.length} />
 }

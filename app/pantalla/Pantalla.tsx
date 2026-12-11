@@ -5,9 +5,11 @@ import { useRouter } from 'next/navigation'
 import { createClient } from '@supabase/supabase-js'
 import { CalendarDays, Clock, Timer } from './iconos'
 import { Barlow_Condensed } from 'next/font/google'
-import type { Rutina } from './sanity'
+import type { Aviso, Rutina } from './sanity'
+import Publicidad from './Publicidad'
 import {
   SEGUNDOS_DEFECTO,
+  avisoActual,
   desdeFila,
   formatoTiempo,
   irA,
@@ -53,11 +55,22 @@ function formatoInicio(iso: string | null) {
  *   1-9   → ir a esa rutina (el tiempo parte de cero)
  *   + −   → rutina siguiente / anterior
  *   Enter → pausar / reanudar el tiempo
+ *   /     → cambiar entre rutinas y publicidad (solo esta tele)
  */
-export default function Pantalla({ rutinas, inicio }: { rutinas: Rutina[]; inicio: string | null }) {
+export default function Pantalla({
+  rutinas,
+  avisos,
+  inicio,
+}: {
+  rutinas: Rutina[]
+  avisos: Aviso[]
+  inicio: string | null
+}) {
   const router = useRouter()
   const total = rutinas.length
   const [estado, setEstado] = useState<EstadoPantalla>({
+    modo: 'rutinas',
+    modoDesde: 0,
     actual: 0,
     rotacion: true,
     segundos: SEGUNDOS_DEFECTO,
@@ -73,7 +86,7 @@ export default function Pantalla({ rutinas, inicio }: { rutinas: Rutina[]; inici
     const inicio = setTimeout(() => {
       const t0 = Date.now()
       setAhora(t0)
-      setEstado((e) => (e.inicioAt === 0 ? { ...e, inicioAt: t0 } : e))
+      setEstado((e) => (e.inicioAt === 0 ? { ...e, inicioAt: t0, modoDesde: t0 } : e))
     }, 0)
     const reloj = setInterval(() => setAhora(Date.now()), 1000)
     const datos = setInterval(() => router.refresh(), 60_000)
@@ -88,9 +101,14 @@ export default function Pantalla({ rutinas, inicio }: { rutinas: Rutina[]; inici
 
   // Teclado numérico (funciona con Bloq Num encendido o apagado). Solo cambia esta tele.
   useEffect(() => {
-    if (total === 0) return
     const onKey = (ev: KeyboardEvent) => {
       const t = Date.now()
+      if (ev.code === 'NumpadDivide' || ev.key === '/') {
+        setEstado((e) => ({ ...e, modo: e.modo === 'publicidad' ? 'rutinas' : 'publicidad', modoDesde: t }))
+        ev.preventDefault()
+        return
+      }
+      if (total === 0) return
       const numpad = /^Numpad(\d)$/.exec(ev.code)
       const digito = numpad ? numpad[1] : /^\d$/.test(ev.key) ? ev.key : null
 
@@ -116,7 +134,8 @@ export default function Pantalla({ rutinas, inicio }: { rutinas: Rutina[]; inici
   useEffect(() => {
     if (!SUPA_URL || !SUPA_KEY) return
     const supa = createClient(SUPA_URL, SUPA_KEY, { auth: { persistSession: false } })
-    const columnas = 'actual, rotacion, segundos, inicio_at, restante'
+    // '*' y no una lista: así funciona antes y después de agregar las columnas del modo publicidad
+    const columnas = '*'
 
     const leerEstado = async () => {
       const { data } = await supa.from('endor_pantalla_estado').select(columnas).eq('id', 1).single()
@@ -166,8 +185,16 @@ export default function Pantalla({ rutinas, inicio }: { rutinas: Rutina[]; inici
     ? 1 - restante / estado.segundos
     : 1 - (estado.restante ?? estado.segundos) / estado.segundos
 
+  const enPublicidad = estado.modo === 'publicidad' && avisos.length > 0
+  const pub = avisoActual(
+    avisos.map((a) => a.segundos),
+    estado.modoDesde,
+    ahora,
+  )
+
   return (
     <main className={`${styles.pantalla} ${barlow.className}`}>
+      {enPublicidad && <Publicidad avisos={avisos} indice={pub.indice} progreso={pub.progreso} hora={hora} />}
       <header className={styles.header}>
         <div className={styles.marcaBloque}>
           <div className={styles.marca}>

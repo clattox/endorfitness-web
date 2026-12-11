@@ -283,10 +283,20 @@ function RutinaAhora({
             </div>
             <div className={styles.cuerpo}>
               <div className={styles.nombre}>{ej.nombre}</div>
-              {ej.reps && <div className={styles.reps}>{ej.reps}</div>}
-              {(ej.carga || ej.nota) && (
-                <div className={styles.carga}>{[ej.carga, ej.nota].filter(Boolean).join(' · ')}</div>
+              {!!ej.series?.length && (
+                // Cada serie es una columna: repeticiones arriba, peso justo debajo
+                <div className={styles.series}>
+                  {ej.series.map((se, k) => (
+                    <div key={k} className={styles.serie}>
+                      <span className={styles.reps}>{se.reps || '—'}</span>
+                      {ej.series!.some((x) => x.carga) && (
+                        <span className={styles.carga}>{se.carga || '\u00a0'}</span>
+                      )}
+                    </div>
+                  ))}
+                </div>
               )}
+              {ej.nota && <div className={styles.nota}>{ej.nota}</div>}
             </div>
           </li>
         ))}

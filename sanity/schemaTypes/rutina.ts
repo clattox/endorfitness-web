@@ -54,17 +54,42 @@ export const rutina = defineType({
               validation: (r) => r.required(),
             }),
             defineField({
-              name: 'reps',
-              title: 'Repeticiones',
-              type: 'string',
-              description: 'Texto libre. Ej: 12 - 12 - 12  ·  10-15  ·  30" - 35" - 35"',
+              name: 'series',
+              title: 'Series',
+              type: 'array',
+              description: 'Una fila por serie, con sus repeticiones y su peso. Se muestran en ese orden en la tele.',
+              of: [
+                defineArrayMember({
+                  type: 'object',
+                  name: 'serie',
+                  title: 'Serie',
+                  fields: [
+                    defineField({
+                      name: 'reps',
+                      title: 'Repeticiones',
+                      type: 'string',
+                      description: 'Ej: 12  ·  10/15  ·  30"',
+                    }),
+                    defineField({
+                      name: 'carga',
+                      title: 'Peso',
+                      type: 'string',
+                      description: 'Ej: 10 kg  ·  2 discos  ·  Sin peso (déjalo vacío si no aplica)',
+                    }),
+                  ],
+                  preview: {
+                    select: { reps: 'reps', carga: 'carga' },
+                    prepare: ({ reps, carga }) => ({
+                      title: `${reps || '—'} reps`,
+                      subtitle: carga || 'sin peso indicado',
+                    }),
+                  },
+                }),
+              ],
             }),
-            defineField({
-              name: 'carga',
-              title: 'Carga',
-              type: 'string',
-              description: 'Texto libre. Ej: 10 kg - 20 kg - 30 kg  ·  2 discos  ·  Sin peso',
-            }),
+            // Formato antiguo (todo en un solo texto). Se mantiene oculto por compatibilidad.
+            defineField({ name: 'reps', title: 'Repeticiones (antiguo)', type: 'string', hidden: true }),
+            defineField({ name: 'carga', title: 'Carga (antiguo)', type: 'string', hidden: true }),
             defineField({
               name: 'imagen',
               title: 'Ilustración (opcional)',
@@ -79,11 +104,13 @@ export const rutina = defineType({
             }),
           ],
           preview: {
-            select: { title: 'nombre', reps: 'reps', carga: 'carga', media: 'imagen' },
-            prepare: ({ title, reps, carga, media }) => ({
+            select: { title: 'nombre', series: 'series', media: 'imagen' },
+            prepare: ({ title, series, media }) => ({
               title,
               media,
-              subtitle: [reps, carga].filter(Boolean).join('  ·  '),
+              subtitle: ((series as { reps?: string; carga?: string }[] | undefined) ?? [])
+                .map((x) => [x.reps, x.carga].filter(Boolean).join(' × '))
+                .join('  ·  '),
             }),
           },
         }),

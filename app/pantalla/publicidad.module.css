@@ -1,0 +1,242 @@
+/* Modo publicidad: un aviso a pantalla completa.
+   Plantilla: foto a la izquierda (con franja diagonal del color de la marca),
+   texto a la derecha sobre blanco, código QR abajo. Tamaños en vh/vw para la TV. */
+
+.publicidad {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  background: #ffffff;
+  color: #151515;
+}
+
+/* Fundido al cambiar de aviso */
+.entra {
+  animation: entrar 0.9s ease-out both;
+}
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: scale(1.015);
+  }
+}
+
+/* ---------- Imagen propia ---------- */
+.imagenCompleta {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+/* ---------- Plantilla ---------- */
+.plantilla {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 47% 1fr;
+}
+
+.foto {
+  position: relative;
+  overflow: hidden;
+  background: var(--marca);
+}
+.foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.fotoVacia {
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(135deg, transparent 0 3vh, rgba(0, 0, 0, 0.12) 3vh 4.4vh), var(--marca);
+}
+/* Franja diagonal del color de la marca en el borde derecho de la foto */
+.franja {
+  position: absolute;
+  top: 0;
+  right: -6vh;
+  width: 12vh;
+  height: 100%;
+  background: var(--marca);
+  transform: skewX(-8deg);
+  box-shadow: -1.4vh 0 0 rgba(255, 255, 255, 0.9);
+}
+
+.texto {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2.2vh;
+  min-width: 0;
+  padding: 6vh 5vw 9vh 5.5vw;
+}
+
+.logoTexto {
+  font-size: 5.4vh;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.logoTexto span {
+  color: var(--marca);
+}
+.logoImagen {
+  width: auto;
+  height: 13vh;
+  align-self: flex-start;
+}
+.logoClaunet {
+  font-size: 6vh;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  background: linear-gradient(90deg, #5aaeff, #1a6fff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  align-self: flex-start;
+}
+
+.etiqueta {
+  align-self: flex-start;
+  margin-top: 1vh;
+  padding: 0.6vh 1.2vw;
+  background: var(--marca);
+  color: var(--marcaTexto);
+  font-size: 2.6vh;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transform: skewX(-8deg);
+}
+
+.titulo {
+  margin: 0;
+  font-size: 9.5vh;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 0.95;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.parrafo {
+  margin: 0;
+  max-width: 44vw;
+  font-size: 3.3vh;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #4a4a4a;
+}
+
+.puntos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 1vh;
+}
+.puntos li {
+  display: flex;
+  align-items: center;
+  gap: 1vw;
+  font-size: 3.4vh;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.puntos li::before {
+  content: '';
+  flex: none;
+  width: 1.6vh;
+  height: 1.6vh;
+  background: var(--marca);
+  transform: skewX(-12deg);
+}
+
+.qrCaja {
+  display: flex;
+  align-items: center;
+  gap: 1.6vw;
+  margin-top: 1.6vh;
+  padding-top: 2.4vh;
+  border-top: 2px solid #e6e6e4;
+}
+.qr {
+  flex: none;
+  width: 17vh;
+  height: 17vh;
+  padding: 1.2vh;
+  background: #fff;
+  border: 0.5vh solid var(--marca);
+  border-radius: 1vh;
+}
+.qr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.qrTexto {
+  font-size: 3.4vh;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.05;
+}
+.qrEnlace {
+  margin-top: 0.6vh;
+  font-size: 3.2vh;
+  font-weight: 700;
+  color: var(--marca);
+}
+
+/* ---------- Pie: puntitos, hora y barra de tiempo ---------- */
+.pie {
+  position: absolute;
+  right: 3vw;
+  bottom: 3vh;
+  display: flex;
+  align-items: center;
+  gap: 2vw;
+}
+.puntitos {
+  display: flex;
+  gap: 0.8vh;
+}
+.puntito,
+.puntitoActivo {
+  width: 1.2vh;
+  height: 1.2vh;
+  border-radius: 50%;
+  background: #d6d6d4;
+}
+.puntitoActivo {
+  background: var(--marca);
+}
+.hora {
+  font-size: 3.6vh;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #9a9a98;
+}
+.imagenCompleta ~ .pie .hora {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.barra {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0.8vh;
+  background: var(--marca);
+  transform-origin: left center;
+  transition: transform 1s linear;
+}

@@ -14,7 +14,7 @@ const MENSAJES: Record<string, string> = {
   pin: 'PIN incorrecto.',
   bloqueado: 'Demasiados intentos. Espera 15 minutos o usa el teclado de la tele.',
   valor: 'Ese valor no es válido.',
-  accion: 'Acción no reconocida.',
+  accion: 'Acción no reconocida. Si fue el botón de publicidad, falta correr el SQL nuevo en Supabase.',
   sin_pin: 'El control no está configurado.',
 }
 
@@ -34,7 +34,7 @@ function guardarPin(pin: string | null) {
   }
 }
 
-export default function Control({ titulos }: { titulos: string[] }) {
+export default function Control({ titulos, totalAvisos }: { titulos: string[]; totalAvisos: number }) {
   const supa = useMemo(
     () => (SUPA_URL && SUPA_KEY ? createClient(SUPA_URL, SUPA_KEY, { auth: { persistSession: false } }) : null),
     [],
@@ -68,7 +68,7 @@ export default function Control({ titulos }: { titulos: string[] }) {
   // Lo que muestra la tele ahora (se actualiza solo)
   useEffect(() => {
     if (!supa) return
-    const columnas = 'actual, rotacion, segundos, inicio_at, restante'
+    const columnas = '*' // incluye las columnas del modo publicidad si ya existen
     const leer = async () => {
       const { data } = await supa.from('endor_pantalla_estado').select(columnas).eq('id', 1).single()
       if (data) setEstado(desdeFila(data as FilaEstado))
@@ -146,8 +146,38 @@ export default function Control({ titulos }: { titulos: string[] }) {
         </label>
       )}
 
+      {/* Rutinas o publicidad */}
+      <div className={styles.modos}>
+        <button
+          type="button"
+          disabled={bloqueado}
+          className={estado?.modo !== 'publicidad' ? styles.modoActivo : styles.modo}
+          onClick={() => accion('modo', 0)}
+        >
+          Rutinas
+        </button>
+        <button
+          type="button"
+          disabled={bloqueado || totalAvisos === 0}
+          className={estado?.modo === 'publicidad' ? styles.modoActivo : styles.modo}
+          onClick={() => accion('modo', 1)}
+        >
+          Publicidad
+        </button>
+      </div>
+
+      {estado?.modo === 'publicidad' && (
+        <section className={styles.ahora}>
+          <div className={styles.ahoraEtiqueta}>En pantalla</div>
+          <div className={styles.ahoraTitulo}>Publicidad</div>
+          <div className={styles.ahoraTiempo}>
+            {totalAvisos} {totalAvisos === 1 ? 'aviso' : 'avisos'} rotando · se editan en el Studio
+          </div>
+        </section>
+      )}
+
       {/* Qué se ve en la tele */}
-      {pos && estado && (
+      {pos && estado && estado.modo !== 'publicidad' && (
         <section className={styles.ahora}>
           <div className={styles.ahoraEtiqueta}>En pantalla</div>
           <div className={styles.ahoraTitulo}>{titulos[pos.indice]}</div>

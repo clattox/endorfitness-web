@@ -8,7 +8,11 @@
 
 export const SEGUNDOS_DEFECTO = 300 // 5 minutos por rutina, hasta que la Cata elija otro
 
+export type Modo = 'rutinas' | 'publicidad'
+
 export type EstadoPantalla = {
+  modo: Modo // 'publicidad' = la tele rota los avisos (lo activa la Cata desde el celular)
+  modoDesde: number // ms (epoch) en que se activó el modo actual
   actual: number // índice de la rutina cuando empezó a correr el tiempo
   rotacion: boolean // true = el tiempo corre y las rutinas avanzan solas
   segundos: number // duración de cada rutina
@@ -17,6 +21,8 @@ export type EstadoPantalla = {
 }
 
 export type FilaEstado = {
+  modo?: string | null // columnas nuevas: si el SQL de publicidad aún no se corre, no vienen
+  modo_desde?: string | null
   actual: number
   rotacion: boolean
   segundos: number
@@ -26,6 +32,8 @@ export type FilaEstado = {
 
 export function desdeFila(f: FilaEstado): EstadoPantalla {
   return {
+    modo: f.modo === 'publicidad' ? 'publicidad' : 'rutinas',
+    modoDesde: f.modo_desde ? new Date(f.modo_desde).getTime() : 0,
     actual: f.actual,
     rotacion: f.rotacion,
     segundos: Math.max(10, f.segundos),
@@ -75,4 +83,16 @@ export function formatoTiempo(segundos: number) {
 
 function modulo(n: number, m: number) {
   return ((n % m) + m) % m
+}
+
+/** Qué aviso toca: cada uno dura sus propios segundos y al terminar vuelve al primero */
+export function avisoActual(duraciones: number[], desde: number, ahora: number | null) {
+  const total = duraciones.reduce((a, b) => a + b, 0)
+  if (duraciones.length === 0 || total <= 0) return { indice: 0, progreso: 0 }
+  let t = ahora === null ? 0 : (((ahora - desde) / 1000) % total + total) % total
+  for (let i = 0; i < duraciones.length; i++) {
+    if (t < duraciones[i]) return { indice: i, progreso: t / duraciones[i] }
+    t -= duraciones[i]
+  }
+  return { indice: 0, progreso: 0 }
 }

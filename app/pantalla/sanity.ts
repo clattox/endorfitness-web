@@ -1,10 +1,14 @@
 import { createClient } from 'next-sanity'
+import QRCode from 'qrcode'
 import { dibujoPorNombre } from './dibujos'
 
 // Mismo proyecto Sanity que dojocanete.cl ("Endorfitness-System")
+const PROJECT_ID = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID ?? 'shyqi0mw'
+const DATASET = process.env.NEXT_PUBLIC_SANITY_DATASET ?? 'production'
+
 export const sanityPantalla = createClient({
-  projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID ?? 'shyqi0mw',
-  dataset: process.env.NEXT_PUBLIC_SANITY_DATASET ?? 'production',
+  projectId: PROJECT_ID,
+  dataset: DATASET,
   apiVersion: '2025-01-01',
   useCdn: false,
 })
@@ -54,4 +58,72 @@ function seriesDesdeTexto(reps?: string, carga?: string): Serie[] {
   const c = partir(carga)
   const n = Math.max(r.length, c.length)
   return Array.from({ length: n }, (_, i) => ({ reps: r[i], carga: c.length === 1 ? c[0] : c[i] }))
+}
+
+// ---------------------------------------------------------------------------
+// Avisos (modo publicidad)
+
+export type Marca = 'endorfitness' | 'dojo' | 'claunet'
+export type Aviso = {
+  _id: string
+  marca: Marca
+  formato: 'plantilla' | 'imagen'
+  titulo: string
+  etiqueta?: string
+  texto?: string
+  puntos?: string[]
+  foto?: string // URL ya recortada según el punto de enfoque
+  imagen?: string
+  enlace?: string
+  textoEnlace?: string
+  enlaceVisible?: string // el enlace en texto legible (ej. +56 9 6686 2346)
+  qr?: string // SVG del código QR
+  segundos: number
+}
+
+const QUERY_AVISOS = `*[_type == "aviso" && activo != false] | order(orden asc, _createdAt asc)[0...20]{
+  _id, marca, formato, titulo, etiqueta, texto, puntos, enlace, textoEnlace, segundos,
+  "foto": foto, "imagen": imagen.asset->url
+}`
+
+type FotoSanity = { asset?: { _ref?: string }; hotspot?: { x: number; y: number } }
+
+/** URL de la foto con recorte centrado en el punto de enfoque que eligió la Cata */
+function urlFoto(f?: FotoSanity) {
+  const ref = f?.asset?._ref // image-<id>-<ancho>x<alto>-<ext>
+  const m = ref && /^image-([a-f0-9]+)-(\d+x\d+)-(\w+)$/.exec(ref)
+  if (!m) return undefined
+  const base = `https://cdn.sanity.io/images/${PROJECT_ID}/${DATASET}/${m[1]}-${m[2]}.${m[3]}`
+  const foco = f?.hotspot ? `&fp-x=${f.hotspot.x.toFixed(3)}&fp-y=${f.hotspot.y.toFixed(3)}&crop=focalpoint` : ''
+  return `${base}?w=1100&h=1240&fit=crop${foco}&auto=format`
+}
+
+/** https://wa.me/56966862346 -> "+56 9 6686 2346"; otros -> dominio y ruta sin https:// */
+export function enlaceLegible(url: string) {
+  const wa = /wa\.me\/(\d+)/.exec(url)
+  if (wa) {
+    const n = wa[1]
+    return n.length === 11 && n.startsWith('569') ? `+56 9 ${n.slice(3, 7)} ${n.slice(7)}` : `+${n}`
+  }
+  return url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
+}
+
+export async function getAvisosActivos(): Promise<Aviso[]> {
+  try {
+    const crudos = await sanityPantalla.fetch<(Omit<Aviso, 'foto'> & { foto?: FotoSanity })[]>(QUERY_AVISOS)
+    return await Promise.all(
+      crudos.map(async (a) => ({
+        ...a,
+        foto: urlFoto(a.foto),
+        segundos: Math.min(120, Math.max(5, a.segundos || 15)),
+        enlaceVisible: a.enlace ? enlaceLegible(a.enlace) : undefined,
+        qr: a.enlace
+          ? await QRCode.toString(a.enlace, { type: 'svg', margin: 0, errorCorrectionLevel: 'M' })
+          : undefined,
+      })),
+    )
+  } catch (e) {
+    console.error('[pantalla] Error leyendo avisos', e)
+    return []
+  }
 }

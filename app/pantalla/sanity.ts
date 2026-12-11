@@ -28,7 +28,7 @@ export type Rutina = { _id: string; titulo: string; fechaInicio?: string; ejerci
 const QUERY = `{
   "rutinas": *[_type == "rutina" && activa == true] | order(orden asc, fechaInicio desc)[0...12]{
     _id, titulo, fechaInicio,
-    ejercicios[]{ _key, nombre, series[]{ reps, carga }, reps, carga, nota, "imagen": imagen.asset->url, "imagenVertical": imagenVertical.asset->url }
+    ejercicios[]{ _key, nombre, series[]{ reps, carga }, reps, carga, nota, "imagen": imagen.asset->url }
   },
   "biblioteca": *[_type == "ejercicio" && defined(dibujo.asset)]{ nombre, alias, "dibujo": dibujo.asset->url }
 }`
@@ -93,7 +93,7 @@ export type Aviso = {
 
 const QUERY_AVISOS = `*[_type == "aviso" && activo != false] | order(orden asc, _createdAt asc)[0...20]{
   _id, marca, formato, titulo, etiqueta, texto, puntos, enlace, textoEnlace, ocultarTextoQr, ocultarEnlaceQr, segundos,
-  ajuste, "foto": foto, "imagen": imagen.asset->url
+  ajuste, "foto": foto, "imagen": imagen.asset->url, "imagenVertical": imagenVertical.asset->url
 }`
 
 type FotoSanity = { asset?: { _ref?: string }; hotspot?: { x: number; y: number } }

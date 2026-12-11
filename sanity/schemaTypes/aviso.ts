@@ -81,7 +81,21 @@ export const aviso = defineType({
       name: 'imagen',
       title: 'Imagen propia (horizontal, 1920×1080)',
       type: 'image',
-      description: 'Se muestra a pantalla completa.',
+      description: 'Se muestra a pantalla completa, sin la hora ni los puntitos encima.',
+      hidden: ({ parent }) => parent?.formato !== 'imagen',
+    }),
+    defineField({
+      name: 'ajuste',
+      title: 'Cómo se ajusta la imagen',
+      type: 'string',
+      options: {
+        list: [
+          { title: 'Llenar toda la pantalla (puede recortar un poco los bordes)', value: 'llenar' },
+          { title: 'Mostrar la imagen completa (puede dejar franjas negras)', value: 'completa' },
+        ],
+        layout: 'radio',
+      },
+      initialValue: 'llenar',
       hidden: ({ parent }) => parent?.formato !== 'imagen',
     }),
     defineField({

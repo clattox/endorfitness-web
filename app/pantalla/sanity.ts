@@ -80,6 +80,7 @@ export type Aviso = {
   puntos?: string[]
   foto?: string // URL ya recortada según el punto de enfoque
   imagen?: string
+  ajuste?: 'llenar' | 'completa' // solo formato imagen; por defecto llenar
   enlace?: string
   textoEnlace?: string
   enlaceVisible?: string // el enlace en texto legible (ej. +56 9 6686 2346)
@@ -89,7 +90,7 @@ export type Aviso = {
 
 const QUERY_AVISOS = `*[_type == "aviso" && activo != false] | order(orden asc, _createdAt asc)[0...20]{
   _id, marca, formato, titulo, etiqueta, texto, puntos, enlace, textoEnlace, segundos,
-  "foto": foto, "imagen": imagen.asset->url
+  ajuste, "foto": foto, "imagen": imagen.asset->url
 }`
 
 type FotoSanity = { asset?: { _ref?: string }; hotspot?: { x: number; y: number } }
